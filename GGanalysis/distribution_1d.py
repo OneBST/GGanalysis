@@ -15,7 +15,7 @@ __all__ = [
     'independent_item_num_dist', 'calc_bernoulli_obtain', 'accurate_conv', 'FiniteDist',
 ]
 _SCIPY_EXPORTS = {
-    'convolve': 'scipy.signal',
+    'convolve': 'scipy.signal', 'lfilter': 'scipy.signal',
     'irfft': 'scipy.fft', 'next_fast_len': 'scipy.fft', 'rfft': 'scipy.fft',
 }
 
@@ -196,12 +196,13 @@ def p2dist(pity_p: Union[list, np.ndarray]) -> 'FiniteDist':
 
 def dist2p(dist: Union[np.ndarray, 'FiniteDist']) -> np.ndarray:
     '''
-    将分布转换为条件概率表
+    将分布转换为条件概率表。已知的截断尾质量也计入尚未成功的概率。
     '''
+    tail = (dist.tail_mass or 0.0) if isinstance(dist, FiniteDist) else 0.0
     if isinstance(dist, FiniteDist):
         dist = dist.dist
     dist = np.asarray(dist, dtype=float)
-    left_p = np.cumsum(dist[::-1])[::-1]
+    left_p = np.cumsum(dist[::-1])[::-1] + tail
     return np.divide(dist, left_p, where=left_p!=0, out=np.zeros_like(dist))
 
 def p2exp(pity_p: Union[list, np.ndarray]) -> float:
@@ -234,15 +235,30 @@ def prob_a_greater_than_b(a: Union['FiniteDist', np.ndarray], b: Union['FiniteDi
 
 def cut_dist(dist: Union[np.ndarray, 'FiniteDist'], cut_pos) -> np.ndarray:
     '''
-    切除分布并重新进行概率归一化，默认切除头部
+    给定前 cut_pos 次未命中，返回此后等待时间的数组。
+    FiniteDist 已知的表外质量参与条件化，不分摊到表内。
     '''
-    # cut_pos为0则没有进行切除
     if cut_pos == 0:
         return dist
-    # 进行了切除后进行归一化
-    ans = dist[cut_pos:].copy()
-    ans[0] = 0
-    return ans/np.sum(ans)
+    return _conditional_wait(dist, cut_pos).dist.copy()
+
+
+def _conditional_wait(dist: Union[np.ndarray, 'FiniteDist'], cut_pos: int) -> 'FiniteDist':
+    """以剩余质量作分母，避免深保底时 1-CDF 的消减误差。"""
+    if cut_pos == 0 and isinstance(dist, FiniteDist):
+        return FiniteDist(dist, exp=dist.exp, var=dist.var, tail_mass=dist.tail_mass,
+                          metadata=dist.metadata, trim_tail_zeros=False)
+    if not 0 <= cut_pos < len(dist):
+        raise ValueError('垫抽数超过了等待分布的范围')
+    values = np.array(dist[cut_pos:], dtype=float, copy=True)
+    values[0] = 0
+    tail = dist.tail_mass if isinstance(dist, FiniteDist) else None
+    remaining = values.sum() + (tail or 0.0)
+    if remaining == 0:
+        raise ValueError('该垫抽状态不可达')
+    return FiniteDist(values / remaining, tail_mass=None if tail is None else tail / remaining,
+                      trim_tail_zeros=False)
+
 
 def calc_item_num_dist(dist_list: list['FiniteDist'], pull) -> 'FiniteDist':
     '''
@@ -317,51 +333,77 @@ def calc_bernoulli_obtain(dist: 'FiniteDist', p: float, e_error = 1e-8, max_dist
     - ``dist`` : 输入道具分布
     - ``p`` : 获取另一种道具概率
     - ``e_error`` : 容许期望误差比例
-    - ``max_dist_len`` : 最长不警告序列长度
+    - ``max_dist_len`` : FFT 倍增停止阈值，未收敛时用递推返回截断前缀
     '''
-    # 概率为 1 等价于什么也没干
-    if p == 1:
-        return dist
+    return _geometric_sum(dist, dist, [p], e_error, max_dist_len)
+
+
+def _geometric_sum(full: 'FiniteDist', first: 'FiniteDist', probabilities: list[float],
+                   tolerance: float, max_len: int) -> 'FiniteDist':
+    """依次等待各阶段成功。每次失败重试和进入下一阶段均使用完整周期。"""
+    if not probabilities:
+        return FiniteDist.delta(0)
+    if probabilities == [1]:
+        return first
+    repeats = sum(1/p for p in probabilities) - 1
+    mean = first.exp + repeats * full.exp
+    variance = (first.var + repeats * full.var
+                + sum((1-p)/p**2 for p in probabilities) * full.exp**2)
     next_fast_len = _load_scipy('next_fast_len')
     rfft = _load_scipy('rfft')
-    exp = 1/p
-    def calc_2nd_moment(E, D):
-        return (p * D + (2 - p) * E ** 2)/(p ** 2)
-    ans_E = dist.exp * exp  # 叠加后的期望
-    ans_D = calc_2nd_moment(dist.exp, dist.var) - ans_E ** 2  # 叠加后的方差
-    test_len = max(int(ans_E + 10 * ans_D ** 0.5), len(dist), 2)
-    previous = None
-    while True:
-        # 通过实数 FFT 求概率生成函数，并逐次扩大长度检查循环混叠是否收敛。
-        fft_len = next_fast_len(test_len, real=True)
-        F_dist = rfft(dist.dist, n=fft_len)
-        output_spectrum = (p * F_dist) / (1 - (1 - p) * F_dist)
-        output_array = _irfft_probability(output_spectrum, fft_len)
-        # 解决输出位置0处不是0的问题
-        output_array[0] = 0.0
-        output_dist = FiniteDist(output_array)
-        converged, errors = _fft_probability_converged(
-            output_dist.dist,
-            previous,
-            ans_E,
-            float(output_spectrum[0].real),
-            e_error,
-        )
-        if converged or fft_len > max_dist_len:
-            if fft_len > max_dist_len and not converged:
-                print(
-                    'Warning: distribution is too long! len:', fft_len,
-                    'Expectation/Mass/Prefix errors:', errors,
-                )
-            output_dist.exp = ans_E
-            output_dist.var = ans_D
-            return output_dist
-        previous = output_dist.dist.copy()
-        test_len = fft_len * 2
+    # C F^(阶段数-1) ∏ p/(1-(1-p)F)，即使 F 恰为零也无需做除法消去 F。
+    def product(f, c):
+        result = c * f**(len(probabilities)-1)
+        for p in probabilities:
+            if p != 1:
+                result *= p / (1 - (1-p)*f)
+        return result
+
+    # 截断输入只能保证表内前缀正确。用因果递推，避免未知尾部混回前缀。
+    limits = [len(d) for d in (full, first) if d.tail_mass]
+    if limits:
+        length = min(limits)
+    elif not np.isfinite(mean + variance):
+        raise ValueError('需要完整的等待分布或已知的截断尾质量')
+    else:
+        length = max(int(mean + 10*np.sqrt(variance)), len(full), len(first), 2)
+        previous = None
+        zero = product(full[0], first[0])
+        while True:
+            length = next_fast_len(length, real=True)
+            spectrum = product(rfft(full.dist, n=length), rfft(first.dist, n=length))
+            values = _irfft_probability(spectrum, length)
+            # 只移除不可能位置的混叠噪声，免费命中有真实的零花费质量。
+            if not zero:
+                minimum = int(np.argmax(first.dist != 0))
+                minimum += (len(probabilities)-1) * int(np.argmax(full.dist != 0))
+                values[:minimum] = 0.
+            values[0] = zero
+            converged, errors = _fft_probability_converged(
+                values, previous, mean, 1.0, tolerance)
+            if converged:
+                return FiniteDist(values, exp=mean, var=variance,
+                                  metadata={'method': 'fft', 'errors': errors})
+            if length > max_len:
+                break
+            previous = values
+            length *= 2
+
+    # 超出 FFT 搜索上限时，用同一生成函数的分母递推截断前缀。
+    lfilter = _load_scipy('lfilter')
+    values = pad_zero(first.dist[:length], length)
+    for i, p in enumerate(probabilities):
+        denominator = -(1-p) * full.dist[:length]
+        denominator[0] += 1
+        numerator = np.array([p]) if i == 0 else p * full.dist[:length]
+        values = lfilter(numerator, denominator, values)
+    return FiniteDist(values, exp=mean, var=variance, trim_tail_zeros=False,
+                      tail_mass=max(0., 1-float(values.sum())), metadata={'method': 'recurrence'})
+
 
 def accurate_conv(dist_a: 'FiniteDist', dist_b: 'FiniteDist') -> 'FiniteDist':
     '''有更高数值精确性的卷积，适用于计算分布概率低于1e-18的情况'''
-    ans = FiniteDist(_load_scipy('convolve')(dist_a.dist, dist_b.dist, method='direct'))
+    ans = dist_a._convolution(dist_b, method='direct')
     ans.exp = dist_a.exp + dist_b.exp
     ans.var = dist_a.var + dist_b.var
     return ans
@@ -494,7 +536,8 @@ class FiniteDist:  # 随机事件为有限个数的分布
         np.cumprod(1.0 - pity_p[1:], out=survival[1:])
         dist = np.zeros(len(pity_p), dtype=float)
         dist[1:] = survival[:-1] * pity_p[1:]
-        return cls(dist, tail_mass=max(0.0, float(survival[-1])))
+        tail = max(0.0, float(survival[-1]))
+        return cls(dist, tail_mass=tail, trim_tail_zeros=not tail)
 
     @classmethod
     def mixture(
@@ -812,7 +855,25 @@ class FiniteDist:  # 随机事件为有限个数的分布
             convolve = _load_scipy('convolve')
         for i in range(n-1):
             ans = convolve(ans, self.dist, method='direct')
-        return FiniteDist(ans, exp=self.exp * n, var=self.var * n)
+        return FiniteDist(ans, exp=self.exp * n, var=self.var * n, tail_mass=self._power_tail(n))
+
+    def _power_tail(self, n: int) -> float | None:
+        """至少有一次花费落在表外的质量，保留很小的尾概率。"""
+        if self.tail_mass in (None, 0., 1.):
+            return self.tail_mass
+        return float(-np.expm1(n * np.log1p(-min(1., self.tail_mass))))
+
+    def _convolution(self, other: 'FiniteDist', method: str = 'auto') -> 'FiniteDist':
+        convolve = _load_scipy('convolve')
+        values = (convolve(self.dist, other.dist) if method == 'auto'
+                  else convolve(self.dist, other.dist, method=method))
+        # 一般线性序列没有概率解释，仅在尾部已知时传播截断信息。
+        a, b = self.tail_mass, other.tail_mass
+        if (a or b) and (a is not None or abs(self.p_sum-1) < 1e-12) and (
+                b is not None or abs(other.p_sum-1) < 1e-12):
+            tail = (a or 0.) + (1-(a or 0.)) * (b or 0.)
+            return FiniteDist(values, tail_mass=tail, exp=self.exp + other.exp, var=self.var + other.var)
+        return FiniteDist(values)
 
     def __add__(self, other: 'FiniteDist') -> 'FiniteDist':
         '''定义的 + 运算符
@@ -833,7 +894,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         '''
         # TODO 研究是否需要对空随机变量进行特判
         if isinstance(other, FiniteDist):
-            return FiniteDist(_load_scipy('convolve')(self.dist, other.dist))
+            return self._convolution(other)
         else:
             return FiniteDist(self.dist * other)
     def __rmul__(self, other: Union['FiniteDist', float, int, np.float64, np.int32]) -> 'FiniteDist':
@@ -902,7 +963,11 @@ class FiniteDist:  # 随机事件为有限个数的分布
             pow_times = int(pow_times)
             if pow_times < 0:
                 raise ValueError("pow_times must be non-negative")
-            return FiniteDist(self._compute_pow(pow_times))
+            values = self._compute_pow(pow_times)
+            if pow_times and self.tail_mass:
+                return FiniteDist(values, tail_mass=self._power_tail(pow_times),
+                                  exp=self.exp*pow_times, var=self.var*pow_times)
+            return FiniteDist(values)
         # FiniteDist 乘方
         elif isinstance(pow_times, FiniteDist):
             indices = np.flatnonzero(pow_times.__dist)

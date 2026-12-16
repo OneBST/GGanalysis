@@ -23,6 +23,8 @@ A/B 稀有度及棋盘格子编码保持原样。
 
    first = up_5star_character(item_num=1, start_pos=0, item_pity=0)
    second = up_5star_character(item_num=2, start_pos=16, item_pity=25)
+   mean, variance = up_5star_character.moments(2, start_pos=16, item_pity=25)
+   assert abs(second.exp-mean) < 1e-10
    kernel = up_5star_character.kernel
    kernel.validate(atol=1e-11)
    assert kernel.coeff.shape == (91, 73, 73)
@@ -413,7 +415,7 @@ API
 .. autofunction:: GGanalysis.games.neverness_to_everness.gacha_kernel.build_nte_analysis
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel
-   :members: __call__, stationary_probability, cosmetics
+   :members: __call__, moments, stationary_probability, cosmetics
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel
    :members: __call__, stationary_start_dist, stationary_probability, revisit_expectation
@@ -422,6 +424,6 @@ API
    :members:
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel
-   :members: __call__
+   :members: __call__, moments
 
 .. autofunction:: GGanalysis.games.neverness_to_everness.stationary_statistic.weapon_stationary_rates

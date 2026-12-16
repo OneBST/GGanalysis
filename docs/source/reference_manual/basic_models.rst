@@ -76,6 +76,30 @@
 ``BernoulliGachaModel`` 自动长度模式会记录理论期望、方差和尾部质量；显式
 ``calc_pull`` 模式不附带这些理论统计量。截断对象的统计解释见 :doc:`basic_tools`。
 
+只求期望与方差
+--------------------------------------
+
+普通保底、双重保底、伯努利筛选和等概率集齐模型支持 ``moments``。
+调用 ``model(...).exp`` 会先生成抽数分布；若只需均值与方差，
+``moments`` 沿层传播矩，省去多件卷积和集齐的 FFT。
+不等概率集齐的期望查询见 :doc:`coupon_collection`。
+
+.. code-block:: python
+
+   from GGanalysis import DualPityModel, PityCouponCollectorModel
+
+   model = DualPityModel([0, 0.5, 1], [0, 0.5, 1])
+   mean, variance = model.moments(2, item_pity=1, up_pity=0)
+   assert mean == 4.0
+   collect = PityCouponCollectorModel([0, 0.5, 1], 2)
+   assert collect.moments(initial_types=0) == (4.5, 5.25)
+   assert collect.moments(initial_types=2) == (0., 0.)
+
+若已生成分布，直接访问缓存的 ``exp``、``var`` 和 ``cdf`` 即可。
+求分位点或预算内概率需要分布信息，仅凭两阶矩无法确定。
+零目标或已经集齐时，新增花费为零，分布为 ``[1]``。显式指定
+``BernoulliGachaModel`` 的 ``calc_pull`` 时，未达标概率记录在 ``tail_mass`` 中。
+
 API
 --------------------------------------
 
@@ -93,30 +117,37 @@ API
 
 .. autoclass:: GGanalysis.basic_models.PityModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.PityBernoulliModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityBernoulliModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.CouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.PityCouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityCouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.GeneralCouponCollectorModel

@@ -1,4 +1,5 @@
 import numpy as np
+from GGanalysis.gacha_layers import _sum_moments
 from scipy.stats import binom
 from GGanalysis.distribution_1d import FiniteDist, calc_expectation, cdf2dist
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
@@ -67,6 +68,8 @@ class CommonGachaModel(GachaModel):
     # 返回单个分布
     def _get_dist(self, item_num: int, parameter_list: list=None):
         ans_dist = self._forward(parameter_list)
+        if item_num == 1:
+            return ans_dist[1]
         ans: FiniteDist = ans_dist[1] * ans_dist[0] ** (item_num - 1)
         ans.exp = ans_dist[1].exp + ans_dist[0].exp * (item_num - 1)
         ans.var = ans_dist[1].var + ans_dist[0].var * (item_num - 1)
@@ -85,6 +88,40 @@ class CommonGachaModel(GachaModel):
             ans_dist = layer(ans_dist, *parameter[0], **parameter[1])
         return ans_dist
 
+    def _layer_moments(self, item_num: int, **conditions) -> tuple[float, float]:
+        """沿抽卡层只传递均值和方差。首件以外均使用完整重置分支。"""
+        if item_num == 0:
+            return 0., 0.
+        full = first = (1., 0.)
+        for layer, (args, kwargs) in zip(self.layers, self._build_parameter_list(**conditions)):
+            mean, var, zero = layer._count_moments(*args, **kwargs)
+            first = _sum_moments((mean, var), full, first, zero)
+            mean, var, zero = layer._count_moments()
+            full = _sum_moments((mean, var), full, full, zero)
+        return _sum_moments((item_num, 0.), full, first)
+
+
+class _IIDModel(CommonGachaModel):
+    def moments(self, item_num: int = 1, **conditions) -> tuple[float, float]:
+        """返回累计花费的 (期望, 方差)，无需构造累计分布。
+
+        item_num 为非负目标数，conditions 为本模型的垫抽等初始条件关键字。
+        要求首件后完整重置；不接受 multi_dist。
+        """
+        if item_num < 0:
+            raise ValueError('目标数不能为负')
+        return self._layer_moments(item_num, **conditions)
+
+
+class _CollectionModel(CommonGachaModel):
+    def moments(self, initial_types: int = 0, **conditions) -> tuple[float, float]:
+        """返回集齐一次的 (期望, 方差)，无需计算分布。
+
+        initial_types 为已有种数，目标种数 target_types 和垫抽按模型以关键字传入。
+        """
+        return self._layer_moments(1, initial_types=initial_types, **conditions)
+
+
 class BernoulliGachaModel(GachaModel):
     '''伯努利抽卡类'''
     def __init__(self, p, e_error = 1e-8, max_dist_len=1e5) -> None:
@@ -93,13 +130,18 @@ class BernoulliGachaModel(GachaModel):
         self.e_error = e_error
         self.max_dist_len = max_dist_len
 
+    def moments(self, item_num: int = 1) -> tuple[float, float]:
+        """返回固定独立成功率下获得 item_num 个目标的完整 (期望, 方差)。"""
+        return item_num / self.p, item_num * (1-self.p) / self.p**2
+
     def __call__(self, item_num: int, calc_pull: int=None) -> FiniteDist:
         '''
             返回获得 item_num 个目标所需抽数的分布。
             calc_pull 表示计算的最高抽数，高于此不计算；不指定则自动选择长度。
         '''
-        output_E = item_num / self.p
-        output_D = item_num * (1 - self.p) / self.p ** 2
+        if item_num == 0:
+            return FiniteDist.delta(0)
+        output_E, output_D = self.moments(item_num)
         if calc_pull is None:
             test_len = max(int(output_E), 2)
             while True:
@@ -120,19 +162,11 @@ class BernoulliGachaModel(GachaModel):
         x = np.arange(calc_pull+1)
         output_dist = self.p * (binom.pmf(item_num-1, x-1, self.p))
         output_dist[0] = 0
-        output_dist = FiniteDist(output_dist)
-        return output_dist
+        return FiniteDist(output_dist, trim_tail_zeros=False,
+                          tail_mass=float(binom.cdf(item_num-1, calc_pull, self.p)))
 
-    # 计算固定抽数，获得道具数的分布
-    '''
-    def _get_dist(self, item_num, pulls):  # 恰好在第x抽抽到item_num个道具的概率，限制长度最高为pulls
-        x = np.arange(pulls+1)
-        dist = self.p * (binom.pmf(0, x-1, self.p))
-        dist[0] = 0
-        return finite_dist_1D(dist)
-    '''
 
-class CouponCollectorModel(CommonGachaModel):
+class CouponCollectorModel(_CollectionModel):
     '''均等概率集齐道具抽卡类'''
     def __init__(self, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
         super().__init__()
@@ -147,7 +181,7 @@ class CouponCollectorModel(CommonGachaModel):
         ]
         return parameter_list
     
-class PityCouponCollectorModel(CommonGachaModel):
+class PityCouponCollectorModel(_CollectionModel):
     '''道具保底均等概率集齐道具抽卡类'''
     def __init__(self, pity_p, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
         super().__init__()
@@ -164,7 +198,7 @@ class PityCouponCollectorModel(CommonGachaModel):
         ]
         return parameter_list
     
-class DualPityCouponCollectorModel(CommonGachaModel):
+class DualPityCouponCollectorModel(_CollectionModel):
     '''道具保底均等概率集齐道具抽卡类'''
     def __init__(self, pity_p1, pity_p2, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
         super().__init__()
@@ -225,7 +259,7 @@ class GeneralCouponCollectorModel(GachaModel):
                 return output_dist
             test_len *= 2
 
-class PityModel(CommonGachaModel):
+class PityModel(_IIDModel):
     '''带保底抽卡类'''
     def __init__(self, pity_p) -> None:
         super().__init__()
@@ -238,7 +272,7 @@ class PityModel(CommonGachaModel):
         parameter_list = [[[], {'item_pity':item_pity}]]
         return parameter_list
 
-class DualPityModel(CommonGachaModel):
+class DualPityModel(_IIDModel):
     '''双重保底抽卡类'''
     def __init__(self, pity_p1, pity_p2) -> None:
         super().__init__()
@@ -255,7 +289,7 @@ class DualPityModel(CommonGachaModel):
         ]
         return parameter_list
 
-class PityBernoulliModel(CommonGachaModel):
+class PityBernoulliModel(_IIDModel):
     '''保底伯努利抽卡类'''
     def __init__(self, pity_p, p, e_error = 1e-8, max_dist_len=1e5) -> None:
         super().__init__()
@@ -272,7 +306,7 @@ class PityBernoulliModel(CommonGachaModel):
         ]
         return parameter_list
 
-class DualPityBernoulliModel(CommonGachaModel):
+class DualPityBernoulliModel(_IIDModel):
     '''双重保底伯努利类'''
     def __init__(self, pity_p1, pity_p2, p, e_error = 1e-8, max_dist_len=1e5) -> None:
         super().__init__()

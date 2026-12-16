@@ -32,6 +32,9 @@ class Group:
 def collection_groups(pool: str, target: set[Item] | None, owned: set[Item],
                       exchange: bool, fence_card: bool) -> tuple[list[Group], int]:
     """组内从 1 编号，最后一件紫家具为围栏；按本次计算实际需要的属性合并。"""
+    for name, index in (target or set()) | owned:
+        if name not in POOLS[pool] or not 1 <= index <= POOLS[pool][name].count:
+            raise ValueError(f"{pool} 没有物品 {(name, index)}")
     items = defaultdict(list)
     acquired = Counter()
     for name, item in POOLS[pool].items():

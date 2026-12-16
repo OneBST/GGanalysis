@@ -170,6 +170,11 @@ API
 ``'power'`` 才使用稠密状态核快速幂，不再按 12 件阈值切换。
 ``iter_state_dists`` 始终顺序产生每件结果，``method`` 只选择卷积后端。
 
+``moments(count, initial, initial_layer)`` 返回累计花费的期望与方差。
+首件将花费的一阶矩、二阶矩分别按命中后状态保留，后续把一次命中作为一步，
+把该周期的花费作为奖励。这样保留首件花费与下个周期的相关性，省去多次花费卷积。
+首件和所需周期核必须无截断，单独知道未命中质量不足以恢复矩。
+
 ``item_num_dist(pull, initial, initial_layer, multi_dist)`` 复用首件和周期核，
 返回预算内命中数量分布；multi_dist 遍历投入 0 至 pull 步。
 ``event_count_state_dist(initial, steps)`` 从完整空间初态逐步统计数量及结束状态，

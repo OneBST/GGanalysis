@@ -686,7 +686,11 @@ class TransitionRewards:
         """
         validate_steps(steps)
         p = validate_probability_vector(initial, self._P.shape[0], normalized=True, flatten=True)
-        m, s = np.zeros_like(p), np.zeros_like(p)
+        return self._propagate_moments(p, np.zeros_like(p), np.zeros_like(p), steps)
+
+    def _propagate_moments(self, p: np.ndarray, m: np.ndarray, s: np.ndarray,
+                           steps: int) -> tuple[float, float]:
+        """从已有状态概率及各状态上的联合一、二阶矩继续传播。"""
         for _ in range(steps):
             p, m, s = (self._P @ p, self._P @ m + self._A @ p,
                        self._P @ s + 2 * (self._A @ m) + self._B @ p)

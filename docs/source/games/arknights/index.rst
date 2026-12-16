@@ -53,6 +53,9 @@ GGanalysis 使用基本的抽卡模板模型结合 `明日方舟抽卡系统参�
 
 .. automethod:: GGanalysis.games.arknights.gacha_model.single_up_6star
 
+单 UP 定向选调已触发、尚未兑现时，``type_pity`` 按 150 封顶。
+之后未出六星的抽数继续计入 ``item_pity``。若已兑现，使用无定向选调入口。
+
 .. code:: python
 
     import GGanalysis.games.arknights as AK

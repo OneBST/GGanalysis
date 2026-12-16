@@ -16,11 +16,12 @@ import time
 class ScoredItem():
     '''词条型道具'''
     # TODO 研究怎样继承 stats_score 比较好，运算时 stats_score 应该一致才能运算 套装 stats_score 也应该一致
-    def __init__(self, score_dist: Union[FiniteDist, np.ndarray, list]=FiniteDist([0]), sub_stats_exp: dict={}, drop_p=1, stats_score: dict={}) -> None:
+    def __init__(self, score_dist: Union[FiniteDist, np.ndarray, list]=FiniteDist([0]), sub_stats_exp: dict | None=None, drop_p=1, stats_score: dict | None=None) -> None:
         '''使用分数分布和副词条期望完成初始化，可选副词条方差'''
         self.score_dist = FiniteDist(score_dist)    # 得分分布
-        self.stats_score = stats_score
-        self.sub_stats_exp = sub_stats_exp          # 每种副词条在每个得分下的期望
+        self.stats_score = dict(stats_score or {})
+        # fit_sub_stats 会裁剪数组。派生物品不能回写原物品的词条。
+        self.sub_stats_exp = {k: np.array(v, copy=True) for k, v in (sub_stats_exp or {}).items()}
         self.drop_p = drop_p
         if self.drop_p < 0 or self.drop_p > 1:
             raise ValueError("drop_p should between 0 and 1!")
@@ -153,9 +154,9 @@ class ScoredItem():
 
 class ScoredItemSet():
     '''由词条型道具组成的套装'''
-    def __init__(self, item_set:dict={}) -> None:
+    def __init__(self, item_set: dict | None=None) -> None:
         '''由词条型道具构成的套装抽象'''
-        self.item_set = item_set
+        self.item_set = {} if item_set is None else item_set
 
     def add_item(self, item_name:str, item: ScoredItem):
         '''添加名为 item_name 的道具'''

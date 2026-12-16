@@ -12,7 +12,7 @@ from typing import Sequence, Iterator
 import numpy as np
 import scipy.sparse as sp
 
-from GGanalysis.markov.analysis import stationary_solve, event_count_state_dist
+from GGanalysis.markov.analysis import TransitionRewards, stationary_solve, event_count_state_dist
 from GGanalysis.markov.builder import ProbabilityMatrixBuilder
 from GGanalysis.markov.state_space import StateSpace
 from GGanalysis.markov.transition import (
@@ -417,8 +417,40 @@ class HitProcessAnalysis:
                                       return_remaining=return_remaining)
 
     @cached_property
+    def _cycle(self) -> tuple[StateKernel, np.ndarray]:
+        return self.process.cycle_kernel(self.max_steps, return_remaining=True)
+
+    @property
     def _kernel(self) -> StateKernel:
-        return self.process.cycle_kernel(self.max_steps)
+        return self._cycle[0]
+
+    @cached_property
+    def _cycle_rewards(self) -> TransitionRewards:
+        kernel, remaining = self._cycle
+        if np.any(remaining):
+            raise ValueError("周期仍有未命中质量，无法计算完整矩")
+        return TransitionRewards.from_events(kernel)
+
+    def moments(self, count: int, initial: Sequence[float] | np.ndarray,
+                initial_layer: int | None = None) -> tuple[float, float]:
+        """计算第 count 次命中的累计花费 (期望, 方差)。
+
+        count 为非负整数，初态和 initial_layer 同 first_state_dist。
+        首件保留花费与边界状态的相关性，后续仅传播矩。要求 max_steps
+        覆盖完整首件和用到的周期核；截断时抛出 ValueError。
+        """
+        validate_steps(count)
+        if count == 0:
+            return 0., 0.
+        first, remaining = self.first_state_dist(initial, initial_layer, return_remaining=True)
+        if remaining:
+            raise ValueError("首件仍有未命中质量，无法计算完整矩")
+        if count == 1:
+            d = first.marginal_cost()
+            return d.exp, d.var
+        t = np.arange(first.cost_size, dtype=float)
+        a = first.coeff
+        return self._cycle_rewards._propagate_moments(a.sum(axis=0), t @ a, (t*t) @ a, count-1)
 
     @property
     def kernel(self) -> StateKernel:

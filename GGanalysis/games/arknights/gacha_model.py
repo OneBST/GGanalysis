@@ -140,6 +140,8 @@ class AKHardPityModel(CommonGachaModel):
 
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0, type_pity=0) -> Union[
         FiniteDist, list]:
+        if item_num == 0:
+            return FiniteDist.delta(0)
         if not multi_dist:
             return FiniteDist(self.DP_module(item_pity, type_pity)) * self.no_type_pity_dist ** (item_num - 1)
         else:
@@ -194,6 +196,10 @@ class AKDirectionalModel(CommonGachaModel):
     
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0, type_pity=0) -> Union[
         FiniteDist, list]:
+        if item_num == 0:
+            return FiniteDist.delta(0)
+        # 定向已触发但尚未兑现时，继续未出六星只改变六星水位。
+        type_pity = min(type_pity, self.type_pity_gap + self.type_pull_shift)
         if not multi_dist:
             return self._get_dist(item_num, item_pity, type_pity)
         else:

@@ -17,7 +17,7 @@ from GGanalysis.markov import (
 )
 from GGanalysis.markov.transition import validate_steps
 from .standard_pity import StandardGenshin5starModel
-from GGanalysis.gacha_layers import GachaLayer, MarkovLayer, PityLayer
+from GGanalysis.gacha_layers import GachaLayer, MarkovLayer, PityLayer, _sum_moments
 from GGanalysis.basic_models import CommonGachaModel, DualPityBernoulliModel, DualPityModel, GachaModel, PityModel
 
 __all__ = [
@@ -282,6 +282,18 @@ class CapturingRadianceModel(GachaModel):
         c_dist = self.common_5star(1, item_pity=item_pity)
         return PityLayer(count_dist)._forward((f_dist, c_dist), False, 0)
 
+    def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0,
+                cr_counter: int = 1, cr_counter_b: int = 3) -> tuple[float, float]:
+        """返回累计抽数的 (期望, 方差)，初态与目标数同模型调用。
+
+        用状态核传播五星次数的矩，再按首个五星水位和后续独立周期换算抽数。
+        """
+        if item_num == 0:
+            return 0., 0.
+        count = self._analysis.moments(item_num, self._initial(up_pity, cr_counter, cr_counter_b))
+        return _sum_moments(count, self.common_5star.moments(),
+                            self.common_5star.moments(item_pity=item_pity))
+
     @cached_property
     def _small_pity_up_rate(self) -> float:
         process = self._analysis.process
@@ -352,7 +364,7 @@ class EpitomizedPathModel(GachaModel):
         if item_num > 1:
             # 处理剩余
             stander_dist = self.base_model(1)
-            for i in range(1, item_num+1):
+            for i in range(1, item_num):
                 ans_list.append(ans_list[i] * stander_dist)
         return ans_list
     

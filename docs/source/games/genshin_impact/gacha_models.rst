@@ -56,6 +56,8 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 
 .. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_5star_character
 
+.. automethod:: GGanalysis.games.genshin_impact.gacha_model.CapturingRadianceModel.moments
+
 **角色活动祈愿5.0版本前获得UP五星角色的模型**
 
 .. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_up_5star_character

@@ -43,6 +43,7 @@ def single_season(pool: str, exchange: Exchange = "optimal", *, target: set[Item
         下标为完成抽数，tail_mass 为截止后未完成概率（含不可达）。
         上新池纯抽的 exp 另用未截断的首次命中方程求得。
     """
+    _check_pity(pool, item_pity)
     redeem = exchange == "optimal"
     if pool in MATERIAL_TIERS:
         cost = material_price(pool, material_cost)
@@ -74,10 +75,18 @@ def single_season(pool: str, exchange: Exchange = "optimal", *, target: set[Item
     return dist
 
 
+def _check_pity(pool: str, item_pity: int) -> None:
+    # 越界切片可能生成空初态，进而被解释成已经集齐。
+    hard = data.MATERIAL_HARD_PITY if pool in MATERIAL_TIERS else len(HIGH_RATE)
+    if not 0 <= item_pity < hard:
+        raise ValueError(f"item_pity 应在 0～{hard-1} 之间")
+
+
 def guaranteed_pulls(pool: str, *, target: set[Item] | None = None, owned: set[Item] | None = None,
                      balance: int = 0, item_pity: int = 0, fence_card: bool | None = None,
                      has_card: bool = False, material_cost: int | None = None) -> int:
     """计算单期允许兑换时保证完成的最小抽数；初态和目标参数同 single_season。"""
+    _check_pity(pool, item_pity)
     if pool in MATERIAL_TIERS:
         deficit = material_price(pool, material_cost) - balance
         small = min(gain for gain, _ in data.MATERIAL_REWARDS)

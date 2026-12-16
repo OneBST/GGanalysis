@@ -128,6 +128,14 @@ class NTEMonopolyModel(GachaModel):
             )
         ]
 
+    def moments(self, item_num: int = 1, start_pos: int = 0, item_pity: int = 0) -> tuple[float, float]:
+        """返回从位置 start_pos、垫抽 item_pity 获得 item_num 个 S 的 (期望抽数, 方差)。
+
+        目标数非负，命中后继承棋盘位置。仅传播矩，不构造多件分布。
+        """
+        analysis = self.stationary.hit_analysis
+        return analysis.moments(item_num, analysis.process.boundary_space.delta([start_pos]), item_pity)
+
     def item_num_dist(self, pull: int, start_pos: int = 0, item_pity: int = 0,
                       multi_dist: bool = False, *, method: ConvolutionMethod = "auto"
                       ) -> FiniteDist | list[FiniteDist]:
@@ -173,6 +181,17 @@ class NTEWeaponUPModel(PityBernoulliModel):
         cap = WEAPON_UP_PITY - up_pity
         dist = super().__call__(item_pity=item_pity).dist
         return FiniteDist(np.r_[dist[:cap], 1 - dist[:cap].sum()])
+
+    def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0) -> tuple[float, float]:
+        """返回给定 S 和 UP 水位时，获得 item_num 件 UP 的 (平均件数, 方差)。
+
+        首件与重置周期分别应用 UP 硬保底，后续周期独立同分布。
+        """
+        if item_num == 0:
+            return 0., 0.
+        first = self._first_dist(item_pity, up_pity)
+        full = self._first_dist() if item_num > 1 else first
+        return first.exp + (item_num-1)*full.exp, first.var + (item_num-1)*full.var
 
     def __call__(self, item_num: int = 1, multi_dist: bool = False,
                  item_pity: int = 0, up_pity: int = 0) -> FiniteDist | list[FiniteDist]:

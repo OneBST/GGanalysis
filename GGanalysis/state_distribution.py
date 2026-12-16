@@ -46,6 +46,18 @@ def _readonly_view(array: np.ndarray) -> np.ndarray:
     return view
 
 
+def _clear_impossible_costs(result: np.ndarray, left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    """卷积的最小花费为两端最小花费之和，仅清理严格不可能的前缀。"""
+    def first_cost(coeff: np.ndarray) -> int:
+        for i, layer in enumerate(coeff):
+            if np.any(layer):
+                return i
+        return len(result)
+
+    result[:first_cost(left) + first_cost(right)] = 0.
+    return result
+
+
 def _check_method(method: str) -> ConvolutionMethod:
     if method not in {"auto", "direct", "fft"}:
         raise ValueError("method 必须为 'auto'、'direct' 或 'fft'")
@@ -400,7 +412,8 @@ class StateKernel:
         fft_len = next_fast_len(output_len)
         left = rfft(self._coeff, n=fft_len, axis=0)
         right = rfft(previous._coeff, n=fft_len, axis=0)
-        return irfft(left @ right, n=fft_len, axis=0)[:output_len]
+        values = irfft(left @ right, n=fft_len, axis=0)[:output_len]
+        return _clear_impossible_costs(values, self._coeff, previous._coeff)
 
     def apply(self, dist: StateDist, method: ConvolutionMethod = "auto",
               *, max_cost: int | None = None) -> StateDist:
@@ -444,8 +457,9 @@ class StateKernel:
         fft_len = next_fast_len(output_len)
         kernel_hat = rfft(self._coeff, n=fft_len, axis=0)
         dist_hat = rfft(dist._coeff, n=fft_len, axis=0)
-        return irfft(np.einsum("fpk,fk->fp", kernel_hat, dist_hat, optimize=True),
-                     n=fft_len, axis=0)[:output_len]
+        values = irfft(np.einsum("fpk,fk->fp", kernel_hat, dist_hat, optimize=True),
+                       n=fft_len, axis=0)[:output_len]
+        return _clear_impossible_costs(values, self._coeff, dist._coeff)
 
     def apply_power(self, n: int, dist: StateDist, method: ConvolutionMethod = "auto") -> StateDist:
         """使用二进制快速幂思想，将本核连续作用 ``n`` 次。
