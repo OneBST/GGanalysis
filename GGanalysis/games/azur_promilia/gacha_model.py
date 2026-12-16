@@ -68,13 +68,14 @@ PITY_4STAR = np.zeros(HARD_PITY_4STAR+1)
 PITY_4STAR[1:HARD_PITY_4STAR] = BASE_P_4STAR
 PITY_4STAR[HARD_PITY_4STAR] = 1
 
+# 下列四星Pity/Bernoulli入口为忽略五星影响的旧近似；耦合统计请用analysis_tools。
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
 common_5star_weapon = PityModel(PITY_W5STAR)
 common_4star = PityModel(PITY_4STAR)
 # 定义蓝色星原角色池模型，卡池不歪，获得五星即为UP五星
 up_5star_character = common_5star
-# 四星构成：50%为UP角色，每个卡池UP两个故指定四星为25%，其余为25%其他四星角色与25%四星灵子
+# 历史近似按双UP均分50%处理；具体UP数量及保障应按对应卡池核对。
 up_4star_character = PityBernoulliModel(PITY_4STAR, 0.5)
 up_4star_specific_character = PityBernoulliModel(PITY_4STAR, 0.25)
 stander_4star_character = PityBernoulliModel(PITY_4STAR, 0.25)

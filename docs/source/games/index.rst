@@ -16,3 +16,5 @@
    girls_frontline2_exilium/index
    neverness_to_everness/index
    petit_planet/index
+   azur_promilia/index
+   infinity_nikki/index

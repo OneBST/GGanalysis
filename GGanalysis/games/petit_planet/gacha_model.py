@@ -34,7 +34,8 @@ def single_season(pool: str, exchange: Exchange = "optimal", *, target: set[Item
     material_cost : int, optional
         普通池尚需购买的成品总价（扣除余额前），默认本期成品清单总价。
     max_pulls : int, optional
-        计算截止，默认各池空仓全收集的兑换保证抽数。
+        计算截止。普通材料池默认按目标总价、余额和当前保底计算保证抽数，
+        上新池默认采用空仓全收集的保证抽数。
 
     Returns
     -------
@@ -42,7 +43,6 @@ def single_season(pool: str, exchange: Exchange = "optimal", *, target: set[Item
         下标为完成抽数，tail_mass 为截止后未完成概率（含不可达）。
         上新池纯抽的 exp 另用未截断的首次命中方程求得。
     """
-    limit = data.SINGLE_SEASON_GUARANTEED_PULLS[pool] if max_pulls is None else max_pulls
     redeem = exchange == "optimal"
     if pool in MATERIAL_TIERS:
         cost = material_price(pool, material_cost)
@@ -51,8 +51,11 @@ def single_season(pool: str, exchange: Exchange = "optimal", *, target: set[Item
         if not redeem:
             return FiniteDist([0.], exp=np.inf, tail_mass=1.)
         initial = np.eye(data.MATERIAL_HARD_PITY)[item_pity:item_pity+1]
-        return material_dist(cost - balance, initial, limit)
+        if max_pulls is None:
+            max_pulls = guaranteed_pulls(pool, material_cost=cost, balance=balance, item_pity=item_pity)
+        return material_dist(cost - balance, initial, max_pulls)
 
+    limit = data.SINGLE_SEASON_GUARANTEED_PULLS[pool] if max_pulls is None else max_pulls
     groups, remaining = curio_goal(pool, target, owned, redeem, fence_card, has_card)
     if remaining == np.inf:
         return FiniteDist([0.], exp=np.inf, tail_mass=1.)
