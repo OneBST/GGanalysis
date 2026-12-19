@@ -1,10 +1,9 @@
 import numpy as np
-from GGanalysis.gacha_layers import _sum_moments
 from scipy.stats import binom
 from GGanalysis.distribution_1d import FiniteDist, calc_expectation, cdf2dist
-from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
+from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, GachaLayer, PityLayer, _sum_moments
 from GGanalysis.markov.coupon_collection import GeneralCouponCollection
-from typing import Union
+from typing import Any, Union
 
 __all__ = [
     'GachaModel', 'CommonGachaModel', 'BernoulliGachaModel', 'CouponCollectorModel',
@@ -23,79 +22,62 @@ class CommonGachaModel(GachaModel):
     f 为完整重置后的分布。首次花费须与后续周期独立，后续周期须 IID。
     '''
     def __init__(self) -> None:
-        super().__init__()
-        # 初始化抽卡层
-        self.layers = []
-        # 在本层中定义抽卡层
-    
-    def __call__(self, item_num: int=1, multi_dist: bool=False, *args: any, **kwds: any) -> Union[FiniteDist, list]:
-        '''返回指定目标数量的花费分布。
+        self.layers: list[GachaLayer] = []
 
-        ``item_num > 0`` 且 ``multi_dist=True`` 时返回含零目标项的列表。
-        ``item_num=0`` 时无论 multi_dist 如何均返回零花费 FiniteDist。
-        '''
-        parameter_list = self._build_parameter_list(*args, **kwds)
-        # 如果没有对 _build_parameter_list 进行定义就输入参数，报错
-        if args != () and kwds != {} and parameter_list is None:
-            raise Exception('Parameters is not defined.')
-        # 如果 item_num 为 0，则返回 1 分布
+    def __call__(self, item_num: int = 1, multi_dist: bool = False,
+                 *args: Any, **kwds: Any) -> FiniteDist | list[FiniteDist]:
+        """返回获得 item_num 个目标的花费分布。
+
+        正目标数且 multi_dist=True 时返回含零目标项的列表。
+        零目标总是直接返回零花费分布。
+        """
         if item_num == 0:
-            return FiniteDist([1])
-        # 如果 multi_dist 参数为真，返回抽取 [1, 抽取个数] 个道具的分布列表
-        if multi_dist:
-            return self._get_multi_dist(item_num, parameter_list)
-        # 其他情况正常返回
-        return self._get_dist(item_num, parameter_list)
-
-    # 用于输入参数解析，生成每层对应参数列表
-    def _build_parameter_list(self, *args: any, **kwds: any) -> list:
-        parameter_list = []
-        for i in range(len(self.layers)):
-            parameter_list.append([[], {}])
-        return parameter_list
-
-    # 输入 [完整分布, 条件分布] 指定抽取个数，返回抽取 [1, 抽取个数] 个道具的分布列表
-    def _get_multi_dist(self, end_pos: int, parameter_list: list=None):
-        input_dist = self._forward(parameter_list)
-        ans_list = [FiniteDist([1]), input_dist[1]]
-        for i in range(1, end_pos):
-            # 添加新的一层并设定方差与期望
-            ans_list.append(ans_list[i] * input_dist[0])
-            ans_list[i+1].exp = input_dist[1].exp + input_dist[0].exp * i
-            ans_list[i+1].var = input_dist[1].var + input_dist[0].var * i
-        return ans_list
-
-    # 返回单个分布
-    def _get_dist(self, item_num: int, parameter_list: list=None):
-        ans_dist = self._forward(parameter_list)
+            return FiniteDist.delta(0)
+        params = self._build_parameter_list(*args, **kwds)
+        full, first = self._forward(params, first_only=item_num == 1)
         if item_num == 1:
-            return ans_dist[1]
-        ans: FiniteDist = ans_dist[1] * ans_dist[0] ** (item_num - 1)
-        ans.exp = ans_dist[1].exp + ans_dist[0].exp * (item_num - 1)
-        ans.var = ans_dist[1].var + ans_dist[0].var * (item_num - 1)
-        return ans
+            return [FiniteDist.delta(0), first] if multi_dist else first
 
-    # 根据多层信息计算获取物品分布列
-    def _forward(self, parameter_list: list=None):
-        ans_dist = None
-        # 没有输入参数返回默认分布
+        if multi_dist:
+            results = [FiniteDist.delta(0), first]
+            for i in range(1, item_num):
+                dist = results[-1] * full
+                dist.exp = first.exp + full.exp * i
+                dist.var = first.var + full.var * i
+                results.append(dist)
+            return results
+        dist = first * full ** (item_num - 1)
+        dist.exp = first.exp + full.exp * (item_num - 1)
+        dist.var = first.var + full.var * (item_num - 1)
+        return dist
+
+    def _build_parameter_list(self) -> list[dict]:
+        """按层顺序给出首次条件参数，无参数的层使用空字典。"""
+        return [{} for _ in self.layers]
+
+    def _forward(self, parameter_list: list[dict] | None = None, *,
+                 first_only: bool = False) -> tuple[FiniteDist | None, FiniteDist]:
+        """单目标只需末层的条件分布，中间层仍须提供完整重置周期。"""
         if parameter_list is None:
-            for layer in self.layers:
-                ans_dist = layer(ans_dist)
-            return ans_dist
-        # 有输入参数则将分布逐层推进
-        for parameter, layer in zip(parameter_list, self.layers):
-            ans_dist = layer(ans_dist, *parameter[0], **parameter[1])
-        return ans_dist
+            parameter_list = self._build_parameter_list()
+        pair = None
+        for i, (layer, params) in enumerate(zip(self.layers, parameter_list, strict=True)):
+            if first_only and i == len(self.layers)-1:
+                return None, layer._forward(pair, False, **params)
+            pair = layer(pair, **params)
+        return pair
 
     def _layer_moments(self, item_num: int, **conditions) -> tuple[float, float]:
-        """沿抽卡层只传递均值和方差。首件以外均使用完整重置分支。"""
+        """沿层传播均值和方差，最外层只在多目标时计算重置周期。"""
         if item_num == 0:
             return 0., 0.
         full = first = (1., 0.)
-        for layer, (args, kwargs) in zip(self.layers, self._build_parameter_list(**conditions)):
-            mean, var, zero = layer._count_moments(*args, **kwargs)
+        params = self._build_parameter_list(**conditions)
+        for i, (layer, kwargs) in enumerate(zip(self.layers, params, strict=True)):
+            mean, var, zero = layer._count_moments(**kwargs)
             first = _sum_moments((mean, var), full, first, zero)
+            if item_num == 1 and i == len(self.layers)-1:
+                return first
             mean, var, zero = layer._count_moments()
             full = _sum_moments((mean, var), full, full, zero)
         return _sum_moments((item_num, 0.), full, first)
@@ -175,11 +157,8 @@ class CouponCollectorModel(_CollectionModel):
     def __call__(self, initial_types: int = 0, target_types: int = None) -> Union[FiniteDist, list]:
         return super().__call__(1, False, initial_types, target_types)
 
-    def _build_parameter_list(self, initial_types: int = 0, target_types: int = None) -> list:
-        parameter_list = [
-            [[], {'initial_types':initial_types, 'target_types':target_types}],
-        ]
-        return parameter_list
+    def _build_parameter_list(self, initial_types: int = 0, target_types: int = None) -> list[dict]:
+        return [{'initial_types': initial_types, 'target_types': target_types}]
     
 class PityCouponCollectorModel(_CollectionModel):
     '''道具保底均等概率集齐道具抽卡类'''
@@ -191,12 +170,11 @@ class PityCouponCollectorModel(_CollectionModel):
     def __call__(self, initial_types: int = 0, item_pity = 0, target_types: int = None) -> Union[FiniteDist, list]:
         return super().__call__(1, False, item_pity, initial_types, target_types)
 
-    def _build_parameter_list(self, item_pity: int=0, initial_types: int = 0, target_types: int = None) -> list:
-        parameter_list = [
-            [[], {'item_pity':item_pity}],
-            [[], {'initial_types':initial_types, 'target_types':target_types}],
+    def _build_parameter_list(self, item_pity: int = 0, initial_types: int = 0, target_types: int = None) -> list[dict]:
+        return [
+            {'item_pity': item_pity},
+            {'initial_types': initial_types, 'target_types': target_types},
         ]
-        return parameter_list
     
 class DualPityCouponCollectorModel(_CollectionModel):
     '''道具保底均等概率集齐道具抽卡类'''
@@ -209,13 +187,12 @@ class DualPityCouponCollectorModel(_CollectionModel):
     def __call__(self, initial_types: int = 0, item_pity = 0, up_pity: int = 0, target_types: int = None) -> Union[FiniteDist, list]:
         return super().__call__(1, False, item_pity, up_pity, initial_types, target_types)
 
-    def _build_parameter_list(self, item_pity: int = 0, up_pity:int = 0, initial_types: int = 0, target_types: int = None) -> list:
-        parameter_list = [
-            [[], {'item_pity':item_pity}],
-            [[], {'item_pity':up_pity}],
-            [[], {'initial_types':initial_types, 'target_types':target_types}],
+    def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0, initial_types: int = 0, target_types: int = None) -> list[dict]:
+        return [
+            {'item_pity': item_pity},
+            {'item_pity': up_pity},
+            {'initial_types': initial_types, 'target_types': target_types},
         ]
-        return parameter_list
 
 class GeneralCouponCollectorModel(GachaModel):
     '''不均等概率集齐道具抽卡类'''
@@ -268,9 +245,8 @@ class PityModel(_IIDModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity)
 
-    def _build_parameter_list(self, item_pity: int=0) -> list:
-        parameter_list = [[[], {'item_pity':item_pity}]]
-        return parameter_list
+    def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
+        return [{'item_pity': item_pity}]
 
 class DualPityModel(_IIDModel):
     '''双重保底抽卡类'''
@@ -282,12 +258,8 @@ class DualPityModel(_IIDModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0, up_pity = 0) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity, up_pity)
 
-    def _build_parameter_list(self, item_pity: int=0, up_pity: int=0) -> list:
-        parameter_list = [
-            [[], {'item_pity':item_pity}],
-            [[], {'item_pity':up_pity}],
-        ]
-        return parameter_list
+    def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0) -> list[dict]:
+        return [{'item_pity': item_pity}, {'item_pity': up_pity}]
 
 class PityBernoulliModel(_IIDModel):
     '''保底伯努利抽卡类'''
@@ -299,12 +271,8 @@ class PityBernoulliModel(_IIDModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity)
 
-    def _build_parameter_list(self, item_pity: int=0) -> list:
-        parameter_list = [
-            [[], {'item_pity':item_pity}],
-            [[], {}],
-        ]
-        return parameter_list
+    def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
+        return [{'item_pity': item_pity}, {}]
 
 class DualPityBernoulliModel(_IIDModel):
     '''双重保底伯努利类'''
@@ -317,10 +285,5 @@ class DualPityBernoulliModel(_IIDModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0, up_pity = 0) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity, up_pity)
 
-    def _build_parameter_list(self, item_pity: int=0, up_pity: int=0) -> list:
-        parameter_list = [
-            [[], {'item_pity':item_pity}],
-            [[], {'item_pity':up_pity}],
-            [[], {}],
-        ]
-        return parameter_list
+    def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0) -> list[dict]:
+        return [{'item_pity': item_pity}, {'item_pity': up_pity}, {}]

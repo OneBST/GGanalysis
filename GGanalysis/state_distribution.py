@@ -14,7 +14,7 @@
 6. ``kernel ** n`` 表示同一个过程连续执行 n 次。``StateDist`` 没有自卷积运算，
    因为它没有独立的开始状态轴，不能表达阶段之间的状态衔接。
 
-直接算法在花费轴上枚举拆分，并对每组系数执行矩阵乘法。
+直接算法按花费分层，用批量矩阵乘法合并状态。
 FFT 算法沿花费轴做实数 FFT，然后在每个频率点执行矩阵乘法。
 """
 
@@ -352,11 +352,6 @@ class StateKernel:
         if not np.allclose(masses, 1.0, rtol=0.0, atol=atol):
             raise ValueError("每个开始状态对应的所有花费和结束状态概率之和必须为 1")
 
-    def _resolved_method(self, other_cost_size: int, state_size: int, method: str) -> ConvolutionMethod:
-        """检查用户指定的方法，并在 auto 模式下调用经验规则。"""
-        checked = _check_method(method)
-        return _choose_method(self.cost_size, other_cost_size, state_size) if checked == "auto" else checked
-
     def compose(self, previous: "StateKernel", method: ConvolutionMethod = "auto") -> "StateKernel":
         r"""组合两个核，返回先执行 ``previous``、再执行 ``self`` 的结果。
 
@@ -373,7 +368,9 @@ class StateKernel:
             raise TypeError("previous 必须为 StateKernel")
         if previous.output_state_size != self.input_state_size:
             raise ValueError("previous 的输出状态数与当前核的输入状态数不匹配")
-        selected = self._resolved_method(previous.cost_size, self.input_state_size, method)
+        selected = _check_method(method)
+        if selected == "auto":
+            selected = _choose_method(self.cost_size, previous.cost_size, self.input_state_size)
         coeff = self._compose_direct(previous) if selected == "direct" else self._compose_fft(previous)
         return StateKernel(coeff)
 
@@ -428,38 +425,48 @@ class StateKernel:
             raise ValueError("StateDist 的状态数与核的输入状态数不匹配")
         if max_cost is not None and (not isinstance(max_cost, (int, np.integer)) or max_cost < 0):
             raise ValueError("max_cost 必须是非负整数或 None")
-        # 花费非负，预算外系数不会影响预算内结果。裁剪后不归一化。
-        if max_cost is not None:
-            kernel = StateKernel(self._coeff[:max_cost + 1])
-            initial = StateDist(dist._coeff[:max_cost + 1])
-            selected = kernel._resolved_method(initial.cost_size, kernel.input_state_size, method)
-            coeff = (kernel._apply_direct(initial, max_cost) if selected == "direct"
-                     else kernel._apply_fft(initial)[:max_cost + 1])
-            return StateDist(coeff)
-        selected = self._resolved_method(dist.cost_size, self.input_state_size, method)
-        coeff = self._apply_direct(dist) if selected == "direct" else self._apply_fft(dist)
-        return StateDist(coeff)
+        # 花费非负，先用切片排除预算外项，无需复制整份周期核。
+        limit = None if max_cost is None else max_cost + 1
+        kernel = self._coeff[:limit]
+        initial = dist._coeff[:limit]
+        selected = _check_method(method)
+        if selected == "auto":
+            # 核作用于向量时，FFT 需变换每对状态的整条花费轴。
+            # 短轴或中等长度的大状态核优先使用批量矩阵乘法。
+            short = min(len(kernel), len(initial))
+            states = min(self.input_state_size, self.output_state_size)
+            selected = "direct" if short <= 12 or (states >= 24 and short <= 128) else "fft"
+        if selected == "direct":
+            return StateDist(self._apply_direct(kernel, initial, limit))
+        return StateDist(self._apply_fft(kernel, initial)[:limit])
 
-    def _apply_direct(self, dist: StateDist, max_cost: int | None = None) -> np.ndarray:
-        """使用直接花费卷积和矩阵向量乘法传播联合分布。"""
-        length = self.cost_size + dist.cost_size - 1
-        if max_cost is not None:
-            length = min(length, max_cost + 1)
-        output = np.zeros((length, self.output_state_size))
-        for tk in range(min(self.cost_size, length)):
-            for td in range(min(dist.cost_size, length - tk)):
-                output[tk + td] += self._coeff[tk] @ dist._coeff[td]
+    @staticmethod
+    def _apply_direct(kernel: np.ndarray, initial: np.ndarray, limit: int | None) -> np.ndarray:
+        """按较短的花费轴循环，另一轴批量计算，只累加预算内结果。"""
+        length = len(kernel) + len(initial) - 1
+        if limit is not None:
+            length = min(length, limit)
+        output = np.zeros((length, kernel.shape[1]))
+        if len(kernel) <= len(initial):
+            for t, matrix in enumerate(kernel):
+                n = min(len(initial), length-t)
+                output[t:t+n] += initial[:n] @ matrix.T
+        else:
+            for t, vector in enumerate(initial):
+                n = min(len(kernel), length-t)
+                output[t:t+n] += kernel[:n] @ vector
         return output
 
-    def _apply_fft(self, dist: StateDist) -> np.ndarray:
-        """沿花费轴做 FFT，在每个频率点执行矩阵向量乘法。"""
-        output_len = self.cost_size + dist.cost_size - 1
+    @staticmethod
+    def _apply_fft(kernel: np.ndarray, initial: np.ndarray) -> np.ndarray:
+        """沿花费轴做线性卷积，每个频率点执行矩阵向量乘法。"""
+        output_len = len(kernel) + len(initial) - 1
         fft_len = next_fast_len(output_len)
-        kernel_hat = rfft(self._coeff, n=fft_len, axis=0)
-        dist_hat = rfft(dist._coeff, n=fft_len, axis=0)
+        kernel_hat = rfft(kernel, n=fft_len, axis=0)
+        dist_hat = rfft(initial, n=fft_len, axis=0)
         values = irfft(np.einsum("fpk,fk->fp", kernel_hat, dist_hat, optimize=True),
                        n=fft_len, axis=0)[:output_len]
-        return _clear_impossible_costs(values, self._coeff, dist._coeff)
+        return _clear_impossible_costs(values, kernel, initial)
 
     def apply_power(self, n: int, dist: StateDist, method: ConvolutionMethod = "auto") -> StateDist:
         """使用二进制快速幂思想，将本核连续作用 ``n`` 次。

@@ -16,7 +16,7 @@ from GGanalysis.markov import (
 from GGanalysis.markov.transition import validate_steps
 from .four_star import FOUR_STAR_UP, joint_4star
 from .standard_pity import StandardGenshin5starModel
-from GGanalysis.gacha_layers import GachaLayer, MarkovLayer, PityLayer, _sum_moments
+from GGanalysis.gacha_layers import GachaLayer, MarkovLayer, PityLayer, _random_sum, _sum_moments
 from GGanalysis.basic_models import CommonGachaModel, DualPityBernoulliModel, DualPityModel, GachaModel, PityModel
 
 __all__ = [
@@ -105,7 +105,7 @@ class ClassicGenshin5starEPWeaponModel(CommonGachaModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0, up_pity = 0, fate_point = 0) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity, up_pity, fate_point)
 
-    def _build_parameter_list(self, item_pity: int=0, up_pity: int=0, fate_point: int=0) -> list:
+    def _build_parameter_list(self, item_pity: int=0, up_pity: int=0, fate_point: int=0) -> list[dict]:
         if fate_point >= 2:
             begin_pos = 4
         elif fate_point == 1 and up_pity == 1:
@@ -116,10 +116,8 @@ class ClassicGenshin5starEPWeaponModel(CommonGachaModel):
             begin_pos = 1
         else:
             begin_pos = 0
-        l1_param = [[], {'item_pity':item_pity}]
-        l2_param = [[], {'begin_pos':begin_pos}]
-        parameter_list = [l1_param, l2_param]
-        return parameter_list
+        return [{'item_pity': item_pity}, {'begin_pos': begin_pos}]
+
 
 class ClassicGenshinCommon5starInUPpoolLayer(GachaLayer):
     # 原神UP池获得特定常驻角色DP 修改自 PityLayer 适用于捕获明光机制出现前
@@ -151,49 +149,20 @@ class ClassicGenshinCommon5starInUPpoolLayer(GachaLayer):
     def __str__(self) -> str:
         return f"GenshinCommon5starInUPpoolLayer UP rate={round(self.up_rate, 2)} Stander Item={self.stander_item} DP Lenth={self.dp_lenth}"
     
-    def _forward(self, input, full_mode, is_last_UP=False) -> FiniteDist:
-        # 输入为空，本层为第一层，返回初始分布
+    def _forward(self, input: tuple[FiniteDist, FiniteDist] | None, full_mode: bool,
+                 is_last_UP: bool = False) -> FiniteDist:
+        count = self.calc_5star_number_dist(False if full_mode else is_last_UP)
         if input is None:
-            return self.calc_5star_number_dist(is_last_UP)
-        # 处理累加分布情况
-        # f_dist 为完整分布 c_dist 为条件分布 根据工作模式不同进行切换
-        f_dist: FiniteDist = input[0]
-        if full_mode:
-            c_dist: FiniteDist = input[0]
-        else:
-            c_dist: FiniteDist = input[1]
-        # 处理条件叠加分布
-        if full_mode:
-            # 返回完整分布 从才获取了非UP开始
-            overlay_dist = self.calc_5star_number_dist(False)
-        else:
-            # 根据参数，返回条件分布
-            overlay_dist = self.calc_5star_number_dist(is_last_UP)
-
-        # 以下全部来自 PityLayer 2023-02-18
-        output_dist = FiniteDist([0])  # 获得一个0分布
-        output_E = 0  # 叠加后的期望
-        output_D = 0  # 叠加后的方差
-        temp_dist = FiniteDist([1]) # 用于优化计算量
-        # 对0位置特殊处理
-        output_dist += float(overlay_dist[0]) * temp_dist
-        for i in range(1, len(overlay_dist)):
-            c_i = float(overlay_dist[i])  # 防止类型错乱的缓兵之策 如果 c_i 的类型是 numpy 数组，则 numpy 会接管 finite_dist_1D 定义的运算返回错误的类型
-            # output_dist += c_i * (c_dist * f_dist ** (i-1))  # 分布累加
-            # 修改一下优化计算量
-            output_dist += c_i * (c_dist * temp_dist)  # 分布累加
-            temp_dist = temp_dist * f_dist
-            output_E += c_i * (c_dist.exp + (i-1) * f_dist.exp)  # 期望累加
-            output_D += c_i * (c_dist.var + (i-1) * f_dist.var + (c_dist.exp + (i-1) * f_dist.exp) ** 2)  # 期望平方累加
-        output_D -= output_E ** 2  # 计算得到方差
+            return count
+        output_dist = _random_sum(count, input[0], input[0] if full_mode else input[1])
         if len(output_dist) > self.max_dist_len:
             max_length = int(self.max_dist_len)
             truncated = output_dist.dist[:max_length]
             output_dist.set_dist(
                 truncated,
                 trim_tail_zeros=False,
-                exp=output_E,
-                var=output_D,
+                exp=output_dist.exp,
+                var=output_dist.var,
                 tail_mass=max(0.0, 1.0 - float(np.sum(truncated))),
                 metadata={
                     'method': 'truncated',
@@ -201,9 +170,6 @@ class ClassicGenshinCommon5starInUPpoolLayer(GachaLayer):
                     'moment_source': 'theoretical',
                 },
             )
-        else:
-            output_dist.exp = output_E
-            output_dist.var = output_D
         return output_dist
 
 class ClassicGenshinCommon5starInUPpoolModel(CommonGachaModel):
@@ -216,12 +182,10 @@ class ClassicGenshinCommon5starInUPpoolModel(CommonGachaModel):
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0, is_last_UP=False) -> Union[FiniteDist, list]:
         return super().__call__(item_num, multi_dist, item_pity, is_last_UP)
 
-    def _build_parameter_list(self, item_pity: int=0, is_last_UP: bool=False) -> list:
-        l1_param = [[], {'item_pity':item_pity}]
-        l2_param = [[], {'is_last_UP':is_last_UP}]
-        parameter_list = [l1_param, l2_param]
-        return parameter_list
-    
+    def _build_parameter_list(self, item_pity: int=0, is_last_UP: bool=False) -> list[dict]:
+        return [{'item_pity': item_pity}, {'is_last_UP': is_last_UP}]
+
+
 class CapturingRadianceModel(GachaModel):
     """捕获明光双计数器猜想：五星层上的状态为 (A,B,大保底)。
 
@@ -280,7 +244,7 @@ class CapturingRadianceModel(GachaModel):
         # 五星等待周期 IID，只有首个五星使用当前水位的条件分布。
         f_dist = self.common_5star(1)
         c_dist = self.common_5star(1, item_pity=item_pity)
-        return PityLayer(count_dist)._forward((f_dist, c_dist), False, 0)
+        return _random_sum(count_dist, f_dist, c_dist)
 
     def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0,
                 cr_counter: int = 1, cr_counter_b: int = 3) -> tuple[float, float]:

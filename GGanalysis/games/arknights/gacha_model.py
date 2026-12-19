@@ -1,5 +1,5 @@
 import numpy as np
-from typing import Union
+from typing import Any, Union
 from GGanalysis.distribution_1d import FiniteDist, cut_dist, p2dist
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
 from GGanalysis.basic_models import BernoulliGachaModel, CommonGachaModel, PityBernoulliModel, PityModel
@@ -59,16 +59,12 @@ class AK_Limit_Model(CommonGachaModel):
         self.layers.append(BernoulliLayer(p, e_error, max_dist_len))
         self.layers.append(CouponCollectorLayer(total_item_types, collect_item))
 
-    def __call__(self, multi_dist: bool = False, item_pity=0, *args: any, **kwds: any) -> Union[FiniteDist, list]:
+    def __call__(self, multi_dist: bool = False, item_pity=0, *args: Any, **kwds: Any) -> Union[FiniteDist, list]:
         return super().__call__(1, multi_dist, item_pity, *args, **kwds)
 
-    def _build_parameter_list(self, item_pity: int = 0, ) -> list:
-        parameter_list = [
-            [[], {'item_pity': item_pity}],
-            [[], {}],
-            [[], {}]
-        ]
-        return parameter_list
+    def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
+        return [{'item_pity': item_pity}, {}, {}]
+
 
 class HardTypePityDP():
     '''
@@ -166,7 +162,6 @@ class AKDirectionalModel(CommonGachaModel):
         self.no_type_pity_dist = no_type_pity_dist
         self.type_pity_gap = type_pity_gap
         self.item_pull_dist = item_pull_dist
-        self.no_type_pity_dist = no_type_pity_dist
         self.type_pull_shift = type_pull_shift
 
     def _get_dist(self, item_num, item_pity, type_pity):

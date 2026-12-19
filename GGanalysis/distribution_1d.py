@@ -37,6 +37,13 @@ def __dir__() -> list[str]:
     return sorted(set(globals()) | set(__all__))
 
 
+def _convolve(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """短实数序列直接卷积，较大问题交给 SciPy 自动选择算法。"""
+    if a.size * b.size <= 512 * 512:
+        return np.convolve(a, b)
+    return _load_scipy('convolve')(a, b)
+
+
 def _irfft_probability(
     spectrum: np.ndarray,
     size: int,
@@ -155,7 +162,7 @@ def dist_squeeze(dist: Union['FiniteDist', np.ndarray], squeeze_factor) -> 'Fini
     arr = np.asarray(arr, dtype=np.float64).ravel()  # 可能拷贝，但不会改原对象
 
     if arr.size == 0:
-        return FiniteDist([1.0])  # 或者按你的语义返回 FiniteDist([0])，看你项目约定
+        return FiniteDist([1.0])
 
     tail = arr[1:]
     n = tail.size
@@ -317,7 +324,7 @@ def independent_item_num_dist(f_dist: 'FiniteDist', pull: int, c_dist: 'FiniteDi
         else:
             ans[item_num] = np.sum(check_dist)
         if item_num < pull:
-            check_dist = _load_scipy('convolve')(check_dist, conv_dist)[:pull+1]
+            check_dist = _convolve(check_dist, conv_dist)[:pull+1]
             # 正整数花费下，获得 k 个目标至少需要 k 抽；清除 FFT 支撑外噪声。
             check_dist[:item_num+1] = 0.0
     ans[:-1] -= ans[1:].copy()
@@ -408,52 +415,28 @@ def accurate_conv(dist_a: 'FiniteDist', dist_b: 'FiniteDist') -> 'FiniteDist':
     ans.var = dist_a.var + dist_b.var
     return ans
 
-class FiniteDist:  # 随机事件为有限个数的分布
-    r'''
-    **有限长一维分布**
+class FiniteDist:
+    r"""非负整数上的一维离散分布，``dist[t]`` 为花费恰好为 t 的概率。
 
-    用于快速进行有限长一维离散分布的相关计算，创建时通过传入分布数组进行初始化，可以代表一个随机变量。
-    本质上是对一个 ``numpy`` 数组的封装，通过利用 FFT、快速幂思想、局部缓存等方法使得各类分布相关的运算能方便高效的进行，有良好的算法复杂度。
+    两个分布相乘表示独立花费的卷积，相加表示系数逐项相加。
+    与标量相乘或相除作用于概率系数。整数幂表示 IID 花费的自卷积；
+    若次数也服从独立分布 B，则 ``A ** B`` 表示 :math:`\sum_i B[i] A^{*i}`。
 
-    - *** 运算** 定义 ``FiniteDist`` 类型和数值之间的 ``*`` 运算为数值乘，将返回 ``FiniteDist.dist`` 和数值进行数乘后的结果；定义两个 ``FiniteDist`` 类型之间的 ``*`` 运算为卷积，即计算两个随机变量相加的分布。
-    - **/ 运算** 定义 ``FiniteDist`` 类型和数值之间的 ``/`` 运算为数值乘，将返回 ``FiniteDist.dist`` 和数值进行数乘后的结果； 定义两个 ``FiniteDist`` 类型之间的 ``+`` 运算为分布叠加，将返回将两个 ``FiniteDist.dist`` 加和后的结果。
-    - **\*\* 运算** 定义 ``FiniteDist`` 类型与整数的 ``**`` 运算为自卷积，将返回卷积自身数值次后的结果；``FiniteDist`` 变量A与另一个 ``FiniteDist`` 变量B的 ``**`` 运算为 :math:`\sum_{i=0}^{len(B)}{A^B[i]}`。
-
-    **类初始化**
-
-    - ``dist`` : 采用列表、numpy数组或者FiniteDist记录的分布信息进行初始化
-    - ``trim_tail_zeros`` : 是否去除分布末尾的0，默认清除。（当尾概率很低又想靠分布长度来体现最极端情况位置时，可以设置为不清除）
-    - ``tail_mass`` : 已知但没有存入数组的概率质量；无法确定时为 ``None``
-
-    **类属性**
-
-    - ``dist`` : 用列表、numpy数组、FiniteDist表示在自然数位置的分布。若不传入初始化分布默认为全部概率集中在0位置，即离散卷积运算的幺元。
-    - ``exp`` ：这个一维分布的期望
-    - ``var`` ：这个一维分布的方差
-    - ``p_sum`` ：这个一维分布所有位置的概率的和
-    - ``tail_mass`` ：已知但没有存入数组的概率质量，与 ``p_sum`` 分开记录
-    - ``entropy_rate`` ：这个一维分布的熵率，即分布的熵除其期望，意义为平均每次尝试的信息量
-    - ``randomness_rate`` ：此处定义的随机度为此分布熵率和概率为 :math:`\\frac{1}{exp}`. 的伯努利信源的熵率的比值，越低则说明信息量越低
-    
-    .. attention:: 
-    
-        ``FiniteDist.dist`` 返回不可写视图，避免绕过缓存管理直接修改数组。
-        局部修改请使用 ``dist[index] = value``；整体替换请使用 ``set_dist``。
-        两种入口都会立即清除旧的卷积、统计量、CDF 和近似信息缓存。
-    
-    **用例**
-
-    .. code:: Python
-
-        # 定义随机变量 dist_a
-        dist_a = FiniteDist([0.5, 0.5])
-        # 定义随机变量 dist_b
-        dist_b = FiniteDist([0, 1])
-        # 通过卷积计算两个随机变量叠加 dist_a + dist_b 的分布
-        dist_a * dist_b
-        # 计算独立同分布的随机变量 dist_b 累加 10 次后的分布
-        dist_b ** 10
-    '''
+    Parameters
+    ----------
+    dist : list, ndarray or FiniteDist, optional
+        初始系数，默认为零花费分布 ``[1]``。
+    trim_tail_zeros : bool
+        是否删除数组末尾的零，默认删除。
+    exp, var : float, optional
+        已知的期望和方差。省略时按需从系数计算。
+    cdf : array_like, optional
+        已知的累计概率。
+    tail_mass : float, optional
+        已知但未存入数组的概率质量，未知时为 None。
+    metadata : dict, optional
+        计算方法、截断位置等附加信息。
+    """
     _cache_size: int = 128  # 默认缓存临时分布数量上限
     def __init__(
         self,
@@ -466,16 +449,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         tail_mass: float | None = None,
         metadata: dict | None = None,
     ) -> None:
-        self.__dist = np.ones(1, dtype=float)
         self._pow_cache = OrderedDict()
-        self._exp = None
-        self._var = None
-        self._p_sum = None
-        self._cdf = None
-        self._entropy_rate = None
-        self._randomness_rate = None
-        self._tail_mass = None
-        self._metadata = None
         self.set_dist(
             [1.0] if dist is None else dist,
             trim_tail_zeros=trim_tail_zeros,
@@ -864,9 +838,9 @@ class FiniteDist:  # 随机事件为有限个数的分布
         return float(-np.expm1(n * np.log1p(-min(1., self.tail_mass))))
 
     def _convolution(self, other: 'FiniteDist', method: str = 'auto') -> 'FiniteDist':
-        convolve = _load_scipy('convolve')
-        values = (convolve(self.dist, other.dist) if method == 'auto'
-                  else convolve(self.dist, other.dist, method=method))
+        a_dist, b_dist = self.__dist, other.__dist
+        values = (_convolve(a_dist, b_dist) if method == 'auto'
+                  else _load_scipy('convolve')(a_dist, b_dist, method=method))
         # 一般线性序列没有概率解释，仅在尾部已知时传播截断信息。
         a, b = self.tail_mass, other.tail_mass
         if (a or b) and (a is not None or abs(self.p_sum-1) < 1e-12) and (
@@ -876,10 +850,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         return FiniteDist(values)
 
     def __add__(self, other: 'FiniteDist') -> 'FiniteDist':
-        '''定义的 + 运算符
-
-        返回两个分布值的和，以0位置对齐
-        '''
+        """按花费对齐并逐项相加。"""
         target_len = max(len(self), len(other))
         ans = np.zeros(target_len, dtype=float)
         ans[:len(self)] = self.__dist
@@ -887,12 +858,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         return FiniteDist(ans)
 
     def __mul__(self, other: Union['FiniteDist', float, int, np.float64, np.int32]) -> 'FiniteDist':
-        '''定义的 * 运算符
-
-        如果两个对象都为 FiniteDist 返回两个分布的卷积
-        如果其中一个对象为 FiniteDist ，另一个对象为数字，返回分布数乘数字后的 FiniteDist 对象
-        '''
-        # TODO 研究是否需要对空随机变量进行特判
+        """两个分布做卷积，标量乘法按比例缩放系数。"""
         if isinstance(other, FiniteDist):
             return self._convolution(other)
         else:
@@ -901,10 +867,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         return self * other
 
     def __truediv__(self, other: Union[float, int]) -> 'FiniteDist':
-        '''定义的 / 运算符
-
-        返回分布数除数字后的 FiniteDist 对象
-        '''
+        """将每个系数除以同一标量。"""
         return FiniteDist(self.dist / other)
     
     def _compute_pow(self, pow_times: int) -> np.ndarray:
@@ -919,32 +882,24 @@ class FiniteDist:  # 随机事件为有限个数的分布
         if pow_times == 0:
             return np.ones(1)
         if pow_times == 1:
-            return self.dist.copy()
-        convolve = _load_scipy('convolve')
-        # 特别优化，如果 pow_times-1 已经记录则直接在此基础上卷积，这里不想更复杂的利用缓存的组合实现了
-        if pow_times >= 1 and pow_times-1 in self._pow_cache:
-            ans = convolve(self.dist, self._pow_cache[pow_times-1])
-        # 没有命中缓存则直接用快速幂思想增倍计算
+            return self.__dist.copy()
+        # 连续查询优先复用相邻幂；其余按二进制拆分，首个非零位直接取值。
+        if pow_times-1 in self._pow_cache:
+            ans = _convolve(self.__dist, self._pow_cache[pow_times-1])
         else:
-            ans = np.ones(1)
-            t = pow_times
-            temp = self.dist.copy()
-            dist_times = 1
-            while t > 0:
-                if t % 2 == 1:
-                    ans = convolve(ans, temp)
-                t = t // 2
-                if t > 0:
-                    # 利用缓存
-                    dist_times *= 2
-                    if dist_times in self._pow_cache:
-                        # 将使用过的条目移动到末尾，表示最近使用
-                        self._pow_cache.move_to_end(dist_times)
-                        temp = self._pow_cache[dist_times]
-                    else:
-                        temp = convolve(temp, temp)
-                        self._pow_cache[dist_times] = temp
-        
+            ans = None
+            power = self.__dist
+            bit = 1
+            while bit <= pow_times:
+                if pow_times & bit:
+                    ans = power if ans is None else _convolve(ans, power)
+                bit <<= 1
+                if bit <= pow_times:
+                    if bit not in self._pow_cache:
+                        self._pow_cache[bit] = _convolve(power, power)
+                    power = self._pow_cache[bit]
+                    self._pow_cache.move_to_end(bit)
+
         # 将计算结果加入缓存
         self._pow_cache[pow_times] = ans
         # 如果缓存超过大小限制，移除最久未使用的条目
@@ -953,11 +908,7 @@ class FiniteDist:  # 随机事件为有限个数的分布
         return ans
 
     def __pow__(self, pow_times: Union['FiniteDist', int]) -> 'FiniteDist':
-        r'''定义的 ** 运算符
-
-        返回分布为 pow_times 个自身分布相卷积的 FiniteDist 对象
-        广义乘方扩展到两个 FiniteDist AB的运算，将返回 \sum{A**B[i]} 的值
-        '''
+        """整数次自卷积，或按独立次数分布混合各次卷积结果。"""
         # 整数乘方
         if isinstance(pow_times, (int, np.integer)):
             pow_times = int(pow_times)

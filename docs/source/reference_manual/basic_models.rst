@@ -47,34 +47,23 @@
    result = collection(init_item=["A"], target_item=["A", "B"])
    assert abs(result.exp - 1 / 0.3) < 1e-8
 
-调用约定与边界
+参数与结果
 --------------------------------------
 
-``GachaModel`` 是空基类，只提供类型层级，不强制子类签名。
-``CommonGachaModel`` 提供抽卡层组合和多目标计算，其典型参数为：
+* ``item_num`` 为目标数。正目标数时，``multi_dist=True`` 返回从零件到目标件数
+  的累计花费分布列表。``CommonGachaModel`` 对零目标直接返回 ``FiniteDist([1])``。
+* ``item_pity`` 为连续未出底层道具的抽数，``up_pity`` 通常按底层道具个数计。
+* 等概率集齐用 ``initial_types`` 和 ``target_types`` 指定已有种数和目标总种数；
+  不等概率集齐用 ``init_item`` 和 ``target_item`` 指定集合。已经达标时花费为零。
+* ``BernoulliGachaModel`` 用 ``calc_pull`` 限定抽数，剩余概率记在 ``tail_mass``。
+  省略上限时自动选长并记录理论期望和方差。
 
-* ``item_num``：需要获得的目标个数。
-* ``multi_dist``：为真且目标数大于零时，返回从索引 0 到 ``item_num`` 的
-  累计花费分布列表；索引 0 是零花费分布。
-* ``item_pity``：当前已经连续未获得底层道具的抽数，不是下一抽的编号。
-* ``up_pity``：上层保底进度，通常以底层道具次数计，不应当作抽数。
+设首次条件分布为 ``c``，后续重置周期分布为 ``f``，获得 n 件的花费分布为
+``c * f ** (n - 1)``。首次花费与后续周期独立，后续周期独立同分布。
+有跨次状态依赖时，见 :doc:`../start_using/stateful_models`。
 
-当前 ``CommonGachaModel(item_num=0, multi_dist=True)`` 仍直接返回
-``FiniteDist([1])``，不是单元素列表。调用者应单独处理零目标。
-集齐模型使用 ``initial_types`` / ``target_types`` 或 ``init_item`` / ``target_item``，
-不套用普通多目标参数。等概率集齐的 ``target_types`` 表示累计拥有多少种，包含已拥有种类。
-``BernoulliGachaModel`` 使用 ``calc_pull`` 指定计算上限，不提供 ``multi_dist``。
-
-设首次条件花费分布为 ``c``，完全重置后的花费分布为 ``f``，则
-``CommonGachaModel`` 对正整数 ``n`` 返回 ``c * f ** (n - 1)``。
-这要求首次花费与后续周期独立，后续周期之间独立同分布。
-若获得目标后仍继承影响未来的状态，不能直接套用此组合，见
-:doc:`../start_using/stateful_models`。
-
-自动截断模型的 ``e_error`` 通常控制期望相对误差，不能当作每个概率点的误差上限。
-``max_dist_len`` 是迭代停止阈值，倍增搜索可能超过该值。
-``BernoulliGachaModel`` 自动长度模式会记录理论期望、方差和尾部质量；显式
-``calc_pull`` 模式不附带这些理论统计量。截断对象的统计解释见 :doc:`basic_tools`。
+自动选长时，``e_error`` 用于期望等收敛检查，``max_dist_len`` 为倍增停止阈值，
+实际长度可能更长。截断结果的解释见 :doc:`basic_tools`。
 
 只求期望与方差
 --------------------------------------
@@ -95,10 +84,7 @@
    assert collect.moments(initial_types=0) == (4.5, 5.25)
    assert collect.moments(initial_types=2) == (0., 0.)
 
-若已生成分布，直接访问缓存的 ``exp``、``var`` 和 ``cdf`` 即可。
-求分位点或预算内概率需要分布信息，仅凭两阶矩无法确定。
-零目标或已经集齐时，新增花费为零，分布为 ``[1]``。显式指定
-``BernoulliGachaModel`` 的 ``calc_pull`` 时，未达标概率记录在 ``tail_mass`` 中。
+已有分布可直接读取 ``exp``、``var`` 和 ``cdf``。
 
 API
 --------------------------------------
