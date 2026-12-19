@@ -1,13 +1,16 @@
 # 明日方舟国服寻访机制与模型
 
-核对至 2026-12-19。**2023 年的单 UP 定向选调已实现，2025 年新增的常驻双 UP 选调仅支持首份指定目标。** 下表按零垫抽、从本期起点开始计算，均值指完成该行目标所需的抽数。代码见 [gacha_model.py](gacha_model.py)。
+核对至 2026-12-19。下表按零垫抽、从本期起点开始计算，均值指完成该行目标所需的抽数。代码见 [gacha_model.py](gacha_model.py)。
 
 | 想计算什么 | 调用入口 | 平均抽数 | 适用范围 |
 |---|---|---:|---|
 | 任意六星 | `common_6star()` | 34.59 | 最迟第 99 抽 |
 | 限时标准单 UP | `single_up_6star()` | 66.16 | 本期定向选调尚未使用，首份最迟第 249 抽 |
 | 单 UP 已用掉选调 | `single_up_6star_old(1)` | 69.19 | 只保留六星水位和 50% 的条件出率 |
-| 常驻标准或中坚双 UP 中的指定一人 | `new_first_dual_up_specific_6star()` | 119.67 | 2025 年新增的两档选调，仅算首份，最迟第 399 抽 |
+| 常驻标准或中坚双 UP 中的指定一人 | `new_dual_up_specific_6star()` | 119.67 | 两档选调，支持多份，首份最迟第 399 抽 |
+| 常驻标准或中坚双 UP 各一份 | `new_dual_up_both_6star()` | 173.17 | 两人各一份最迟第 399 抽，可分别指定还缺几份 |
+| 当期限定六星 | `limited_up_6star_with_rewards()` | 95.74 | 300 抽赠送一次，每 300 张契约再换一份 |
+| 常规限定池两名当期 UP 各得一份 | `limited_both_up_6star_with_rewards()` | 142.07 | 含赠送，攒够契约即补齐，最迟第 300 抽 |
 | 常规限定池当期双 UP 中的指定一人 | `limited_up_6star(1)` | 98.84 | 只计自然抽取，不含赠送和兑换 |
 | 常规限定池两名当期 UP 各得一份 | `limited_both_up_6star()` | 148.26 | 从两名都未获得开始，只计自然抽取 |
 
@@ -31,9 +34,26 @@
 
 模型按普通六星中两名 UP 各占 25%、第一档选调各占 50% 计算。若指定目标至今未出，第一档必然给了另一人，第二档便可确定目标。因此从新池开始，首份最多需要 300 + 99 抽。
 
-- **旧入口** `dual_up_specific_6star_old` 无选调。`dual_up_specific_6star` 使用[旧统计假说](https://www.bilibili.com/video/BV1ib411f7YF/)，从第 202、402 抽起等待六星。两者都不等价于现行两档选调。[绘图脚本](figure_plot.py)的双 UP 图仍使用后者。
-- **多份限制** 新入口从第二份起直接按无选调卷积。若目标自然获得较早，仍可能有未用的选调。以同一池 300 抽内至少获得两份指定 UP 为例，逐抽保留六星水位、选调结果和目标份数，递推得约 71.52%，直接传 `item_num=2` 只得到约 67.42%。
-- **中途接续** 当前实现只检查是否跨过阈值，无法完整表达已经过线却仍在等待六星的状态。例如第 300 抽出了非目标六星，第 301 抽未出六星且目标仍未获得，传 `type_pity=301, item_pity=1` 会得到总质量仅约 0.49003 的分布。此时第二档已锁定目标，直接用 `common_6star(item_pity=1)`。若第一档还待兑现，还要保留到第二档的实际剩余抽数，不能简单把累计数压回 150。
+`new_dual_up_specific_6star` 逐抽跟踪六星水位、获得份数和首档结果。旧名称 `new_first_dual_up_specific_6star` 也使用这套算法。零垫抽时，300 抽内至少得到两份指定 UP 的概率约为 **71.52%**。
+
+- `type_pity` 填本期累计抽数，不能封顶。若一直抽本池，可用累计数减去 `item_pity` 推算上次六星的位置。它严格超过 150 时首档已兑现，严格超过 300 时两档均已兑现。
+- 中途抽过另一个共享六星水位的池时，显式传入本期已兑现的选调档数 `selections_used=0/1/2`。例如本池累计 160 抽，首档尚未兑现，刚在另一标准池出了六星，应填 `type_pity=160, item_pity=0, selections_used=0`。已过线但未兑现的档位仍待下个六星，模型按档位顺序每个六星最多兑现一档。
+- **首档已兑、第二档未兑时**，`first_pick` 传首档给出的 `'A'` 或 `'B'`，也可填首档给 A 的条件概率。省略时按此前从未获得目标推断，首档必为另一名。`target` 默认为 `'A'`，份数只计从现在起新增的部分。
+- **历史入口** `dual_up_specific_6star_old` 无选调。`dual_up_specific_6star` 使用[旧统计假说](https://www.bilibili.com/video/BV1ib411f7YF/)，从第 202、402 抽起等待六星。
+
+```python
+import GGanalysis.games.arknights as AK
+
+# 本期已抽 301 次，上次出六星是第 300 抽。首档给 B，下一名六星必为 A。
+d = AK.new_dual_up_specific_6star(type_pity=301, item_pity=1, first_pick='B')
+print(d[1])  # 0.02
+
+# 从本期起点抽到两份 A 和一份 B
+pair = AK.new_dual_up_both_6star(item_num_a=2, item_num_b=1)
+print(pair.cdf[300])  # 约 65.28%
+```
+
+同时追两人时，一次选调开出的角色决定了下一档是谁，不能把两条单人概率相乘。`new_dual_up_both_6star` 分别记录 A、B 的份数。若从两档之间开始，默认首档结果等可能；已知首档结果时传入 `first_pick`。
 
 ## 限定双 UP，区分自然抽取、赠送和兑换
 
@@ -41,16 +61,22 @@
 
 自 [2024 年 5 月「何以为我」](https://ak.hypergryph.com/news/2024041661.html)起，累计 300 抽可**额外领取一次当期限定干员**，不重置六星水位，也不额外发契约。每抽另得一张寻访数据契约。[2026 年 11 月「将雪投火」](https://ak.hypergryph.com/news/4916.html)中，当期两名六星各需 300 张兑换，部分往期限定需 200 张，指定五星需 75 张。兑换名单及价格以当期公告为准。
 
-例如从零持有出发，300 抽时领取赠送的一份，并把全部契约换成同一名当期限定。满潜共需六份，因此自然抽到至少四份即可。
+`limited_up_6star_with_rewards` 的 `pulls` 为本期累计抽数，`contracts` 为未消耗的契约，省略时按每满 300 张已兑换处理。已满 300 抽默认已领赠送，若尚未领取可传 `gift_claimed=False`。`target='other'` 表示另一名当期 UP，只计自然抽取与兑换。集齐两人时，`limited_both_up_6star_with_rewards` 保留契约到足够补齐所有缺口才兑换。
+
+自然出货、赠送、兑换可在同一抽同时生效，赠送和兑换都不重置六星水位。从零持有出发，满潜需六份，300 抽时有一赠一换，自然抽到至少四份即可。
 
 ```python
 import GGanalysis.games.arknights as AK
 
-print(AK.limited_up_6star(4).cdf[300])  # 约 33.02%，含一赠一换
-print(AK.limited_up_6star(5).cdf[300])  # 约 14.88%，仅计一份兑换
+full = AK.limited_up_6star_with_rewards(6)
+print(full.cdf[300])  # 约 33.02%，含一赠一换
+print(AK.limited_up_6star_with_rewards(6, gift=False).cdf[300])  # 约 14.88%，仅计兑换
+print(AK.limited_both_up_6star_with_rewards().exp)  # 约 142.07 抽
 ```
 
-[旧示例](../../../docs/source/games/arknights/index.rst)和绘图参数 `direct_exchange=300` 只处理兑换。联动另看专池公告，例如 [2026 年「石白深蓝之夜」](https://ak.hypergryph.com/news/1457)采用每 120 抽内必得一次目标、获得后重计的规则，当前无专用入口。
+[绘图脚本](figure_plot.py)直接使用模型返回的累计分布，避免重复计入兑换。更多用例见[抽卡模型文档](../../../docs/source/games/arknights/index.rst)。
+
+联动另看专池公告，例如 [2026 年「石白深蓝之夜」](https://ak.hypergryph.com/news/1457)采用每 120 抽内必得一次目标、获得后重计的规则，当前无专用入口。
 
 ## 五星及以下的近似
 

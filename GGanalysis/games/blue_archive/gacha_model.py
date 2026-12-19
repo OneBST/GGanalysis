@@ -1,319 +1,213 @@
-from GGanalysis.distribution_1d import FiniteDist, cdf2dist, dist_squeeze
-from GGanalysis.markov.coupon_collection import GeneralCouponCollection
-from GGanalysis.basic_models import BernoulliGachaModel
+"""蔚蓝档案招募。国服点数兑换与日服、国际服积分制分别建模，来源见 GACHA_MECHANICS.md。"""
+
 import numpy as np
 
+from GGanalysis.basic_models import BernoulliGachaModel, PityModel
+from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.markov import GeneralCouponCollection, event_count_state_dist
+from GGanalysis.state_distribution import StateDist
+
 __all__ = [
-    'P_3',
-    'P_2',
-    'P_1',
-    'P_2_TENPULL',
-    'P_1_TENPULL',
-    'P_3UP',
-    'P_2UP',
-    'up_3star',
-    'up_2star',
-    'SimpleDualCollection',
-    'pull_exchange_dp_1',
-    'pull_exchange_dp_10',
-    'get_common_refund',
-    'STANDER_3STAR',
-    'EXCHANGE_PULL',
+    'P_3', 'P_2', 'P_1', 'P_2_TENPULL', 'P_1_TENPULL', 'P_3UP', 'P_2UP',
+    'up_3star', 'up_2star', 'SimpleDualCollection', 'pull_exchange_dp_1',
+    'pull_exchange_dp_10', 'get_common_refund', 'STANDER_3STAR', 'EXCHANGE_PULL',
+    'PITY_3STAR_CHARGE', 'CHARGE_TICKET_MILESTONES', 'up_3star_charge',
+    'charge_state_dist', 'charge_dual_collection', 'charge_ten_pull_cost',
 ]
 
-P_3 = 0.03
-P_2 = 0.185
-P_1 = 0.785
-
-"""
-十连抽时2星综合概率
-= E(十连抽到的2星数量) / 10
-= (E(前9抽抽到的2星数量) + P(第10抽抽到2星)) / 10
-= (9 * P(第1抽抽到2星) + P(第10抽抽到2星 | 前9抽未抽到2星及以上) * P(前9抽未抽到2星及以上) + P(第10抽抽到2星 | 前9抽已抽到2星及以上) * P(前9抽已抽到2星及以上)) / 10
-= (9 * 18.50 % + 97 % * 78.50 % ^ 9 + 18.50 % * (1 - 78.50 % ^ 9)) / 10
-= 198539059901039401398249/1024000000000000000000000
-= 0.19388580068460878
-"""
-P_2_TENPULL = (9 * P_2 + (1 - P_3) * P_1 ** 9 + P_2 * (1 - P_1 ** 9)) / 10
-P_1_TENPULL = 1 - 0.03 - P_2_TENPULL
-
-P_3UP = 0.007
-P_2UP = 0.03
-
-STANDER_3STAR = 20
+P_3, P_2, P_1 = 0.03, 0.185, 0.785
+P_3UP, P_2UP = 0.007, 0.03
+STANDER_3STAR = 20  # 旧专栏的非 UP 三星人数示例
 EXCHANGE_PULL = 200
 
+# 十连全为一星时末位改为二星，三星率不变。
+P_2_TENPULL = P_2 + P_1**10 / 10
+P_1_TENPULL = 1 - P_3 - P_2_TENPULL
 up_3star = BernoulliGachaModel(P_3UP)
 up_2star = BernoulliGachaModel(P_2UP)
 
-class SimpleDualCollection():
-    '''考虑一直抽一个池，同时集齐两个卡池UP的概率'''
-    def __init__(self, base_p=P_3, up_p=P_3UP, other_charactors=STANDER_3STAR) -> None:
-        self.model = GeneralCouponCollection([up_p, (base_p-up_p)/other_charactors], ['A_UP', 'B_UP'])
-    
-    def get_dist(self, calc_pull=EXCHANGE_PULL):
-        M = self.model.collection_dp(calc_pull)
-        end_state = self.model.encode_state_number(['A_UP', 'B_UP'])
-        a_state = self.model.encode_state_number(['A_UP'])
-        b_state = self.model.encode_state_number(['B_UP'])
-        none_state = self.model.encode_state_number([])
-        both_ratio = M[end_state, :]
-        a_ratio = M[a_state, :]
-        b_ratio = M[b_state, :]
-        none_ratio = M[none_state, :]
-        return both_ratio, a_ratio, b_ratio, none_ratio
-        
-def pull_exchange_dp_1(base_p=P_3, up_p=P_3UP, other_charactors=STANDER_3STAR, exchange_pos=EXCHANGE_PULL):
-    '''在重复角色获得神名文字无价值情情况下用最低抽数集齐的策略，即会切换卡池抽，每次单抽'''
-    # 即获得了A后就换到B池继续抽的情况
-    import numpy as np
-    # A为默认先抽角色 B默认为后抽角色
-    # 设置状态有三：两者都集齐了的状态11，获得了A的状态01，获得了B的状态10，两者都没有的00
-    max_pull = exchange_pos * 2
-    M = np.zeros((max_pull+1, 4), dtype=float)
-    M[0, 0] = 1
-    # 根据状态转移进行DP
-    for pull in range(1, max_pull+1):
-        M[pull, 0] += M[pull-1, 0] * (1-up_p-(base_p-up_p)/other_charactors)
 
-        M[pull, 1] += M[pull-1, 0] * up_p
-        M[pull, 1] += M[pull-1, 1] * (1-up_p)
+# 日服 2026-07-29、国际服 2026-11-10 起。只对当前池的指定 UP 计命中。
+_HALF_CHARGE = 100
+_FULL_CHARGE = 200
+PITY_3STAR_CHARGE = np.full(_FULL_CHARGE + 1, P_3UP)
+PITY_3STAR_CHARGE[[0, _HALF_CHARGE, _FULL_CHARGE]] = [0., .5, 1.]
+PITY_3STAR_CHARGE.setflags(write=False)
+CHARGE_TICKET_MILESTONES = (70, 130, 150, 170, 270, 330, 350, 370)
 
-        M[pull, 2] += M[pull-1, 0] * (base_p-up_p)/other_charactors
-        M[pull, 2] += M[pull-1, 2] * (1-up_p)
+up_3star_charge = PityModel(PITY_3STAR_CHARGE)
 
-        M[pull, 3] += M[pull-1, 2] * up_p
-        M[pull, 3] += M[pull-1, 1] * up_p
-        M[pull, 3] += M[pull-1, 3]
 
-        # 以下是用于验证的不更换卡池的策略
-        # M[pull, 0] += M[pull-1, 0] * (1-up_p-(base_p-up_p)/other_charactors)
+def charge_state_dist(pulls: int, item_pity: int = 0) -> StateDist:
+    """计算固定抽数后的 UP 份数和剩余招募积分。
 
-        # M[pull, 1] += M[pull-1, 0] * up_p
-        # M[pull, 1] += M[pull-1, 1] * (1-(base_p-up_p)/other_charactors)
+    Parameters
+    ----------
+    pulls : int
+        实际招募次数，包含票券支付的抽数。每抽只追踪当前池 UP。
+    item_pity : int
+        进入本池前同类招募已有的积分，范围 0～199。
 
-        # M[pull, 2] += M[pull-1, 0] * (base_p-up_p)/other_charactors
-        # M[pull, 2] += M[pull-1, 2] * (1-up_p)
+    Returns
+    -------
+    StateDist
+        coeff[k, c] 为新获得 k 份 UP 且剩余 c 分的概率，适合查询十连结束状态。
+    """
+    p = PITY_3STAR_CHARGE[1:]
+    hit = np.zeros((_FULL_CHARGE, _FULL_CHARGE))
+    hit[0] = p
+    miss = np.diag(1 - p[:-1], k=-1)
+    initial = np.zeros(_FULL_CHARGE)
+    initial[item_pity] = 1.
+    return event_count_state_dist([miss, hit], initial, pulls)
 
-        # M[pull, 3] += M[pull-1, 2] * up_p
-        # M[pull, 3] += M[pull-1, 1] * (base_p-up_p)/other_charactors
-        # M[pull, 3] += M[pull-1, 3]
 
-    cdf = M[:, 3].copy()
-    # 第一井后，已经抽到任一目标时可兑换另一个目标。
-    cdf[exchange_pos:] += M[exchange_pos:, 1]
-    cdf[exchange_pos:] += M[exchange_pos:, 2]
-    # 第二井保证可以用两次兑换集齐两个目标。
-    cdf[max_pull] = 1
+def charge_dual_collection(
+    item_pity: int = 0, *, ten_pull: bool = False, second_pity: int | None = None,
+    cross_p: float = 0., cross_p_100: float = 0.,
+) -> FiniteDist:
+    """积分制下从两人都未拥有开始，先抽 A 池，获得 A 后换 B 池。
+
+    Parameters
+    ----------
+    item_pity : int
+        A 池初始积分，范围 0～199。
+    ten_pull : bool
+        为真时只能整十连换池和停手。十连内部仍逐位重置、累积积分。
+    second_pity : int or None
+        同类池传 None，换池时沿用当前积分。不同类池传 B 的独立初始积分，可为 0。
+    cross_p, cross_p_100 : float
+        A 池普通位、100 分位直接出 B 的每抽概率，均为无条件概率。
+        默认 B 不在 A 池。提前获得 B 计入集齐，但不清零 A 的计数。
+
+    Returns
+    -------
+    FiniteDist
+        集齐两人的实际抽数分布，十连模式的下标仍为抽数。未扣里程赠券。
+    """
+    up = PITY_3STAR_CHARGE[1:]
+    cross = np.full(_FULL_CHARGE, cross_p, dtype=float)
+    cross[_HALF_CHARGE-1], cross[-1] = cross_p_100, 0.
+    if np.any(cross < 0) or np.any(cross > 1-up):
+        raise ValueError('同一抽获得 A 或 B 的总概率不能超过 1，且各项应非负')
+    batch = 10 if ten_pull else 1
+    miss = 1 - up
+    neither_rate = miss - cross
+    # 四行对应 A 池中均无、仅 B、仅 A（十连未结束），以及 B 池中仅 A。
+    live = np.zeros((4, _FULL_CHARGE))
+    live[0, item_pity] = 1.
+    pmf = np.zeros(2*_FULL_CHARGE + 1)
+    for t in range(1, len(pmf)):
+        neither, only_b, only_a, in_b = live
+        pmf[t] = only_b @ up + only_a @ cross + in_b @ up
+        nxt = np.zeros_like(live)
+        nxt[0, 1:] = (neither * neither_rate)[:-1]
+        nxt[1, 1:] = (only_b * miss + neither * cross)[:-1]
+        nxt[2, 0] = (neither + only_a) @ up
+        nxt[2, 1:] = (only_a * neither_rate)[:-1]
+        nxt[3, 1:] = (in_b * miss)[:-1]
+        if t % batch == 0:
+            if second_pity is None:
+                nxt[3] += nxt[2]
+            else:
+                nxt[3, second_pity] += nxt[2].sum()
+            nxt[2] = 0.
+        live = nxt
+    if ten_pull:
+        groups = pmf[1:].reshape(-1, batch)
+        groups[:, -1] = groups.sum(axis=1)
+        groups[:, :-1] = 0.
+    return FiniteDist(pmf)
+
+
+def charge_ten_pull_cost(dist: FiniteDist, mileage: int = 0) -> FiniteDist:
+    """将全程十连的完成抽数换算成需自行支付的抽数。
+
+    Parameters
+    ----------
+    dist : FiniteDist
+        同一期内达成目标的实际抽数分布。多目标换池时须先按十连决策。
+    mileage : int
+        本期已累计里程。假设此前赠券已用完，新增十连券到账后优先用于下一轮。
+
+    Returns
+    -------
+    FiniteDist
+        下标为自行支付的抽数（10 的倍数）。最后一轮才获得的券不抵扣本轮。
+    """
+    rounds = (np.arange(len(dist)) + 9) // 10
+    milestones = np.asarray(CHARGE_TICKET_MILESTONES)
+    before = mileage + 10*np.maximum(rounds-1, 0)
+    tickets = np.searchsorted(milestones, before, side='right') - np.searchsorted(
+        milestones, mileage, side='right')
+    return FiniteDist(np.bincount(10*(rounds-tickets), weights=dist.dist), tail_mass=dist.tail_mass)
+
+
+# 国服点数兑换：自然抽到 UP 不消耗点数，同期共享兑换。
+class SimpleDualCollection:
+    """始终抽 A 池，计算自然抽到同期两位 UP 的情况，不计兑换。"""
+
+    def __init__(self, base_p: float = P_3, up_p: float = P_3UP,
+                 other_charactors: int = STANDER_3STAR) -> None:
+        self.model = GeneralCouponCollection(
+            [up_p, (base_p-up_p)/other_charactors], ['A_UP', 'B_UP'])
+
+    def get_dist(self, calc_pull: int = EXCHANGE_PULL) -> tuple[np.ndarray, ...]:
+        """依次返回 0 至 calc_pull 抽时集齐、仅 A、仅 B、均无的概率数组。"""
+        states = self.model.collection_dp(calc_pull)
+        return states[3], states[1], states[2], states[0]
+
+
+def _dual_probabilities(a: float, b: float, batches: int, batch: int,
+                        switch: bool) -> tuple[np.ndarray, np.ndarray]:
+    """A 池单抽获得 A、B 的概率为 a、b。返回每批结束时均无、恰有一人的概率。"""
+    pulls = np.arange(batches+1)*batch
+    none = (1-a-b)**pulls
+    if switch:
+        # 一批从均无转到恰好一人的概率。已有一人后只需等另一池的 UP。
+        one = np.zeros_like(none)
+        wait = (1-a)**batch
+        gain = wait + (1-b)**batch - 2*(1-a-b)**batch
+        for i in range(1, len(one)):
+            one[i] = one[i-1]*wait + none[i-1]*gain
+    else:
+        one = (1-a)**pulls + (1-b)**pulls - 2*none
+    return none, one
+
+
+def _exchange_cdf(base_p: float, up_p: float, other_charactors: int,
+                  exchange_pos: int, batch: int, switch: bool) -> np.ndarray:
+    """固定大小的一批抽完后才换池。第一井可补缺一人，第二井必齐。"""
+    batches = (2*exchange_pos + batch-1)//batch
+    none, one = _dual_probabilities(up_p, (base_p-up_p)/other_charactors, batches, batch, switch)
+    first = (exchange_pos + batch-1)//batch
+    cdf = 1 - none
+    cdf[:first] -= one[:first]
+    if batch == 1 and first > 1:
+        cdf[1] = 0.
+    cdf[-1] = 1.
     return cdf
 
-def pull_exchange_dp_10(base_p=P_3, up_p=P_3UP, other_charactors=STANDER_3STAR, exchange_pos=EXCHANGE_PULL):
-    '''在重复角色获得神名文字无价值情情况下用最低抽数集齐的策略，即会切换卡池抽，每次十连抽'''
-    a, b = up_p, (base_p-up_p)/other_charactors
-    # 设置每种状态下的转移矩阵，开始位置为先抽A卡池
-    M_A = np.array([[1-a-b, 0, 0, 0],
-                    [a, 1-b, 0, 0],
-                    [b, 0, 1-a, 0],
-                    [0, b, a, 1]])
-    M_B = np.array([[1-a-b, 0, 0, 0],
-                    [b, 1-a, 0, 0],
-                    [a, 0, 1-b, 0],
-                    [0, a, b, 1]])
-    # 十连自乘10次
-    M_A_10 = np.linalg.matrix_power(M_A, 10)
-    M_B_10 = np.linalg.matrix_power(M_B, 10)
-    # 得到策略组合后的矩阵
-    M = np.hstack((M_A_10[:, [0]], M_B_10[:, [1]], M_A_10[:, [2]], M_B_10[:, [3]]))
-    
-    # 递推得到结果
-    k = int(exchange_pos/10) * 2 # 十连次数
-    ans = np.zeros((k+1, 4), dtype=float)
-    x = np.array([1, 0, 0, 0])
-    # 计算所有情况
-    for i in range(0, k+1):
-        ans[i, :] = x
-        x = np.matmul(M, x)
 
-    # 对井的情况进行处理
-    ans[20:, 3] += ans[20:, 1]
-    ans[20:, 3] += ans[20:, 2]
-    ans[40:, 3] = 1
-
-    return ans[:, 3]
-
-def no_exchange_dp_10(base_p=P_3, up_p=P_3UP, other_charactors=STANDER_3STAR, exchange_pos=EXCHANGE_PULL):
-    '''上面的函数的不切换抽到井版本'''
-    a, b = up_p, (base_p-up_p)/other_charactors
-    # 设置每种状态下的转移矩阵，开始位置为先抽A卡池
-    M_A = np.array([[1-a-b, 0, 0, 0],
-                    [a, 1-b, 0, 0],
-                    [b, 0, 1-a, 0],
-                    [0, b, a, 1]])
-    # 十连自乘10次
-    M_A_10 = np.linalg.matrix_power(M_A, 10)
-    # 得到策略组合后的矩阵
-    M = M_A_10
-    
-    # 递推得到结果
-    k = int(exchange_pos/10) * 2 # 十连次数
-    ans = np.zeros((k+1, 4), dtype=float)
-    x = np.array([1, 0, 0, 0])
-    # 计算所有情况
-    for i in range(0, k+1):
-        ans[i, :] = x
-        x = np.matmul(M, x)
-
-    # 对井的情况进行处理
-    ans[20:, 3] += ans[20:, 1]
-    ans[20:, 3] += ans[20:, 2]
-    ans[40:, 3] = 1
-
-    return ans[:, 3]
-
-def get_common_refund(rc3=0.5, rc2=1, rc1=1,has_up=False):
-    '''按每个卡池抽200计算的平均每抽神名文字返还'''
-    e_up = 0  # 超出1个数量的期望
-    if has_up:
-        e_up = EXCHANGE_PULL * P_3UP + 1  # 实质上就是线性上移
-    else:
-        e_up = EXCHANGE_PULL * P_3UP  # 井和超出1个部分减一相互抵消
-    rc_up = e_up / EXCHANGE_PULL
-    return ((P_3-P_3UP) * rc3 + rc_up) * 50  + P_2_TENPULL * 10 * rc2 + P_1_TENPULL * 1 * rc1
+def pull_exchange_dp_1(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+                       exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
+    """国服点数制，出 A 即换 B 池，返回按单抽索引的双目标集齐 CDF。"""
+    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 1, True)
 
 
-if __name__ == '__main__':
-    import copy
-    import matplotlib.pyplot as plt
-    
-    # 平稳时来自保底的比例
-    print("平稳时来自保底的比例为", 1/(EXCHANGE_PULL*0.03+1), "UP来自保底的比例为", 1/(EXCHANGE_PULL*0.007+1))
+def pull_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+                        exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
+    """国服点数制，每个十连结束可换池，返回按十连索引的双目标集齐 CDF。"""
+    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 10, True)
 
-    # 十连的实际综合概率
-    print(f"十连时三星概率{P_3} 两星概率{P_2_TENPULL} 一星概率{P_1}，两星概率相比不十连提升{100*(P_2_TENPULL/P_2-1)}%")
 
-    # 计算单抽仅获取UP抽数期望（拥有即算，在200抽抽到时虽然可以多井一个但也算保证获取一个UP
-    model = SimpleDualCollection(other_charactors=STANDER_3STAR)
-    both_ratio, a_ratio, b_ratio, none_ratio = model.get_dist(calc_pull=EXCHANGE_PULL*2)
-    temp_dist_1 = both_ratio+a_ratio
-    temp_dist_1 = temp_dist_1[:201]
-    temp_dist_1[200] = 1
-    temp_dist_1 = cdf2dist(temp_dist_1)
-    print("含井单抽仅获取UP角色的抽数期望", temp_dist_1.exp)
-    # 含井单抽仅获取UP角色的抽数期望 107.80200663752993
+def no_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+                      exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
+    """国服点数制，始终抽 A 池，返回按十连索引的含兑换集齐 CDF。"""
+    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 10, False)
 
-    # 计算十连抽仅获取UP抽数期望（拥有即算，在200抽抽到时虽然可以多井一个但也算保证获取一个UP
-    temp_dist_1_tenpull = both_ratio+a_ratio
-    temp_dist_1_tenpull = temp_dist_1_tenpull[:201]
-    temp_dist_1_tenpull[200] = 1
-    temp_dist_1_tenpull = cdf2dist(temp_dist_1_tenpull)
-    temp_dist_1_tenpull = dist_squeeze(temp_dist_1_tenpull, 10)
-    print("含井十连仅获取UP角色的抽数期望", temp_dist_1_tenpull.exp*10)
-    # 含井十连仅获取UP角色的抽数期望 111.24149841754267
 
-    # 计算获取同期两个UP，采用抽1井1方法的期望（按照每次十连，出了对应学生就换池的方法进行)
-    temp_dist_dual_1 = cdf2dist(pull_exchange_dp_1())
-    print("一直单抽，抽1井1获得角色即换池策略下获得同时UP的两类角色的抽数期望", temp_dist_dual_1.exp)
-    # 一直单抽，抽1井1获得角色即换池策略下获得同时UP的两类角色的抽数期望 181.71405074051484
-
-    # 计算获取同期两个UP，采用抽1井1方法的期望（按照每次十连，出了对应学生就换池的方法进行)
-    temp_dist_dual_10 = cdf2dist(pull_exchange_dp_10())
-    print("一直十连抽，抽1井1获得角色即换池策略下获得同时UP的两类角色的抽数期望", temp_dist_dual_10.exp*10)
-    # 一直十连抽，抽1井1获得角色即换池策略下获得同时UP的两类角色的抽数期望 185.85079879472937
-
-    # 计算获取同期两个UP，采用抽1井1方法的期望（按照每次十连，但是不换池的方法)
-    temp_dist_dual = cdf2dist(no_exchange_dp_10())
-    print("不换池情况的期望", temp_dist_1.exp*10)
-
-    # 计算含/不含井的神名文字返还
-
-    # 粗估UP池内抽满一个角色的期望(含兑换，按无限平均估算，按5:1兑换并认为其他角色都已拥有)，3星升级5星需要220神名文字
-    # 这个计算严重失真，因为不是这么有机会可以井到
-    E_up_pull = (P_3UP + 1/200) * 100 # + get_common_refund(rc3=1, has_up=1) * 0.2
-    left = 220 # - 107.80200663752993 * get_common_refund(rc3=0.5, has_up=0) * 0.2
-    print("拥有角色后，每抽平均获得角色神名文字:", E_up_pull)
-    print("抽满一个角色的估计抽数是:", 107.80200663752993 + left / E_up_pull)
-    # 抽满一个角色的估计抽数是: 291.13533997086324
-
-    # 新卡池逻辑
-    ans = np.zeros(201)
-    left = 1
-    for i in range(1, 100):
-        ans[i] = left * P_3UP
-        left *= 1 - P_3UP
-    ans[100] = 0.5 * left
-    left *= 0.5
-    for i in range(101, 200):
-        ans[i] = left * P_3UP
-        left *= 1 - P_3UP
-    ans[200] = left
-
-    # 抽1个
-    new_1_up3 = FiniteDist(ans)
-    # 抽2个
-    new_2_up3 = new_1_up3 ** 2
-
-    # 对比新旧卡池获取1个、2个UP角色的累计分布
-    old_1_up3 = temp_dist_1
-    old_2_up3 = cdf2dist(pull_exchange_dp_1())
-
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5), dpi=120)
-    comparison_data = (
-        (axes[0], old_1_up3, new_1_up3, 'Obtain 1 UP'),
-        (axes[1], old_2_up3, new_2_up3, 'Obtain 2 UPs'),
-    )
-    for ax, old_dist, new_dist, title in comparison_data:
-        ax.plot(
-            np.arange(len(old_dist)),
-            old_dist.cdf,
-            label=f'Old (E={old_dist.exp:.2f})',
-            drawstyle='steps-post',
-            linewidth=2,
-        )
-        ax.plot(
-            np.arange(len(new_dist)),
-            new_dist.cdf,
-            label=f'New (E={new_dist.exp:.2f})',
-            drawstyle='steps-post',
-            linewidth=2,
-        )
-        ax.set_title(title)
-        ax.set_xlabel('Pulls')
-        ax.set_ylabel('CDF')
-        ax.set_ylim(0, 1.02)
-        ax.grid(alpha=0.3)
-        ax.legend()
-
-    fig.suptitle('Blue Archive: Old vs New Banner')
-    fig.tight_layout()
-
-    # 对比新旧卡池获取1个、2个UP角色的概率质量分布
-    fig_dist, axes_dist = plt.subplots(1, 2, figsize=(14, 5), dpi=120)
-    distribution_data = (
-        (axes_dist[0], old_1_up3, new_1_up3, 'Obtain 1 UP'),
-        (axes_dist[1], old_2_up3, new_2_up3, 'Obtain 2 UPs'),
-    )
-    for ax, old_dist, new_dist, title in distribution_data:
-        ax.plot(
-            np.arange(len(old_dist)),
-            old_dist.dist,
-            label='Old',
-            drawstyle='steps-mid',
-            linewidth=1.5,
-        )
-        ax.plot(
-            np.arange(len(new_dist)),
-            new_dist.dist,
-            label='New',
-            drawstyle='steps-mid',
-            linewidth=1.5,
-        )
-        ax.set_title(title)
-        ax.set_xlabel('Pulls')
-        ax.set_ylabel('Probability')
-        ax.set_ylim(bottom=0)
-        ax.grid(alpha=0.3)
-        ax.legend()
-
-    fig_dist.suptitle('Blue Archive: Old vs New Banner Distribution')
-    fig_dist.tight_layout()
-    plt.show()
+def get_common_refund(rc3: float = 0.5, rc2: float = 1, rc1: float = 1, has_up: bool = False) -> float:
+    """国服每期抽满 200 抽并兑换一次时，按各星级持有率估算每抽神名精髓。"""
+    rc_up = P_3UP + int(has_up) / EXCHANGE_PULL
+    return ((P_3-P_3UP)*rc3 + rc_up)*50 + P_2_TENPULL*10*rc2 + P_1_TENPULL*rc1

@@ -1,5 +1,10 @@
-## 模型注意
+# 明日方舟
 
-按照公示概率进行建模。但由于不熟悉具体机制，可能出错。
+[国服寻访规则与入口对照](GACHA_MECHANICS.md) | [调用示例及参数](../../../docs/source/games/arknights/index.rst)
 
-对于`300井`这类保底措施，由于有可能在第300抽时刚好抽到6星，等效于这一抽抽到了2个物品，不在框架内。故计算时不考虑这个因素，之后对计算出的分布进行后处理即可。
+- `new_dual_up_specific_6star` 计算 2025 年起常驻标准和中坚双 UP 的指定目标，支持多份和中途接续。
+- `new_dual_up_both_6star` 同时计算 A、B 各自所需的份数。
+- `limited_up_6star_with_rewards` 计算当期限定或另一名 UP，`limited_both_up_6star_with_rewards` 计算集齐两人。默认包含一次赠送和契约兑换。
+- `limited_up_6star`、`limited_both_up_6star` 保留纯抽口径。
+
+从仓库根目录运行 `python -m GGanalysis.games.arknights.figure_plot` 生成概率图。

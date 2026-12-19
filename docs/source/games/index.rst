@@ -11,6 +11,7 @@
    azur_lane/index
    wuthering_waves/index
    blue_archive/index
+   tower_of_fantasy/index
    reverse_1999/index
    alchemy_stars/index
    girls_frontline2_exilium/index
