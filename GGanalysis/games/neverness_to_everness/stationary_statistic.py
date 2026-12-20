@@ -10,10 +10,12 @@ import scipy.sparse as sp
 from scipy.stats import binom
 
 from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.joint_pity import _JointWaitingTime
 from GGanalysis.markov import (
     HitProcessAnalysis, MarkovTransition, StateRewards, StateSpace,
     TransitionBuilder, group_mass, stationary_power,
 )
+from GGanalysis.markov.transition import validate_steps
 from GGanalysis.state_distribution import StateDist, StateKernel
 from GGanalysis.games.neverness_to_everness.gacha_data import END_POS, HARD_PITY, parse_tile_type
 from GGanalysis.games.neverness_to_everness.gacha_data import (
@@ -26,7 +28,7 @@ from GGanalysis.games.neverness_to_everness.gacha_kernel import (
     ProbabilityMap, build_nte_analysis, _position_move_matrix,
 )
 
-__all__ = ["NacupedaStatistics", "NTEStationaryAnalysis", "weapon_stationary_rates"]
+__all__ = ["NacupedaStatistics", "NTEStationaryAnalysis", "weapon_stationary_rates", "common_4star_weapon"]
 
 
 def _weapon_outcomes(state: tuple[int, int, int]
@@ -48,6 +50,7 @@ def _weapon_outcomes(state: tuple[int, int, int]
             zip(ends, probabilities, ("UP", "non_UP_5star", "A", "B")) if p > 0]
 
 
+@lru_cache(maxsize=1)
 def _build_weapon_process() -> tuple[tuple[tuple[int, int, int], ...], MarkovTransition, StateRewards]:
     """从零状态枚举可达联合状态，以公共工具组装稀疏转移和奖励。"""
     states = [(0, 0, 0)]
@@ -77,14 +80,14 @@ def _build_weapon_process() -> tuple[tuple[tuple[int, int, int], ...], MarkovTra
 
 
 @lru_cache(maxsize=1)
-def _weapon_stationary_rates() -> tuple[tuple[str, float], ...]:
-    states, transition, rewards = _build_weapon_process()
+def _weapon_steady() -> np.ndarray:
+    states, transition, _ = _build_weapon_process()
     initial = np.zeros(len(states))
     initial[0] = 1.0
     steady, info = stationary_power(transition, x0=initial, tol=1e-13, return_info=True)
     if not info.converged:
         raise RuntimeError("弧盘联合保底链的平稳分布未收敛。")
-    return tuple(rewards.expectation(steady).items())
+    return steady
 
 
 def weapon_stationary_rates() -> dict[str, float]:
@@ -106,7 +109,42 @@ def weapon_stationary_rates() -> dict[str, float]:
     完整状态为逐件抽取前的 (未出 S 件数, 未出 UP 件数, 未出 A 件数)。
     这是长期事件率，不是零进度首件等待的倒数，也不是固定预算下的命中概率。
     """
-    return dict(_weapon_stationary_rates())
+    _, _, rewards = _build_weapon_process()
+    return rewards.expectation(_weapon_steady())
+
+
+class _WeaponA(_JointWaitingTime):
+    """A 级弧盘按件计数。high_pity 为 (S 进度, UP 进度)，整数表示两者相同。"""
+
+    @cached_property
+    def _a(self) -> np.ndarray:
+        states, _, _ = _build_weapon_process()
+        return np.asarray(states)[:, 2]
+
+    @cached_property
+    def _events(self) -> tuple[sp.csr_matrix, sp.csr_matrix]:
+        _, transition, _ = _build_weapon_process()
+        # 只有本件出 A，下一件的 A 进度才为 0。
+        hit = transition.P.multiply((self._a == 0)[:, None]).tocsr()
+        hit.eliminate_zeros()
+        return transition.P - hit, hit
+
+    def _initial(self, item_pity: int, up_pity: int,
+                 high_pity: int | Sequence[int] | None) -> np.ndarray:
+        validate_steps(item_pity)
+        if up_pity:
+            raise ValueError("弧盘的 S 和 UP 进度一起传给 high_pity=(s, up)")
+        a = min(item_pity, WEAPON_A_PITY - 1)
+        if high_pity is None:
+            # 稳态下 A 进度为零等价于刚获得 A。
+            start = _weapon_steady() * (self._a == a)
+            return start / start.sum()
+        s, up = ((high_pity, high_pity) if isinstance(high_pity, (int, np.integer)) else high_pity)
+        states, transition, _ = _build_weapon_process()
+        return transition.space.delta([states.index((s, up, a))])
+
+
+common_4star_weapon = _WeaponA()
 
 
 @dataclass(frozen=True)

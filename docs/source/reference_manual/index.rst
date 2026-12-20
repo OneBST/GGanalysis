@@ -6,6 +6,7 @@
 
    basic_tools
    basic_models
+   joint_pity
    gacha_layers
    state_distribution
    markov_overview

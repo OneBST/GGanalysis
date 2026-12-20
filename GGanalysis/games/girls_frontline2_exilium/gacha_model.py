@@ -1,5 +1,7 @@
-import numpy as np
-from GGanalysis.basic_models import DualPityModel, PityBernoulliModel, PityModel
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, PityModel
+from GGanalysis.distribution_1d import linear_p_increase
 
 __all__ = [
     'PITY_ELITE',
@@ -18,43 +20,28 @@ __all__ = [
     'up_common_specific_weapon',
 ]
 
-# 少女前线2：追放普通精英道具保底概率表（推测值）
-PITY_ELITE = np.zeros(81)
-PITY_ELITE[1:59] = 0.006
-PITY_ELITE[59:81] = np.arange(1, 23) * 0.047 + 0.006
-PITY_ELITE[80] = 1
-# 少女前线2：追放普通标准道具保底概率表（推测值）
-PITY_COMMON = np.zeros(11)
-PITY_COMMON[1:10] = 0.06
-PITY_COMMON[10] = 1
-# 少女前线2：追放普通旧式武器概率
+# 常规采购与定向采购
+PITY_ELITE = linear_p_increase(base_p=0.006, pity_begin=59, step=0.047, hard_pity=80)
+PITY_COMMON = linear_p_increase(base_p=0.06, pity_begin=10, hard_pity=10)
 P_OLD = 0.934
 
-# 少女前线2：追放普通精英道具保底概率表（推测值）
-PITY_ELITE_W = np.zeros(71)
-PITY_ELITE_W[1:51] = 0.007
-PITY_ELITE_W[51:71] = np.arange(1, 21) * 0.053 + 0.007
-PITY_ELITE_W[70] = 1
-# 少女前线2：追放普通标准道具保底概率表（推测值）
-PITY_COMMON_W = np.zeros(11)
-PITY_COMMON_W[1:10] = 0.07
-PITY_COMMON_W[10] = 1
+# 军备提升公示 70 抽保底，按每抽加 5.3 个百分点的曲线，第 69 抽已封顶。
+PITY_ELITE_W = linear_p_increase(base_p=0.007, pity_begin=51, step=0.053, hard_pity=70)
+PITY_COMMON_W = linear_p_increase(base_p=0.07, pity_begin=10, hard_pity=10)
 
 
 # 定义获取星级物品的模型
 common_elite = PityModel(PITY_ELITE)
-common_common = PityModel(PITY_COMMON)
+common_common = JointPityModel(PriorityPityChain([PITY_ELITE, PITY_COMMON], extra_state=0))
 weapon_elite = PityModel(PITY_ELITE_W)
-weapon_common = PityModel(PITY_COMMON_W)
+weapon_common = JointPityModel(PriorityPityChain([PITY_ELITE_W, PITY_COMMON_W], extra_state=0))
 
 
-# 定义获取UP物品模型，以下为简单推测模型
+# 精英歪后保 UP。标准物品没有 UP 组保底。
 up_elite = DualPityModel(PITY_ELITE, [0, 0.5, 1])
-up_common_character = PityBernoulliModel(PITY_COMMON, p=0.25)
-up_common_specific_character = PityBernoulliModel(PITY_COMMON, p=0.25/2)
+up_common_character, up_common_specific_character = common_common.featured(0.25, 2, guarantee=False)
 up_elite_weapon = DualPityModel(PITY_ELITE_W, [0, 0.75, 1])
-up_common_weapon = PityBernoulliModel(PITY_COMMON_W, p=0.75)
-up_common_specific_weapon = PityBernoulliModel(PITY_COMMON_W, p=0.75/3)
+up_common_weapon, up_common_specific_weapon = weapon_common.featured(0.75, 3, guarantee=False)
 
 if __name__ == '__main__':
     # print(PITY_ELITE[58:])

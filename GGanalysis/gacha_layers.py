@@ -96,13 +96,18 @@ class _RandomSumLayer(GachaLayer):
 
 
 class PityLayer(_RandomSumLayer):
-    """以保底表或等待分布定义底层命中次数。"""
+    """以保底表或等待分布定义底层命中次数。
+
+    给定保底表时，从指定垫抽之后的下一次判定起算。
+    给定等待分布时，按前若干次未命中计算条件分布。
+    """
     def __init__(self, pity_info: Union[list, np.ndarray, FiniteDist]) -> None:
         super().__init__()
         if isinstance(pity_info, FiniteDist):
+            self.pity_p = None
             self.dist = pity_info
         else:
-            self.pity_p = pity_info
+            self.pity_p = np.array(pity_info, dtype=float, copy=True)
             self.dist = p2dist(self.pity_p)
         self.exp = self.dist.exp
         self.var = self.dist.var
@@ -111,6 +116,9 @@ class PityLayer(_RandomSumLayer):
         return f"Pity Layer E={round(self.exp, 2)} V={round(self.var, 2)}"
 
     def _count_dist(self, item_pity: int = 0) -> FiniteDist:
+        if self.pity_p is not None and 0 < item_pity < len(self.pity_p) - 1:
+            # 切片首项仍是占位，避免用已下溢或提前封顶的生存概率做除数。
+            return p2dist(self.pity_p[item_pity:])
         return _conditional_wait(self.dist, item_pity)
 
 

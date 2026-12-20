@@ -3,6 +3,8 @@
 明日方舟抽卡模型
 ========================
 
+**统计模型**
+
 从 ``GGanalysis.games.arknights`` 导入模型。``item_num`` 表示还需要的份数，
 ``item_pity`` 是当前连续未出六星的抽数。返回分布的下标是从现在起的新增抽数。
 正份数时设 ``multi_dist=True`` 可同时取得第 0 至第 n 份的分布。
@@ -134,25 +136,29 @@
 ------------------------
 
 `玩家数据分析 <https://www.bilibili.com/opus/735904330930978841>`_ 中的五星概率递增会受六星重置影响。
-以下模型按综合概率 8.948% 做独立抽取近似，未单独计算首十抽特惠和五星类型保底。
-``calc_pull`` 可指定计算上限。三 UP 入口假设三人合计占五星的 60%，请按当期卡池核对。
+六星优先且重置五星进度。常规五星默认按长期目标间隔卷积，``calc_pull`` 可限制输出抽数。
+``common_5star.joint(3, high_pity=50, item_pity=12)`` 从六星水位 50、五星水位 12
+起算三名五星，见 :ref:`joint_pity_model`。
+首十次特惠、联动五星选调及指定人选保障另计。
 
-**获取任意五星干员**
+.. list-table:: 五星干员
+   :header-rows: 1
 
-.. automethod:: GGanalysis.games.arknights.gacha_model.common_5star
-
-**获取单UP五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.single_up_specific_5star
-
-**获取双UP中特定五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.dual_up_specific_5star
-
-**获取三UP中特定五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.triple_up_specific_5star
-
+   * - 目标
+     - 占全部五星的比例
+     - 入口
+   * - 任意五星
+     - 100%
+     - ``common_5star``
+   * - 单 UP
+     - 50%
+     - ``single_up_specific_5star``
+   * - 双 UP 指定一人
+     - 25%
+     - ``dual_up_specific_5star``
+   * - 三 UP 指定一人
+     - 20%
+     - ``triple_up_specific_5star``
 
 自定义抽卡模型例子
 ------------------------

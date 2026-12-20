@@ -1,5 +1,7 @@
 import numpy as np
-from GGanalysis.basic_models import BernoulliGachaModel, DualPityModel, PityModel
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, PityModel
 
 # base on https://alchemystars.fandom.com/wiki/Recruitment and publicity in the chinese server
 __all__ = [
@@ -34,9 +36,10 @@ P_4s = 0.3299999
 P_3s = 0.54585941
 # 定义获取星级物品的模型
 common_6star = PityModel(PITY_6STAR)
-common_5star = BernoulliGachaModel(P_5s)
-common_4star = BernoulliGachaModel(P_4s)
-common_3star = BernoulliGachaModel(P_3s)
+_chain = PriorityPityChain([PITY_6STAR, [0, P_5], [0, P_4], [0, P_3]], extra_state=0)
+common_5star = JointPityModel(_chain, 1)
+common_4star = JointPityModel(_chain, 2)
+common_3star = JointPityModel(_chain, 3)
 # 定义获取UP物品模型
 up_6star = DualPityModel(PITY_6STAR, [0, 0.5, 0.5, 1])
 

@@ -1,22 +1,21 @@
 崩坏：星穹铁道抽卡模型
 ========================
 
-GGanalysis 使用基本的抽卡模板模型结合 `基于1500万抽数据统计的崩坏：星穹铁道抽卡系统 <https://www.bilibili.com/video/BV1nt421w7FE/>`_ 定义了一系列可以直接取用的抽卡模型。
+**统计模型**
 
-.. attention:: 
+五星优先，四星保底遇五星顺延。角色池和光锥池分别累计保底，同类池跨期继承。
+四星默认卷积长期目标间隔。指定当前进度时用 ``.joint()``，见 :ref:`joint_pity_model`。
 
-   崩坏：星穹铁道的四星保底不会被五星重置，但与五星耦合时仍会在综合概率上产生细微的影响。此处的模型没有考虑四星和五星的耦合。
-
-   崩坏：星穹铁道的限定角色卡池与限定光锥卡池 **实际UP概率显著高于官方公示值** ，模型按照统计推理得到值建立。
-
-   崩坏：星穹铁道常驻跃迁中具有“平稳机制”，即角色和光锥两种类型的保底，GGanalysis 包没有提供这类模型，有需要可以借用 `GGanalysislib 包 <https://github.com/OneBST/GGanalysislib>`_ 为原神定义的模型进行计算。角色活动跃迁及光锥活动跃迁中的四星道具也有此类机制，由于其在“UP机制”后生效，对于四星UP道具抽取可忽略。
+小保底先以 50%（角色）或 75%（光锥）直接给 UP。其余情况在含 UP 的
+八个五星候选中等概率抽取，最终获得 UP 的概率分别为 **56.25%** 和
+**78.125%**。两种方式命中 UP 都会重置大小保底，未命中则下一个五星必为 UP。
 
 参数意义
 ------------------------
 
-    - ``item_num`` 需求物品个数，由于 sphinx autodoc 的 `bug <https://github.com/sphinx-doc/sphinx/issues/9342>`_ 在下面没有显示
+    - ``item_num`` 为目标件数，默认 1
 
-    - ``multi_dist`` 是否以列表返回获取 1-item_num 个物品的所有分布列
+    - ``multi_dist=True`` 返回从零件到目标件数的分布列表
 
     - ``item_pity`` 道具保底状态，通俗的叫法为水位、垫抽
 
@@ -56,9 +55,31 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于1500万抽数据统计
 
 .. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.common_5star
 
-**角色活动跃迁及常驻跃迁获得四星道具的模型**
+.. list-table:: 四星目标
+   :header-rows: 1
+   :widths: 24 30 46
 
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.common_4star
+   * - 卡池
+     - 目标
+     - 入口
+   * - 角色池与常驻池
+     - 任意四星
+     - ``common_4star``
+   * - 角色池
+     - 任意 UP 四星角色
+     - ``up_4star_character``
+   * - 角色池
+     - 指定 UP 四星角色
+     - ``up_4star_specific_character``
+   * - 光锥池
+     - 任意四星
+     - ``common_4star_weapon``
+   * - 光锥池
+     - 任意 UP 四星光锥
+     - ``up_4star_weapon``
+   * - 光锥池
+     - 指定 UP 四星光锥
+     - ``up_4star_specific_weapon``
 
 角色活动跃迁模型
 ------------------------
@@ -66,14 +87,6 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于1500万抽数据统计
 **角色活动跃迁获得UP五星角色的模型**
 
 .. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_5star_character
-
-**角色活动跃迁获得任意UP四星角色的模型**
-
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_4star_character
-
-**角色活动跃迁获得特定UP四星角色的模型**
-
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_character
 
 .. code:: python
 
@@ -94,26 +107,11 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于1500万抽数据统计
 
 .. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_5star_weapon
 
-**光锥活动跃迁获得四星光锥的模型**
-
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.common_4star_weapon
-
-**光锥活动跃迁获得UP四星光锥的模型**
-
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_4star_weapon
-
-**光锥活动跃迁获得特定UP四星光锥的模型**
-
-.. automethod:: GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_weapon
-
-幻乐秀场时装抽取
+皮肤池
 ------------------------
 
-``Phantasia Showstage`` （幻乐秀场）模型计算从未参与活动开始，首次获得
-``Star Lotto`` （群星乐透）时装的花费。英文名称见
-`HoYoverse 4.7 新闻稿 <https://www.gamespress.com/Honkai-Star-Rail-Version-47-Now-Lay-Laughter-to-All-St-wwwhoyoversecom>`_，
-概率与消耗依据 2026-10-30 提供的官方活动说明、游戏内公示截图。
-活动时间为 2026-11-11 的 4.7 更新后至 2026-12-23 03:59。
+4.7 版本「幻乐秀场」于 2026 年 11 月 11 日版本更新后至
+12 月 23 日 03:59（北京时间）开放。首抽免费，之后每张邀请函消耗 100 星琼。
 
 .. list-table:: 时装逐抽条件概率与消耗
    :header-rows: 1
@@ -155,22 +153,9 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于1500万抽数据统计
      - 24
      - 8700
 
-每抽获得一个奖项并将其移除；抽到时装时同时获得所有剩余奖品，活动结束。
-模型只计算首次获得时装，不支持重复获取或跨期继承，不需要假设非时装奖品
-的后续概率如何分配。邀请函均按每张 100 星琼折算，首次免费；不扣除
-邀请函消耗计入「万象和鸣」所带来的其他奖励价值。
-
-设第 k 抽的条件命中概率为 p[k]，则恰好在该抽获得时装的概率为
-``p[k] * prod(1 - p[j], j < k)``。将该概率映射到累计邀请函或星琼消耗，
-即可得到花费分布；邀请函与星琼分布的零花费概率均为 0.0005。
-这是有限精确递推（仅有浮点舍入误差），不使用模拟、截断或强制归一化。
-
-期望消耗为 **7623.36 星琼，等效 47.65 张星轨专票（160 星琼/张）**。
-该折算票数表示跃迁资源价值，与本活动的实际抽取次数不同。
-6300 星琼内获得时装的概率约为 32.11433568%，以 8700 星琼保底获得的
-概率约为 67.88566432%。50%、90%、99% 分位点均为 8700 星琼。
-本地有理数生存递推已交叉验证分布及期望，并检查概率质量、首抽免费、
-第八抽必得、花费映射和预算区间内累计概率不变。
+每次抽取移除一份奖品，抽到皮肤时一并领取剩余奖品。平均消耗
+**7,623.36 星琼**。6,300 星琼内获得的概率为 32.11%，
+第八抽保底获得的概率为 67.89%，最多消耗 8,700 星琼。
 
 .. autofunction:: GGanalysis.games.honkai_star_rail.gacha_model.phantasia_showstage
 

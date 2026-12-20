@@ -1,13 +1,13 @@
+"""明日方舟：终末地的干员寻访与武库申领。"""
 import numpy as np
 from typing import Union
 from scipy.stats import binom
 from GGanalysis.distribution_1d import FiniteDist, cdf2dist
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import GachaModel, PityBernoulliModel, PityModel
 from GGanalysis.games.arknights_endfield.reward_calculation import RewardRule, reward_positions, apply_interval_reward, apply_item_reward_with_distribution
 
-'''
-    注意，本模块按明日方舟：终末地公示机制进行简单建模，非统计版本
-'''
 
 __all__ = [
     'PITY_6STAR',
@@ -189,11 +189,10 @@ up_6star_first_weapon = AKESinglePityModel(PITY_W6STAR, 0.25, HardGuarantee_UPW6
 up_6star_weapon_after_first = PityBernoulliModel(PITY_W6STAR, 0.25)  # 不考虑第一个
 up_6star_weapon_reward = AKERewardModel(up_6star_first_weapon, IntervalAutoReward_UPW6star)
 
-# 5★
-# 5星公示基础概率为8%，更多信息还有待发掘，目前看来获取6星会重置5星保底
-common_5star = PityModel(PITY_5STAR)  # 不考虑被6星重置的简单模型
-weapon_5star = PityModel(PITY_W5STAR)  # 不考虑被6星重置的简单模型
-up_5star_character = PityBernoulliModel(PITY_5STAR, 0.5)  # 不考虑被6星重置的简单模型
+# 普通抽的五星等待，不含加急十连及首份 UP 的一次性兜底。
+common_5star = JointPityModel(PriorityPityChain([PITY_6STAR, PITY_5STAR], extra_state=0, remove_pity=True))
+weapon_5star = JointPityModel(PriorityPityChain([PITY_W6STAR, PITY_W5STAR], extra_state=0, remove_pity=True))
+up_5star_character = JointPityModel(common_5star.chain, target_share=0.5)
 
 if __name__ == '__main__':
     # a = AKECharacterRewardModel(1, 1)

@@ -1,6 +1,9 @@
-"""蔚蓝档案招募。国服点数兑换与日服、国际服积分制分别建模，来源见 GACHA_MECHANICS.md。"""
+"""蔚蓝档案招募。国服点数兑换与日服、国际服积分制分别建模，规则见 GACHA_MECHANICS.md。"""
+
+from functools import lru_cache
 
 import numpy as np
+from scipy import sparse
 
 from GGanalysis.basic_models import BernoulliGachaModel, PityModel
 from GGanalysis.distribution_1d import FiniteDist
@@ -38,6 +41,15 @@ CHARGE_TICKET_MILESTONES = (70, 130, 150, 170, 270, 330, 350, 370)
 up_3star_charge = PityModel(PITY_3STAR_CHARGE)
 
 
+@lru_cache(maxsize=1)
+def _charge_events() -> tuple[sparse.csr_matrix, sparse.csr_matrix]:
+    """一次招募的未中与命中转移。列是本次积分，行是下次积分。"""
+    p = PITY_3STAR_CHARGE[1:]
+    miss = sparse.diags(1 - p[:-1], -1, format="csr")
+    hit = sparse.csr_matrix((p, (np.zeros(len(p), dtype=int), np.arange(len(p)))), shape=miss.shape)
+    return miss, hit
+
+
 def charge_state_dist(pulls: int, item_pity: int = 0) -> StateDist:
     """计算固定抽数后的 UP 份数和剩余招募积分。
 
@@ -53,13 +65,9 @@ def charge_state_dist(pulls: int, item_pity: int = 0) -> StateDist:
     StateDist
         coeff[k, c] 为新获得 k 份 UP 且剩余 c 分的概率，适合查询十连结束状态。
     """
-    p = PITY_3STAR_CHARGE[1:]
-    hit = np.zeros((_FULL_CHARGE, _FULL_CHARGE))
-    hit[0] = p
-    miss = np.diag(1 - p[:-1], k=-1)
     initial = np.zeros(_FULL_CHARGE)
     initial[item_pity] = 1.
-    return event_count_state_dist([miss, hit], initial, pulls)
+    return event_count_state_dist(_charge_events(), initial, pulls)
 
 
 def charge_dual_collection(

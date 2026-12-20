@@ -6,6 +6,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 
 from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.joint_pity import _arrival_dists
 from GGanalysis.markov import ProbabilityMatrixBuilder, StateSpace
 from GGanalysis.markov.transition import prepare_event_matrices, validate_steps
 
@@ -37,24 +38,21 @@ def _transitions(pool: str, target: str) -> tuple[StateSpace, csr_matrix, csr_ma
 
     gold, purple = ((PITY_W5STAR, PITY_W4STAR) if pool == "weapon"
                     else (PITY_5STAR, PITY_4STAR))
-    up_rate, up_count = FOUR_STAR_UP.get(pool, (0., 1))
-    by_type = target in _CATEGORY
-    track_up = pool != "standard" and target != "any"
+    up_rate = FOUR_STAR_UP.get(pool, (0., 1))[0]
+    track_up = pool != "standard"
     # 子类型基础权重为该池四星合计的一半。cap 是权重封顶时的抽前进度。
     base = round(purple[1] * 10000 / 2)
     cap = 4400 // base - 1 + (10000 - base + 10 * base - 1) // (10 * base)
     limit = len(purple) - 2
-    # 只问任意四星或 UP 时，类别不影响未来命中。此时 c 存四星进度，w 恒为 0。
-    shape = (len(gold)-1, cap+1 if by_type else limit+1,
-             cap+1 if by_type else 1, 2 if track_up else 1)
+    shape = (len(gold)-1, cap+1, cap+1, 2 if track_up else 1)
     space = StateSpace.from_shape(shape)
     ids = np.arange(space.N)
     g, c, w, up = space.ids_to_states(ids).T
-    pity = np.minimum(c, w) if by_type else c
+    pity = np.minimum(c, w)
     p5 = gold[g+1]
     p4 = np.minimum(purple[np.minimum(pity, limit)+1], 1-p5)
     ng = np.minimum(g+1, len(gold)-2)
-    nc, nw = _clip(c+1, w+1, cap) if by_type else (np.minimum(c+1, limit), w)
+    nc, nw = _clip(c+1, w+1, cap)
     zero = np.zeros_like(g)
     miss = ProbabilityMatrixBuilder(space, space)
     hit = ProbabilityMatrixBuilder(space, space)
@@ -67,28 +65,18 @@ def _transitions(pool: str, target: str) -> tuple[StateSpace, csr_matrix, csr_ma
 
     add(miss, p5, zero, nc, nw, up)
     add(miss, (1-p5)-p4, ng, nc, nw, up)
-    if target == "any":
-        add(hit, p4, ng, zero, zero, zero)
-    else:
-        featured = p4 * np.where(up, 1., up_rate)
-        ordinary = p4 - featured
-        next_up = np.ones_like(up) if track_up else zero
-        if not by_type:
-            matched = featured / up_count if target == "specific_up" else featured
-            add(hit, matched, ng, zero, zero, zero)
-            add(miss, featured - matched, ng, zero, zero, zero)
-            add(miss, ordinary, ng, zero, zero, next_up)
-        else:
-            char = _character_probability(c, w, base)
-            for kind, prob, dc, dw in (
-                ("character", ordinary * char, zero, np.minimum(w+1, cap)),
-                ("weapon", ordinary * (1-char), np.minimum(c+1, cap), zero),
-            ):
-                # 当期 UP 直接指定类别，但同样重置该类别进度。
-                if pool == kind:
-                    add(hit if target == kind else miss, featured, ng, dc, dw, zero)
-                counts = target in (kind, "off_" + kind)
-                add(hit if counts else miss, prob, ng, dc, dw, next_up)
+    featured = p4 * np.where(up, 1., up_rate)
+    ordinary = p4 - featured
+    next_up = np.ones_like(up) if track_up else zero
+    char = _character_probability(c, w, base)
+    for kind, prob, dc, dw in (
+        ("character", ordinary * char, zero, np.minimum(w+1, cap)),
+        ("weapon", ordinary * (1-char), np.minimum(c+1, cap), zero),
+    ):
+        if pool == kind:
+            add(hit if target == kind else miss, featured, ng, dc, dw, zero)
+        counts = target in (kind, "off_" + kind)
+        add(hit if counts else miss, prob, ng, dc, dw, next_up)
     m, h = prepare_event_matrices((miss.build(), hit.build()))
     return space, m, h
 
@@ -132,36 +120,19 @@ def joint_4star(
     validate_steps(w)
     if min(c, w) != item_pity:
         raise ValueError("两类四星进度的较小值须等于 item_pity")
+    if target not in _CATEGORY:
+        # 任意及 UP 目标不需要跟踪角色、武器类别，直接使用通用联合模型。
+        from . import gacha_model as game
+
+        if pool == "weapon":
+            models = game.common_4star_weapon, game.up_4star_weapon, game.up_4star_specific_weapon
+        else:
+            models = game.common_4star, game.up_4star_character, game.up_4star_specific_character
+        model = models[("any", "up", "specific_up").index(target)]
+        return model.joint(item_num, multi_dist, item_pity, 0 if target == "any" else up_pity,
+                           high_pity=five_star_pity, tail_tol=tail_tol, max_steps=max_steps)
+
     space, miss, hit = _transitions(pool, target)
-    gold_n, c_n, _, up_n = space.shape
-    if five_star_pity >= gold_n:
-        raise ValueError("五星进度超过保底范围")
-    if item_num == 0:
-        zero = FiniteDist.delta(0)
-        return [zero] if multi_dist else zero
-    if target in _CATEGORY:
-        c, w = _clip(int(c), int(w), c_n-1)
-    else:
-        c, w = min(item_pity, c_n-1), 0
-    start = space.states_to_ids(np.array([[five_star_pity, c, w, min(up_pity, up_n-1)]]))[0]
-
-    # live[s, k] 是当前处于状态 s 且恰好获得 k 件的概率，达到目标件数后吸收。
-    live = np.zeros((space.N, item_num))
-    live[start, 0] = 1
-    arrivals = [np.zeros(item_num)]
-    for _ in range(max_steps):
-        earned = hit @ live
-        arrivals.append(earned.sum(axis=0))
-        live = miss @ live
-        live[:, 1:] += earned[:, :-1]
-        if live.sum() <= tail_tol:
-            break
-    pmf = np.asarray(arrivals)
-    tail = live.sum(axis=0).cumsum()
-
-    def result(k: int) -> FiniteDist:
-        return FiniteDist(pmf[:, k], tail_mass=min(1., float(tail[k])))
-
-    if multi_dist:
-        return [FiniteDist.delta(0)] + [result(k) for k in range(item_num)]
-    return result(item_num-1)
+    c, w = _clip(int(c), int(w), space.shape[1]-1)
+    initial = space.delta([five_star_pity, c, w, up_pity])
+    return _arrival_dists(miss, hit, initial, item_num, multi_dist, max_steps, tail_tol)

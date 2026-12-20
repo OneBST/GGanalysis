@@ -1,24 +1,19 @@
 绝区零抽卡模型
 ========================
 
-GGanalysis 使用基本的抽卡模板模型结合 `基于700万抽数据统计的绝区零抽卡系统 <https://www.bilibili.com/video/BV1oW42197RR/>`_ 定义了一系列可以直接取用的抽卡模型。
+**统计模型**
 
-.. attention:: 
+S 级会重置 A 级保底。代理人、音擎和邦布的 A 级模型默认卷积长期目标间隔。
+``.joint()`` 逐抽保留 S、A 两项进度，见 :ref:`joint_pity_model`。
 
-   绝区零的 **A级保底会被S级重置**，与S级耦合时会对A级在综合概率上产生明显的影响。
-   单独的A级分布模型没有考虑A级和S级的耦合，计算得到A级概率是偏高的。计算S级和A级耦合后情况的代码位于 `此处 <https://github.com/OneBST/GGanalysis/blob/main/GGanalysis/games/zenless_zone_zero/stationary_p.py>`_ 。
-
-   绝区零的常驻卡池中具有和原神与崩坏：星穹铁道都不一样的“平稳机制”，虽然也保证能在有限抽数内必定角色和武器两种类型的道具，
-   但绝区零根据抽到的道具数而不是已经投入的抽数进行判断。
-   若当前已有连续2个同类别S级物品，下个S级物品是另一类别的概率会大幅提高，观测到至多连续出3个同类别S级物品。
-   对于A级物品则为当已有连续4个同类别A级物品，下个A级物品是另一类别的概率会大幅提高，观测到至多连续出5个同类别A级物品。
+常驻池连续两个 S 级或四个 A 级都是同一类别时，下一个同级信号更偏向另一类别。
 
 参数意义
 ------------------------
 
-    - ``item_num`` 需求物品个数，由于 sphinx autodoc 的 `bug <https://github.com/sphinx-doc/sphinx/issues/9342>`_ 在下面没有显示
+    - ``item_num`` 为目标件数，默认 1
 
-    - ``multi_dist`` 是否以列表返回获取 1-item_num 个物品的所有分布列
+    - ``multi_dist=True`` 返回从零件到目标件数的分布列表
 
     - ``item_pity`` 道具保底状态，通俗的叫法为水位、垫抽
 
@@ -31,9 +26,34 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于700万抽数据统计�
 
 .. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.common_5star
 
-**角色池及常驻池获得A级道具的模型**
+.. list-table:: A 级目标
+   :header-rows: 1
+   :widths: 24 30 46
 
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.common_4star
+   * - 卡池
+     - 目标
+     - 入口
+   * - 独家频段与常驻
+     - 任意 A 级
+     - ``common_4star``
+   * - 独家频段
+     - 任意 UP A 级代理人
+     - ``up_4star_character``
+   * - 独家频段
+     - 指定 UP A 级代理人
+     - ``up_4star_specific_character``
+   * - 音擎频段
+     - 任意 A 级
+     - ``common_4star_weapon``
+   * - 音擎频段
+     - 任意 UP A 级音擎
+     - ``up_4star_weapon``
+   * - 音擎频段
+     - 指定 UP A 级音擎
+     - ``up_4star_specific_weapon``
+   * - 邦布频段
+     - 任意 A 级邦布
+     - ``bangboo_4star``
 
 角色池模型
 ------------------------
@@ -41,14 +61,6 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于700万抽数据统计�
 **角色池获得UPS级角色的模型**
 
 .. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_character
-
-**角色池获得任意UPA级角色的模型**
-
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_character
-
-**角色池获得特定UPA级角色的模型**
-
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_character
 
 .. code:: python
 
@@ -69,14 +81,10 @@ GGanalysis 使用基本的抽卡模板模型结合 `基于700万抽数据统计�
 
 .. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_weapon
 
-**武器池获得A级武器的模型**
+邦布频段
+------------------------
 
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.common_4star_weapon
+邦布与音擎使用相同的星级概率表，分别累计保底。S 级基础率 1%，
+第 65 抽起每抽增加 6 个百分点，最多 80 抽获得所选邦布。A 级基础率 15%。
 
-**武器池获得UPA级武器的模型**
-
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_weapon
-
-**武器池获得特定UPA级武器的模型**
-
-.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_weapon
+.. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.bangboo_5star

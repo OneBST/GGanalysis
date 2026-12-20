@@ -8,6 +8,22 @@
 可直接使用 ``from GGanalysis import FiniteDist``。基础分布运算只依赖 NumPy，
 较大卷积和 FFT 按需加载 SciPy。
 
+线性升率与硬保底
+--------------------------------------
+
+``max_pull`` 决定列出多少抽，``hard_pity`` 决定从哪一抽起必出。
+仅设置表长时，按升率曲线计算到末项，超过 100% 的概率封顶。
+未出货的剩余概率保留在 ``p2dist`` 的 ``tail_mass`` 中。
+
+.. code-block:: python
+
+   from GGanalysis import linear_p_increase, p2dist
+
+   curve = linear_p_increase(.1, 3, .1, max_pull=5)   # 第 5 抽概率 40%
+   capped = linear_p_increase(.1, 3, .1, hard_pity=5) # 第 5 抽必出
+   assert abs(p2dist(curve).tail_mass - .27216) < 1e-12
+   assert p2dist(capped).tail_mass == 0
+
 构造与运算
 --------------------------------------
 
@@ -122,6 +138,10 @@ CDF 的第 t 项为花费不超过 t 的概率。``quantile_point(q)`` 搜索 CD
 相对同均值伯努利过程的随机度要求期望大于 1。
 
 短序列用 NumPy 直接卷积，较长序列由 SciPy 选择直接卷积或 FFT。
+两侧系数都非负时，FFT 产生的微小负值按零处理，超出容差则报错。
+由输入首尾的零可确定不可能取到的抽数，区间外的系数也置零。
+这些处理只保证非负和取值边界，累计概率、总质量和矩的误差仍可能增大。
+带符号的序列保留负系数。
 整数幂按二进制拆分并缓存中间幂，0 次幂表示零花费。
 FFT 的舍入噪声会影响极小尾概率。需要保留这类概率时，用
 ``accurate_pow`` 或 ``accurate_conv`` 全程直接卷积，仍受浮点下溢限制。

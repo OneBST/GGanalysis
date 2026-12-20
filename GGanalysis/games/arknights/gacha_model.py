@@ -4,7 +4,9 @@ from typing import Any, Literal, Union
 import numpy as np
 from GGanalysis.distribution_1d import FiniteDist, cut_dist, p2dist
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
-from GGanalysis.basic_models import BernoulliGachaModel, CommonGachaModel, PityBernoulliModel, PityModel
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import CommonGachaModel, PityBernoulliModel, PityModel
 
 __all__ = [
     'PITY_6STAR',
@@ -33,13 +35,13 @@ PITY_6STAR = np.zeros(100)
 PITY_6STAR[1:51] = 0.02
 PITY_6STAR[51:99] = np.arange(1, 49) * 0.02 + 0.02
 PITY_6STAR[99] = 1
-# 设置5星概率递增表（5星保底会被6星挤掉，所以需要做一点近似）
+# 五星概率表。六星优先，并重置五星进度。
 PITY_5STAR = np.zeros(42, dtype=float)
-PITY_5STAR[:16] = 0.08
+PITY_5STAR[1:16] = 0.08
 PITY_5STAR[16:21] = np.arange(1, 6) * 0.02 + 0.08
 PITY_5STAR[21:41] = np.arange(1, 21) * 0.04 + 0.18
 PITY_5STAR[41] = 1
-# 设置5星综合概率，用于近似计算
+# 五星综合率的舍入值，实际分布由联合保底表计算。
 P_5STAR_AVG = 0.08948
 
 # 普通六星中指定一名 UP 的份额。选调和赠送按当期累计寻访次数独立结算。
@@ -487,11 +489,12 @@ def limited_both_up_6star_with_rewards(
     return FiniteDist(pmf, tail_mass=alive.sum(), trim_tail_zeros=max_pulls is None)
 
 
-# 五星用综合率近似，忽略首次特惠和逐抽的概率上升。
-common_5star = BernoulliGachaModel(P_5STAR_AVG)
-single_up_specific_5star = BernoulliGachaModel(P_5STAR_AVG / 2)
-dual_up_specific_5star = BernoulliGachaModel(P_5STAR_AVG / 4)
-triple_up_specific_5star = BernoulliGachaModel(P_5STAR_AVG * 0.6 / 3)
+# 常规五星进度，六星同时重置五星。不计首十次特惠。
+_chain = PriorityPityChain([PITY_6STAR, PITY_5STAR], extra_state=0, remove_pity=True)
+common_5star = JointPityModel(_chain)
+single_up_specific_5star = JointPityModel(_chain, target_share=0.5)
+dual_up_specific_5star = JointPityModel(_chain, target_share=0.5/2)
+triple_up_specific_5star = JointPityModel(_chain, target_share=0.6/3)
 
 # 标准寻访单 UP，定向选调仅能在当期兑现一次。
 common_6star = PityModel(PITY_6STAR)

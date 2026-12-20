@@ -1,6 +1,6 @@
 '''
-    旧四星接口单独使用四星概率表，忽略五星抢占、顺延与类别平稳。
-    joint_4star 保留这些跨次状态。模型假设当期 UP 与非 UP 候选互斥。
+    四星默认卷积长期间隔，joint_4star 保留五星进度和类别状态。
+    当期 UP 与非 UP 候选互斥。
 
     捕获明光采用双计数器猜想，B 计数器触发概率为拟合值，不代表已确认机制。
     常驻五星角色/武器类别入口包含平稳机制。
@@ -11,12 +11,13 @@ from GGanalysis.distribution_1d import FiniteDist
 from functools import cached_property
 from GGanalysis.markov import (
     StateSpace, TransitionBuilder, HitTransitionBuilder, HitProcessAnalysis,
-    ChainAnalysis, StateRewards,
+    ChainAnalysis, PriorityPityChain, StateRewards,
 )
 from GGanalysis.markov.transition import validate_steps
 from .four_star import FOUR_STAR_UP, joint_4star
 from .standard_pity import StandardGenshin5starModel
 from GGanalysis.gacha_layers import GachaLayer, MarkovLayer, PityLayer, _random_sum, _sum_moments
+from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.basic_models import CommonGachaModel, DualPityBernoulliModel, DualPityModel, GachaModel, PityModel
 
 __all__ = [
@@ -341,27 +342,23 @@ class EpitomizedPathModel(GachaModel):
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
-common_4star = PityModel(PITY_4STAR)
+common_4star = JointPityModel(PriorityPityChain([PITY_5STAR, PITY_4STAR], extra_state=0))
 # 定义原神角色池模型
 classic_up_5star_character = DualPityModel(PITY_5STAR, [0, 0.5, 1])
 up_5star_character = CapturingRadianceModel(PITY_5STAR)
 standard_5star_character = StandardGenshin5starModel(PITY_5STAR, "character")
 standard_5star_weapon = StandardGenshin5starModel(PITY_5STAR, "weapon")
-_rate, _count = FOUR_STAR_UP["character"]
-up_4star_character = DualPityModel(PITY_4STAR, [0, _rate, 1])
-up_4star_specific_character = DualPityBernoulliModel(PITY_4STAR, [0, _rate, 1], 1/_count)
+up_4star_character, up_4star_specific_character = common_4star.featured(*FOUR_STAR_UP["character"])
 # 定义原神武器池模型
 common_5star_weapon = PityModel(PITY_W5STAR)
-common_4star_weapon = PityModel(PITY_W4STAR)
+common_4star_weapon = JointPityModel(PriorityPityChain([PITY_W5STAR, PITY_W4STAR], extra_state=0))
 up_5star_weapon = DualPityModel(PITY_W5STAR, [0, 0.75, 1])
 up_5star_ep_weapon_old = DualPityModel(PITY_W5STAR, [0, 0.375, 1])
 up_5star_ep_weapon = EpitomizedPathModel(PITY_W5STAR, [0, 0.375, 1], [0, 0.5, 1])
 
 classic_up_5star_ep_weapon = ClassicGenshin5starEPWeaponModel()  # 2.0后至5.0前命定值为2的有定轨武器池
 classic_up_5star_specific_weapon = DualPityBernoulliModel(PITY_W5STAR, [0, 0.75, 1], 1/2)  # 2.0前无定轨的武器池
-_rate, _count = FOUR_STAR_UP["weapon"]
-up_4star_weapon = DualPityModel(PITY_W4STAR, [0, _rate, 1])
-up_4star_specific_weapon = DualPityBernoulliModel(PITY_W4STAR, [0, _rate, 1], 1/_count)
+up_4star_weapon, up_4star_specific_weapon = common_4star_weapon.featured(*FOUR_STAR_UP["weapon"])
 # 5.0前从UP池中获取常驻角色计算
 classic_stander_5star_character_in_up = ClassicGenshinCommon5starInUPpoolModel(up_rate=0.5, stander_item=7, dp_lenth=300, need_type=1)
 classic_stander_5star_weapon_in_up = ClassicGenshinCommon5starInUPpoolModel(up_rate=0.75, stander_item=10, dp_lenth=800, need_type=1)

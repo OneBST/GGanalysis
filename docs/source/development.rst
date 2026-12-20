@@ -20,6 +20,9 @@
    * - ``GGanalysis/basic_models.py``
      - ``GachaModel``、``CommonGachaModel``；``BernoulliGachaModel``、``PityModel``、``DualPityModel``、``PityBernoulliModel`` 等
      - 模型基类及常见保底、概率筛选组合；集齐模型也在此处
+   * - ``GGanalysis/joint_pity.py``
+     - :doc:`reference_manual/joint_pity` 中的 ``JointPityModel``
+     - 低星长期目标间隔的 IID 近似及保留跨次进度的联合计算
    * - ``GGanalysis/gacha_layers.py``
      - ``GachaLayer``；``PityLayer``、``BernoulliLayer``、``MarkovLayer``、``DynamicProgrammingLayer``、``CouponCollectorLayer``
      - 将抽卡机制组合成模型

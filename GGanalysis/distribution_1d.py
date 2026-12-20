@@ -41,7 +41,28 @@ def _convolve(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     """短实数序列直接卷积，较大问题交给 SciPy 自动选择算法。"""
     if a.size * b.size <= 512 * 512:
         return np.convolve(a, b)
-    return _load_scipy('convolve')(a, b)
+    values = _load_scipy('convolve')(a, b)
+    if a.min() >= 0 and b.min() >= 0:
+        if values.min() < 0:
+            _clip_fft_roundoff(values)
+        # 只清除由输入两端的零确定不可能出现的项，保留区间内的微小正概率。
+        if a[0] == 0 or b[0] == 0:
+            values[:np.argmax(a > 0) + np.argmax(b > 0)] = 0
+        if a[-1] == 0 or b[-1] == 0:
+            zeros = np.argmax(a[::-1] > 0) + np.argmax(b[::-1] > 0)
+            values[len(values) - zeros:] = 0
+    return values
+
+
+def _clip_fft_roundoff(values: np.ndarray, atol: float = 1e-14, rtol: float = 1e-12) -> None:
+    """原地消除非负序列的负舍入误差，不改变正系数或重新归一化。"""
+    minimum = float(values.min())
+    tolerance = atol + rtol * max(1., float(np.max(np.abs(values))))
+    if minimum < -tolerance:
+        raise FloatingPointError(
+            f'FFT produced a negative probability {minimum:.3e} (tolerance {tolerance:.3e}).'
+        )
+    np.maximum(values, 0., out=values)
 
 
 def _irfft_probability(
@@ -82,18 +103,8 @@ def _irfft_probability(
     values = np.asarray(_load_scipy('irfft')(spectrum, n=size), dtype=float)
     if not np.all(np.isfinite(values)):
         raise FloatingPointError('inverse rFFT contains NaN or infinity.')
-    value_scale = max(1.0, float(np.max(np.abs(values))))
-    value_tolerance = float(atol + rtol * value_scale)
-    minimum = float(np.min(values))
-    if minimum < -value_tolerance:
-        raise FloatingPointError(
-            f'inverse rFFT produced a negative probability {minimum:.3e} '
-            f'(tolerance {value_tolerance:.3e}).'
-        )
-
-    result = values.copy()
-    result[result < 0.0] = 0.0
-    return result
+    _clip_fft_roundoff(values, atol, rtol)
+    return values
 
 
 def _fft_probability_converged(
@@ -113,19 +124,25 @@ def _fft_probability_converged(
     errors = expectation_error, mass_error, prefix_error
     return previous is not None and max(errors) <= tolerance, errors
 
-def linear_p_increase(base_p=0.01, pity_begin=100, step=1, hard_pity=100):
-    '''
-    计算线性递增模型的保底参数
+def linear_p_increase(base_p: float = 0.01, pity_begin: int = 100, step: float = 1,
+                      hard_pity: int | None = None, *, max_pull: int | None = None) -> np.ndarray:
+    """生成线性升率表，第 0 项占位。表长和硬保底可分别设置。
 
-    - ``base_p`` : 基础概率
-    - ``pity_begin`` ：概率开始上升位置
-    - ``step`` ：每次上升概率
-    - ``hard_pity`` ：硬保底位置
-    '''
-    ans = np.zeros(hard_pity+1)
-    ans[1:pity_begin] = base_p
-    ans[pity_begin:hard_pity+1] = np.arange(1, hard_pity-pity_begin+2) * step + base_p
-    return np.minimum(ans, 1)
+    从第 ``pity_begin`` 抽起，在 ``base_p`` 上每抽增加 ``step``，最高 100%。
+    ``max_pull`` 只指定最后列出的抽次，省略时取硬保底位置或 100。
+    仅显式设置 ``hard_pity`` 时，从该抽起强制命中。返回长度为
+    ``max_pull + 1`` 的条件概率表。
+    """
+    if max_pull is None:
+        max_pull = 100 if hard_pity is None else hard_pity
+    if hard_pity is not None and hard_pity < 1:
+        raise ValueError("硬保底从第 1 抽起算")
+    p = np.zeros(max_pull + 1)
+    steps = np.maximum(np.arange(1, max_pull + 1) - pity_begin + 1, 0)
+    p[1:] = np.minimum(base_p + steps * step, 1)
+    if hard_pity is not None:
+        p[hard_pity:] = 1
+    return p
 
 def calc_expectation(dist: Union['FiniteDist', list, np.ndarray]) -> float:
     '''

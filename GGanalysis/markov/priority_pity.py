@@ -13,6 +13,18 @@ from GGanalysis.markov.builder import TransitionBuilder
 from GGanalysis.markov.state_space import StateSpace
 
 
+def _waiting_dist(miss: sp.csr_matrix, hit_p: np.ndarray, alive: np.ndarray,
+                  max_steps: int, tail_tol: float = 0.) -> FiniteDist:
+    """只求首次命中时，无需逐抽计算命中后的状态。"""
+    probabilities = [0.]
+    for _ in range(max_steps):
+        probabilities.append(hit_p @ alive)
+        alive = miss @ alive
+        if tail_tol and alive.sum() <= tail_tol:
+            break
+    return FiniteDist(probabilities, trim_tail_zeros=bool(tail_tol), tail_mass=float(alive.sum()))
+
+
 class PriorityPityChain:
     """按优先级处理互斥道具获取结果的有限状态保底链。
 
@@ -27,6 +39,11 @@ class PriorityPityChain:
     remove_pity : bool
         默认 False。True 时命中高优先级类别也重置所有低优先级计数；
         False 时只重置本类别，其他类别的未获得计数继续增加。
+    conditional : bool
+        默认按绝对概率依次分配。为 True 时，每张表给出此前各类别均未命中时
+        的条件概率，按剩余概率乘以表值。
+    fixed_high : bool
+        为 True 时，最高档按表长减一的固定周期循环，提前获得不重置周期进度。
 
     Notes
     -----
@@ -40,7 +57,8 @@ class PriorityPityChain:
     """
 
     def __init__(self, item_p_list, extra_state: int = 1,
-                 remove_pity: bool = False):
+                 remove_pity: bool = False, *, conditional: bool = False,
+                 fixed_high: bool = False) -> None:
         if not isinstance(extra_state, Integral) or extra_state < 0:
             raise ValueError("extra_state 必须是非负整数。")
         if len(item_p_list) == 0:
@@ -54,6 +72,8 @@ class PriorityPityChain:
         self.item_p_list = tables
         self.extra_state = int(extra_state)
         self.remove_pity = bool(remove_pity)
+        self.conditional = conditional
+        self.fixed_high = fixed_high
         self.item_types = len(tables)
         self.pity_state_list = tuple(len(table) + self.extra_state - 1 for table in tables)
         self.space = StateSpace.from_shape(self.pity_state_list)
@@ -64,17 +84,20 @@ class PriorityPityChain:
         ids = np.arange(size, dtype=np.int64)
         states = self.space.ids_to_states(ids)
         next_miss = np.minimum(states + 1, np.asarray(self.pity_state_list) - 1)
+        if self.fixed_high:
+            next_miss[:, 0] = (states[:, 0] + 1) % (len(self.item_p_list[0]) - 1)
         hit_probabilities = np.empty((self.item_types, size), dtype=float)
         hit_targets = np.empty((self.item_types, size), dtype=np.int64)
         builder = TransitionBuilder(self.space, backend="sparse")
         left = np.ones(size, dtype=float)
 
         for kind, table in enumerate(self.item_p_list):
-            # 现有部分概率表在硬保底前会超过 1；实际获得概率受剩余概率上限约束。
+            # 高优先级先分配，低优先级最多使用剩余概率。
             raw = table[np.minimum(states[:, kind] + 1, len(table) - 1)]
-            probability = np.minimum(left, raw)
+            probability = np.minimum(left, left * raw if self.conditional else raw)
             next_states = next_miss.copy()
-            next_states[:, kind] = 0
+            if kind != 0 or not self.fixed_high:
+                next_states[:, kind] = 0
             if self.remove_pity:
                 next_states[:, kind + 1:] = 0
             targets = self.space.states_to_ids(next_states)
@@ -96,8 +119,8 @@ class PriorityPityChain:
         """长期平稳情况下，每抽获得各类道具的综合概率。"""
         return self._hit_probabilities @ self.stationary_distribution
 
-    def _event_matrices(self, item_type: int) -> tuple[sp.csr_matrix, sp.csr_matrix]:
-        """拆出指定类别的未命中/命中转移，其他类别仍按完整规则改变状态。"""
+    def hit_matrix(self, item_type: int) -> sp.csr_matrix:
+        """返回本抽获得第 item_type 类的转移矩阵，行是抽后状态，列是抽前状态。"""
         if not isinstance(item_type, Integral) or not 0 <= item_type < self.item_types:
             raise ValueError("item_type 超出道具类别范围。")
         hit = sp.csr_matrix(
@@ -105,9 +128,25 @@ class PriorityPityChain:
             shape=(self.space.N, self.space.N),
         )
         hit.eliminate_zeros()
+        return hit
+
+    def _event_matrices(self, item_type: int) -> tuple[sp.csr_matrix, sp.csr_matrix]:
+        """拆出指定类别的未命中/命中转移，其他类别仍按完整规则改变状态。"""
+        hit = self.hit_matrix(item_type)
         miss = self.transition.P - hit
         miss.eliminate_zeros()
         return miss, hit
+
+    def post_hit_state(self, item_type: int) -> np.ndarray:
+        """返回长期抽取中刚获得第 item_type 类后的完整保底状态分布。"""
+        return self._post_hit_state(self.hit_matrix(item_type))
+
+    def _post_hit_state(self, hit: sp.csr_matrix) -> np.ndarray:
+        weighted = hit @ self.stationary_distribution
+        rate = weighted.sum()
+        if rate <= 0:
+            raise ValueError("指定道具类别在平稳状态下的获得概率为零。")
+        return weighted / rate
 
     def item_num_dist(self, item_type: int, pull: int,
                       initial: Sequence[float] | np.ndarray | None = None) -> FiniteDist:
@@ -130,24 +169,11 @@ class PriorityPityChain:
         ``dist[t]`` 是间隔恰好为 ``t`` 抽的概率；``tail_mass`` 是间隔超过
         ``max_steps`` 的概率。中途获得其他道具仍正常改变保底状态。
         """
-        miss, hit = self._event_matrices(item_type)
         if not isinstance(max_steps, Integral) or max_steps < 0:
             raise ValueError("max_steps 必须是非负整数。")
-        hit_p = self._hit_probabilities[item_type]
-        stationary = self.stationary_distribution
-        rate = float(hit_p @ stationary)
-        if rate <= 0:
-            raise ValueError("指定道具类别在平稳状态下的获得概率为零。")
-
-        # 按目标道具的平稳命中概率加权，得到刚获得该道具后的起始状态分布。
-        alive = np.asarray(hit @ stationary).ravel() / rate
-
-        probabilities = np.zeros(max_steps + 1, dtype=float)
-        for step in range(1, max_steps + 1):
-            probabilities[step] = hit_p @ alive
-            alive = miss @ alive
-        tail_mass = max(0.0, float(alive.sum()))
-        return FiniteDist(probabilities, trim_tail_zeros=False, tail_mass=tail_mass)
+        miss, hit = self._event_matrices(item_type)
+        alive = self._post_hit_state(hit)
+        return _waiting_dist(miss, self._hit_probabilities[item_type], alive, max_steps)
 
 
 def stationary_item_count_distribution(pity_p, pulls: int) -> np.ndarray:

@@ -1,6 +1,4 @@
-from GGanalysis.games.arknights import PITY_6STAR, PITY_5STAR
-from GGanalysis.markov import PriorityPityChain
+from GGanalysis.games.arknights import common_5star
 
-# 调用预置工具计算在六星五星耦合情况下的概率，六星会重置五星保底，remov_pity 应设置为 True
-gacha_system = PriorityPityChain([PITY_6STAR, PITY_5STAR], remove_pity=True)
+gacha_system = common_5star.chain
 print('六星及五星平稳概率', gacha_system.stationary_rates())

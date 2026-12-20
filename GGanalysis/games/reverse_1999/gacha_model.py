@@ -1,6 +1,8 @@
 import numpy as np
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import (
-    BernoulliGachaModel, DualPityBernoulliModel, DualPityCouponCollectorModel, DualPityModel,
+    DualPityBernoulliModel, DualPityCouponCollectorModel, DualPityModel,
     GeneralCouponCollectorModel, PityBernoulliModel, PityCouponCollectorModel, PityModel,
 )
 
@@ -48,13 +50,15 @@ P_3s = 0.44340267
 P_2s = 0.04690482
 # 定义获取星级物品的模型
 common_6star = PityModel(PITY_6STAR)
-common_5star = BernoulliGachaModel(P_5s)
-common_4star = BernoulliGachaModel(P_4s)
-common_3star = BernoulliGachaModel(P_3s)
-common_2star = BernoulliGachaModel(P_2s)
+_chain = PriorityPityChain([PITY_6STAR, [0, P_5], [0] + [P_4]*9 + [1], [0, P_3], [0, P_2]],
+                           extra_state=0)
+common_5star = JointPityModel(_chain, 1)
+common_4star = JointPityModel(_chain, 2)
+common_3star = JointPityModel(_chain, 3)
+common_2star = JointPityModel(_chain, 4)
 # 定义获取UP物品模型
 up_6star = DualPityModel(PITY_6STAR, [0, 0.5, 1])
-specific_up_5star = BernoulliGachaModel(P_5s/4)
+specific_up_5star = JointPityModel(_chain, 1, target_share=0.5/2)
 # 定义集齐两个UP五星模型
 both_up_5star = GeneralCouponCollectorModel([P_5s/4, P_5s/4], ['up5star1', 'up5star2'])
 # 常驻获取特定6星角色

@@ -1,14 +1,14 @@
 """五星限定阁的顺序判定模型。两个保底计数跨抽保留。"""
 
-from functools import lru_cache
 from numbers import Integral
 
 import numpy as np
 
-from GGanalysis.markov import MarkovTransition, StateSpace, TransitionBuilder, stationary_solve
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
 from .gacha_model import PITY_5STAR
 
-__all__ = ["PITY_SUB_4STAR", "next_pull", "stationary_rates", "joint_cdf"]
+__all__ = ["PITY_SUB_4STAR", "next_pull", "stationary_rates", "sub_4star", "joint_cdf"]
 
 # 已知本抽未出五星时，副四星的条件概率（索引 0 占位）。
 PITY_SUB_4STAR = np.array([0.0] + [0.035] * 9 + [1.0])
@@ -44,30 +44,16 @@ def next_pull(*, pity5: int = 0, pity4: int = 0) -> tuple[float, float, float]:
     return p, (1 - p) * q, (1 - p) * (1 - q)
 
 
-@lru_cache(maxsize=1)
-def _chain() -> MarkovTransition:
-    space = StateSpace.from_shape((_H5, _H4))
-    builder = TransitionBuilder(space)
-    for src in range(space.N):
-        i, j = space.id_to_state(src)
-        probs = next_pull(pity5=i, pity4=j)
-        # 只在本星级出现时清零。五星优先，四星到期后可连续顺延。
-        destinations = ((0, min(j + 1, _H4 - 1)), (i + 1, 0), (i + 1, j + 1))
-        for dst, prob in zip(destinations, probs):
-            if prob > 0:
-                builder.add(src, space.state_to_id(dst), prob)
-    return builder.build(check=True)
+# 副四星表是未出五星时的条件概率。与四星限定阁的 common_4star 独立。
+sub_4star = JointPityModel(PriorityPityChain(
+    [PITY_5STAR, PITY_SUB_4STAR], extra_state=0, conditional=True,
+))
 
 
 def stationary_rates() -> tuple[float, float, float]:
     """返回五星阁长期每抽获得五星、四星、三星的综合概率，按此顺序排列。"""
-    chain = _chain()
-    weights = stationary_solve(chain)
-    states = chain.space.ids_to_states(np.arange(chain.space.N))
-    # 任一抽之后，只有当次命中的星级计数为零。初始 (0, 0) 无入边。
-    p5 = float(weights[states[:, 0] == 0].sum())
-    p4 = float(weights[states[:, 1] == 0].sum())
-    return p5, p4, 1 - p5 - p4
+    p5, p4 = sub_4star.chain.stationary_rates()
+    return float(p5), float(p4), float(1 - p5 - p4)
 
 
 def joint_cdf(
@@ -92,7 +78,7 @@ def joint_cdf(
     unreachable5, unreachable4 = n > budget, m > budget
     n = 0 if unreachable5 else n
     m = 0 if unreachable4 else m
-    chain = _chain()
+    chain = sub_4star.chain.transition
     space = chain.space
     states = space.ids_to_states(np.arange(space.N))
     hit5 = states[:, 0] == 0

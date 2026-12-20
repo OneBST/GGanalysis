@@ -41,9 +41,7 @@ _TEST_WEAPON_PITY, _ = _fit_linear_pity(BASE_P_W5STAR, AVG_P_W5STAR, SOFT_PITY_B
 
 def _linear_pity(step, pity_begin=SOFT_PITY_BEGIN):
     '''线性递增：第71抽起每抽 +step，第90抽硬保底'''
-    pity_p = linear_p_increase(base_p=BASE_P, pity_begin=pity_begin, step=step, hard_pity=HARD_PITY)
-    pity_p[HARD_PITY] = 1
-    return pity_p
+    return linear_p_increase(base_p=BASE_P, pity_begin=pity_begin, step=step, hard_pity=HARD_PITY)
 
 
 def _flat_pity(soft_p):

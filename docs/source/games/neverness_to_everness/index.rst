@@ -1,6 +1,8 @@
 异环
 ========================
 
+**理论模型**
+
 本模型使用仓库中保存的测试服棋盘规则与数据，不代表自动同步的最新游戏规则。
 模型标识符统一使用 ``weapon`` 表示武器、``5star`` 表示游戏中的 S 级；
 常量使用大写 ``WEAPON`` / ``5STAR``，综合概率返回键使用 ``5star``。
@@ -244,8 +246,7 @@ J 必须排除原地 S 硬保底；停留在目标格并不等于再次领取格
 弧盘研募：UP S 与综合概率
 --------------------------------------
 
-武器池采用本地分析目录 ``2026-10-24-异环抽卡解析视频/analysis_code/weapon.py``
-及配套规则台账选用的逐件口径，不自动同步服务端机制。每件基础 S 概率 3%，
+每件基础 S 概率 3%，
 其中 UP 占 25%，基础 A 概率 7%；60 件保 S、80 件保 UP、10 件保 A。
 优先级为 UP 保底、S 保底、A 保底。A级保底不挤占 S，剩余概率全部给 A。
 
@@ -258,16 +259,21 @@ UP 同时清 S/UP 计数，非 UP S 只清 S。所有 S 均不清 A 计数；实
 .. code-block:: python
 
    from GGanalysis.games.neverness_to_everness import (
-       up_5star_weapon, weapon_stationary_rates,
+       up_5star_weapon, common_4star_weapon, weapon_stationary_rates,
    )
 
    first = up_5star_weapon()
    five = up_5star_weapon(item_num=5)
    conditional = up_5star_weapon(item_pity=20, up_pity=70)
+   a = common_4star_weapon.joint(3, high_pity=(20, 70), item_pity=5)
    rates = weapon_stationary_rates()
    # S 包含 UP；互斥品质为 S/A/B，不能再加一次 UP。
    assert abs(rates["5star"] + rates["A"] + rates["B"] - 1) < 1e-11
    assert abs(rates["UP"] - 1 / first.exp) < 1e-11
+
+``common_4star_weapon`` 按件计算 A 级弧盘，默认卷积长期相邻间隔。
+``.joint()`` 用 ``high_pity=(S 进度, UP 进度)`` 和 ``item_pity`` 的 A 级进度精算，
+见 :ref:`joint_pity_model`。两项高星进度相同时可传一个整数。
 
 长期 S、UP、A、B 综合概率分别约为 4.1981424982%、1.6830092953%、
 13.4752295660%、82.3266279358%。这些是每件长期率，不是指定预算的获得概率。

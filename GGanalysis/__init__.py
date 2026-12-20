@@ -11,6 +11,7 @@ from . import distribution_1d as _distribution_1d
 _EXPORT_GROUPS = {
     'distribution_1d': _distribution_1d.__all__,
     'state_distribution': ('StateDist', 'StateKernel', 'stateful_item_num_dist'),
+    'joint_pity': ('JointPityModel',),
     'gacha_layers': (
         'GachaLayer', 'PityLayer', 'BernoulliLayer',
         'MarkovLayer', 'DynamicProgrammingLayer', 'CouponCollectorLayer',

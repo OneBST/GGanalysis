@@ -1,9 +1,9 @@
-'''
-    本模块五星及四星概率上升模型可信度很高，其余部分可能存在没有完全覆盖的机制
-'''
+"""角色与光锥跃迁、皮肤池。"""
 import numpy as np
 from typing import Literal
-from GGanalysis.basic_models import DualPityBernoulliModel, DualPityModel, PityModel
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, PityModel
 from GGanalysis.distribution_1d import FiniteDist, p2dist
 
 __all__ = [
@@ -47,17 +47,15 @@ PITY_W4STAR = np.array([0,0.066,0.066,0.066,0.066,0.066,0.066,0.066,0.466,0.866,
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
-common_4star = PityModel(PITY_4STAR)
+common_4star = JointPityModel(PriorityPityChain([PITY_5STAR, PITY_4STAR], extra_state=0))
 # 定义星穹铁道角色池模型
 up_5star_character = DualPityModel(PITY_5STAR, [0, 0.5 + 0.5/8, 1])
-up_4star_character = DualPityModel(PITY_4STAR, [0, 0.5, 1])
-up_4star_specific_character = DualPityBernoulliModel(PITY_4STAR, [0, 0.5, 1], 1/3)
+up_4star_character, up_4star_specific_character = common_4star.featured(0.5, 3)
 # 定义星穹铁道武器池模型
 common_5star_weapon = PityModel(PITY_W5STAR)
-common_4star_weapon = PityModel(PITY_W4STAR)
+common_4star_weapon = JointPityModel(PriorityPityChain([PITY_W5STAR, PITY_W4STAR], extra_state=0))
 up_5star_weapon = DualPityModel(PITY_W5STAR, [0, 0.75 + 0.25/8, 1])
-up_4star_weapon = DualPityModel(PITY_W4STAR, [0, 0.75, 1])
-up_4star_specific_weapon = DualPityBernoulliModel(PITY_W4STAR, [0, 0.75, 1], 1/3)
+up_4star_weapon, up_4star_specific_weapon = common_4star_weapon.featured(0.75, 3)
 
 # 星穹铁道时装池
 # 时装抽取每次获得一项并移出奖池，不重复。抽中时装时同时获得池内全部剩余奖品

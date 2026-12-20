@@ -1,9 +1,8 @@
-'''
-    注意，本模块使用概率模型仅为根据游戏测试阶段推测，不能保证完全准确
-    分析文章 https://www.bilibili.com/read/cv34870533/
-'''
+"""鸣潮 1.0 后的角色与武器唤取。"""
 import numpy as np
-from GGanalysis.basic_models import DualPityBernoulliModel, DualPityModel, PityModel
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, PityModel
 
 __all__ = [
     'PITY_5STAR',
@@ -32,15 +31,14 @@ PITY_4STAR[10] = 1
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
-common_4star = PityModel(PITY_4STAR)
-# 定义鸣潮角色池模型
-up_5star_character = DualPityModel(PITY_5STAR, [0, 0.5, 1])
-up_4star_character = DualPityModel(PITY_4STAR, [0, 0.5, 1])
-up_4star_specific_character = DualPityBernoulliModel(PITY_4STAR, [0, 0.5, 1], 1/3)
+common_4star = JointPityModel(PriorityPityChain([PITY_5STAR, PITY_4STAR], extra_state=0, remove_pity=True))
+# 角色池五星小保底命中率，歪后下一名五星保 UP。
+UP_5STAR_RATE = 0.5
+up_5star_character = DualPityModel(PITY_5STAR, [0, UP_5STAR_RATE, 1])
+up_4star_character, up_4star_specific_character = common_4star.featured(0.5, 3)
 # 定义鸣潮武器池模型
 up_5star_weapon = PityModel(PITY_5STAR)
-up_4star_weapon = DualPityModel(PITY_4STAR, [0, 0.5, 1])
-up_4star_specific_weapon = DualPityBernoulliModel(PITY_4STAR, [0, 0.5, 1], 1/3)
+up_4star_weapon, up_4star_specific_weapon = up_4star_character, up_4star_specific_character
 
 if __name__ == '__main__':
     print(1.5*common_5star(1).exp)

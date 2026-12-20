@@ -3,6 +3,8 @@
 原神抽卡模型
 ========================
 
+**统计模型**
+
 GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <https://www.bilibili.com/read/cv10468091>`_ 定义了一系列可以直接取用的抽卡模型。
 
 此外，还针对性编写了如下模板模型：
@@ -13,10 +15,7 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
     适用于计算在活动祈愿中获得常驻祈愿五星/四星道具的模型
     :class:`~GGanalysis.games.genshin_impact.ClassicGenshinCommon5starInUPpoolModel`
 
-.. attention:: 
-
-   旧四星接口沿用单独的四星概率表，忽略五星抢占和类别平稳。
-   需要保留跨次状态时使用下方的四星联合模型 ``joint_4star``。
+.. attention::
 
    常驻五星角色、武器类别模型已包含“平稳机制”。普通 ``common_5star``
    仍表示任意五星。
@@ -25,7 +24,7 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 参数意义
 ------------------------
 
-    - ``item_num`` 需求物品个数，由于 sphinx autodoc 的 `bug <https://github.com/sphinx-doc/sphinx/issues/9342>`_ 在下面没有显示
+    - ``item_num`` 为目标件数，默认 1
 
     - ``multi_dist`` 是否以列表返回获取 0-item_num 个物品的所有分布列
 
@@ -46,9 +45,35 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 
 .. automethod:: GGanalysis.games.genshin_impact.gacha_model.common_5star
 
-**角色活动祈愿及常驻祈愿获得四星道具的模型**
+任意四星、任意 UP 和指定 UP 均计入五星占位。默认卷积长期目标间隔，
+``.joint()`` 从当前进度逐抽计算，见 :ref:`joint_pity_model`。
+区分角色、武器及非 UP 类别时用 ``joint_4star``。
 
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.common_4star
+.. list-table:: 四星目标
+   :header-rows: 1
+   :widths: 24 30 46
+
+   * - 卡池
+     - 目标
+     - 入口
+   * - 角色池与常驻池
+     - 任意四星
+     - ``common_4star``
+   * - 角色池
+     - 任意 UP 四星角色
+     - ``up_4star_character``
+   * - 角色池
+     - 指定 UP 四星角色
+     - ``up_4star_specific_character``
+   * - 武器池
+     - 任意四星
+     - ``common_4star_weapon``
+   * - 武器池
+     - 任意 UP 四星武器
+     - ``up_4star_weapon``
+   * - 武器池
+     - 指定 UP 四星武器
+     - ``up_4star_specific_weapon``
 
 四星联合模型
 ------------------------
@@ -89,15 +114,15 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 抽到四星后五星进度仍会影响下一轮。例如五星进度为 88、四星进度为 0 时，
 本抽有 3.4% 概率出四星。若出了四星，下一抽必出五星。
 若先出五星再出四星，随后一抽出四星的概率为 5.1%。
-因此不能对单件等待时间的边缘分布直接做卷积幂。
+因此直接卷积单件间隔只给出近似结果。
 模型逐抽用命中和未命中稀疏矩阵传播状态与已获件数的联合概率。
 只问任意四星或 UP 时可消去类别状态，问任意四星时还可消去 UP 标志。
 
 以各项进度为零的角色活动池为例，指定 UP 四星第七件的期望约为
 241.248 抽。有限步计算的尾部保留在 ``tail_mass`` 中，
 ``p_sum + tail_mass`` 应在浮点误差内等于 1。
-若为查询固定预算主动截断，直接读 ``p_sum`` 或 ``tail_mass``，
-不要用截断分布估计完整期望。
+主动截断时，可读 ``p_sum`` 或 ``tail_mass`` 查询预算内的结果。
+任意四星和 UP 目标会另算完整矩，角色与武器类别目标只计算指定范围内的分布。
 小规模验证覆盖三种池的 17 种池与目标组合，前 14 抽前三件的各项概率
 与不压缩进度的逐抽枚举一致。任意四星固定预算概率另与
 ``PriorityPityChain`` 的件数分布交叉核对。
@@ -114,14 +139,6 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 **角色活动祈愿5.0版本前获得UP五星角色的模型**
 
 .. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_up_5star_character
-
-**角色活动祈愿获得任意UP四星角色的模型**
-
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_4star_character
-
-**角色活动祈愿获得特定UP四星角色的模型**
-
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_4star_specific_character
 
 .. code:: python
 
@@ -231,18 +248,6 @@ B 概率为用户提供的拟合估计，保留在 ``CR_B_P`` 单处定义。
 **武器活动祈愿5.0版本后定轨情况下获得特定UP五星武器的模型**
 
 .. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_5star_ep_weapon
-
-**武器活动祈愿获得四星武器的模型**
-
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.common_4star_weapon
-
-**武器活动祈愿获得UP四星武器的模型**
-
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_4star_weapon
-
-**武器活动祈愿获得特定UP四星武器的模型**
-
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.up_4star_specific_weapon
 
 .. code:: python
 

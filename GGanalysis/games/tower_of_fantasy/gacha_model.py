@@ -1,4 +1,4 @@
-"""幻塔国服正式服。固定周期保底、武器兑换与意志补缺，规则来源见 GACHA_MECHANICS.md。"""
+"""幻塔国服正式服。固定周期保底、武器兑换与意志补缺，规则见 GACHA_MECHANICS.md。"""
 from dataclasses import dataclass, replace
 from functools import cached_property, lru_cache
 from itertools import combinations_with_replacement
@@ -9,19 +9,20 @@ from scipy.stats import binom, nbinom
 
 from GGanalysis.basic_models import GachaModel
 from GGanalysis.distribution_1d import FiniteDist
-from GGanalysis.markov import HitProcess, HitTransitionBuilder, StateSpace, TransitionRewards
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import HitProcess, HitTransitionBuilder, PriorityPityChain, StateSpace, TransitionRewards
 from GGanalysis.state_distribution import StateDist, StateKernel
 
 __all__ = [
     "FixedPityModel", "common_ssr_weapon", "up_ssr_weapon", "common_ssr_matrix", "up_ssr_matrix",
-    "weapon_with_exchange", "matrix_with_exchange", "matrix_set",
+    "common_sr_weapon", "weapon_with_exchange", "matrix_with_exchange", "matrix_set",
 ]
 
 _UP = 0.5
 _WEAPON_PRICE = 120
 _MATRIX_PRICE = 80
 _TAIL = 1e-14
-# 2023 年专栏估计的 SR 递增表。仅在计入满星返还时使用。
+# 武器 SR 递增表，等待时间与满星返还共用。
 _SR = np.array([0.01] * 7 + [0.34, 0.67, 1.0])
 
 
@@ -141,6 +142,13 @@ common_ssr_weapon = FixedPityModel(80, 0.0075)
 common_ssr_matrix = FixedPityModel(40, 0.017)
 up_ssr_weapon = replace(common_ssr_weapon, share=_UP)
 up_ssr_matrix = replace(common_ssr_matrix, share=_UP)
+
+# SSR 固定周期，提前获得也重置 SR 进度。未出 SSR 时按 SR 表判定。
+common_sr_weapon = JointPityModel(PriorityPityChain(
+    [[0.] + [common_ssr_weapon._ssr_rate(i) for i in range(1, common_ssr_weapon.period + 1)],
+     [0., *_SR]],
+    extra_state=0, remove_pity=True, conditional=True, fixed_high=True,
+))
 
 
 def _with_exchange(model: FixedPityModel, price: int, item_num: int, multi_dist: bool,

@@ -208,11 +208,14 @@
 多稀有度保底
 --------------------------------------
 
-``PriorityPityChain`` 按编号从小到大处理互斥道具，实际概率为该类原始概率与
-尚未分配概率的较小值。``remove_pity=True`` 使高优先级命中也重置低优先级计数。
+``PriorityPityChain`` 按编号从小到大处理互斥道具。默认取原始概率与剩余概率的较小值，
+``conditional=True`` 时用剩余概率乘以该类条件概率。``remove_pity=True``
+使高优先级命中也重置低优先级计数。``fixed_high=True`` 使最高档按固定周期前进，
+提前命中不改变周期。
 状态数是各类 ``len(table)+extra_state-1`` 的乘积，类别数增加时可能迅速膨胀。
 ``stationary_rates`` 返回各类长期每抽概率；``interarrival_dist`` 是平稳条件下
-相邻两次该类命中的间隔，其他类别在期间仍照常改变状态。
+相邻两次该类命中的间隔。``post_hit_state`` 返回刚命中后的状态分布。
+指定低星 UP 或计算多件时见 :doc:`joint_pity`。
 
 ``PriorityPityChain.item_num_dist(item_type, pull, initial=None)`` 返回指定类别
 在固定抽数内的数量分布。默认从随机一抽前的稳态开始，也可传入完整初态。

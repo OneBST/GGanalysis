@@ -26,10 +26,10 @@ GI_fig.show_figure(dpi=300, savefig=True)
 
 # 原神特定UP四星角色
 GI_fig = QuantileFunction(
-        GI.up_4star_specific_character(item_num=7, multi_dist=True),
+        GI.up_4star_specific_character.joint(item_num=7, multi_dist=True),
         title='原神特定UP四星角色抽取概率',
         item_name='特定UP四星',
-        text_head='采用www.bilibili.com/read/cv10468091模型\n本算例中UP物品均不在常驻祈愿中\n绘图曲线忽略五星与四星耦合情况',
+        text_head='零垫抽起算，五星优先，四星保底顺延\n四星小保底50%为UP，三名角色等概率',
         text_tail='@一棵平衡树 '+time.strftime('%Y-%m-%d',time.localtime(time.time())),
         max_pull=600,
         mark_func=gi_character,
@@ -78,10 +78,10 @@ GI_fig.show_figure(dpi=300, savefig=True)
 
 # 原神特定UP四星武器
 GI_fig = QuantileFunction(
-        GI.up_4star_specific_weapon(item_num=5, multi_dist=True),
+        GI.up_4star_specific_weapon.joint(item_num=5, multi_dist=True),
         title='原神特定UP四星武器抽取概率',
         item_name='特定UP四星',
-        text_head='采用www.bilibili.com/read/cv10468091模型\n本算例中UP物品均不在常驻祈愿中\n绘图曲线忽略五星与四星耦合情况',
+        text_head='零垫抽起算，五星优先，四星保底顺延\n四星小保底75%为UP，五把武器等概率',
         text_tail='@一棵平衡树 '+time.strftime('%Y-%m-%d',time.localtime(time.time())),
         max_pull=600,
         mark_func=gi_weapon,

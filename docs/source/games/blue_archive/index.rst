@@ -1,6 +1,8 @@
 蔚蓝档案
 ========================
 
+**理论模型**
+
 从 ``GGanalysis.games.blue_archive`` 导入。按当期招募说明选择规则。
 国服点数可兑换；日服与国际服的新制在指定积分的当抽改变 UP 率。
 两套模型的抽数都包含消耗招募券的次数。
@@ -51,6 +53,37 @@
 里程达到 70、130、150、170、270、330、350、370 时各得一张十连券。
 只扣除完成前实际能用掉的券。例如零进度抽满 200 次，实际自付 160 抽。
 
+单抽、返券和跨期决策
+--------------------------------
+
+只追本期一人时，自付单抽，十连券到账后优先整张使用。零进度平均自付 79.01 抽。
+招募里程在本期结束时清零。十连券按各自的
+`使用期限 <https://bluearchive.wikiru.jp/index.php?%E5%8B%9F%E9%9B%86=>`__
+结算。跨期只计下期仍能使用的券。
+
+.. code-block:: python
+
+   from GGanalysis.games import blue_archive as ba
+
+   paid = ba.charge_mixed_cost()
+   assert abs(paid.exp - 79.00826) < 1e-5
+   plan = ba.optimal_charge_strategy(200)
+   print(plan.first_action, plan.both_probability)  # single，约 76.66%
+   # 本期单抽 119 次仍未获得 A，第 70 抽领到的券还在
+   assert plan.action(119, pulls=119) == "ticket"
+   # 用券后还未获得 A，当前积分 129，再单抽一次到 130
+   assert plan.action(129, pulls=129, tickets_used=1) == "single"
+   priority = ba.optimal_charge_strategy(200, weights=(1, 2))
+   print(priority.current_probability, priority.next_probability)  # 约 82.44%、89.25%
+
+两期各有一名目标，两池互不出对方。默认同类池继承积分，未过期的券能留到下期。
+只看三星 UP 时，自付单抽允许逐次停手，十连券内的十抽必须全部结算。
+本期按新增实抽数和已用券数计算预算及余券，再根据当前积分和持有状态比较单抽、
+用券与换期。获得 A 后仍可为下一档返券继续抽，重复获得 A 也会清空积分。
+
+自付 200 抽、初始进度为零且无后续收入时，纯十连的最优集齐率为 76.46%，
+混抽为 76.66%。若返券下期前到期，设 ``carry_tickets=False``，对应为 75.26% 和 75.49%。
+
 国服，招募点数兑换
 --------------------------------
 
@@ -83,6 +116,13 @@ API
 .. autofunction:: GGanalysis.games.blue_archive.charge_dual_collection
 
 .. autofunction:: GGanalysis.games.blue_archive.charge_ten_pull_cost
+
+.. autofunction:: GGanalysis.games.blue_archive.charge_mixed_cost
+
+.. autofunction:: GGanalysis.games.blue_archive.optimal_charge_strategy
+
+.. autoclass:: GGanalysis.games.blue_archive.ChargePlan()
+   :members:
 
 .. autoclass:: GGanalysis.games.blue_archive.SimpleDualCollection
    :members:

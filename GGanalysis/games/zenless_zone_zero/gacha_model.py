@@ -1,10 +1,10 @@
-'''
-    注意，本模块使用概率模型仅为根据游戏测试阶段推测，不能保证完全准确
-'''
+"""绝区零调频。代理人与音擎的常规保底、自选复刻和邦布频段。"""
 import numpy as np
 from typing import Union
-from GGanalysis.distribution_1d import FiniteDist, cdf2dist
-from GGanalysis.basic_models import DualPityBernoulliModel, DualPityModel, GachaModel, PityModel
+from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, GachaModel, PityModel
 
 __all__ = [
     'PITY_5STAR',
@@ -23,32 +23,24 @@ __all__ = [
     'pick_up_5star_weapon',
     'up_4star_weapon',
     'up_4star_specific_weapon',
+    'bangboo_5star',
+    'bangboo_4star',
 
     'ExclusiveRescreeningModel',
 ]
 
 class ExclusiveRescreeningModel(GachaModel):
-    '''
-    2.5版本上线的打折复刻调频「独家重映」
-    首次获取的S级代理人必为定向代理人
-    首次10连八折
-    暂且认为大保底会继承到下个卡池
-    '''
+    """自选复刻频段。首个 S 级必得所选目标，保留常规大保底。"""
     def __init__(self, first_model, afterwards_model):
         super().__init__()
         self.first_model = first_model
         self.afterwards_model = afterwards_model
 
-    def _calc_first_ten_discount(self, dist: FiniteDist, discount=2):
-        # 处理首次十连八折
-        cdf = dist.cdf
-        if len(cdf) < 10:
-            # 处理长度小于10的部分
-            cdf = np.zeros(11, dtype=float)
-            cdf[10] = 1
-        cdf[:10] = 0  # 一开始十连抽，1-9不可能出
-        cdf = cdf[discount:]  # 折扣部分
-        return cdf2dist(cdf)
+    def _calc_first_ten_discount(self, dist: FiniteDist, discount: int = 2) -> FiniteDist:
+        """首个十连整批支付，此后逐抽停手。"""
+        p = dist.dist
+        cost = np.r_[np.zeros(10 - discount), p[:11].sum(), p[11:]]
+        return FiniteDist(cost, tail_mass=dist.tail_mass)
 
     def __call__(self, item_num: int=1, multi_dist: bool=False, item_pity=0, up_pity=0, first_ten_discount=False) -> Union[FiniteDist, list]:
         '''
@@ -122,22 +114,20 @@ PITY_W4STAR[10] = 1
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
-common_4star = PityModel(PITY_4STAR)
+common_4star = JointPityModel(PriorityPityChain([PITY_5STAR, PITY_4STAR], extra_state=0, remove_pity=True))
 # 定义绝区零角色池模型
 up_5star_character = DualPityModel(PITY_5STAR, [0, 0.5, 1])
 pick_up_5star_character = ExclusiveRescreeningModel(common_5star, up_5star_character)
-up_4star_character = DualPityModel(PITY_4STAR, [0, 0.5, 1])
-up_4star_specific_character = DualPityBernoulliModel(PITY_4STAR, [0, 0.5, 1], 1/2)
+up_4star_character, up_4star_specific_character = common_4star.featured(0.5, 2)
 # 定义绝区零武器池模型
 common_5star_weapon = PityModel(PITY_W5STAR)
-common_4star_weapon = PityModel(PITY_W4STAR)
+common_4star_weapon = JointPityModel(PriorityPityChain([PITY_W5STAR, PITY_W4STAR], extra_state=0, remove_pity=True))
 up_5star_weapon = DualPityModel(PITY_W5STAR, [0, 0.75, 1])
 pick_up_5star_weapon = ExclusiveRescreeningModel(common_5star_weapon, up_5star_weapon)
-up_4star_weapon = DualPityModel(PITY_W4STAR, [0, 0.75, 1])
-up_4star_specific_weapon = DualPityBernoulliModel(PITY_W4STAR, [0, 0.75, 1], 1/2)
-# 定义绝区零邦布池模型
-bangboo_5star = PityModel(PITY_5STAR)
-bangboo_4star = PityModel(PITY_4STAR)
+up_4star_weapon, up_4star_specific_weapon = common_4star_weapon.featured(0.75, 2)
+# 邦布与音擎采用相同的分级保底表，选定的 S 级邦布必出。
+bangboo_5star = common_5star_weapon
+bangboo_4star = common_4star_weapon
 
 if __name__ == '__main__':
     print(common_5star(1).exp)

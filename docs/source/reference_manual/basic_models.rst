@@ -23,6 +23,8 @@
      - 底层保底，每次底层成功后以固定概率成为目标
    * - ``DualPityBernoulliModel``
      - 两层保底后，再以固定概率筛选目标
+   * - :doc:`joint_pity` 中的 ``JointPityModel``
+     - 高星与低星共用抽次，低星支持长期卷积近似和逐抽联合计算
    * - ``CouponCollectorModel``
      - 每次等概率获得一种物品，计算集齐指定种类数所需次数
    * - ``PityCouponCollectorModel``、``DualPityCouponCollectorModel``
@@ -58,7 +60,7 @@
 * ``BernoulliGachaModel`` 用 ``calc_pull`` 限定抽数，剩余概率记在 ``tail_mass``。
   省略上限时自动选长并记录理论期望和方差。
 
-设首次条件分布为 ``c``，后续重置周期分布为 ``f``，获得 n 件的花费分布为
+对重置后各周期独立的模型，设首次条件分布为 ``c``，后续重置周期分布为 ``f``，获得 n 件的花费分布为
 ``c * f ** (n - 1)``。首次花费与后续周期独立，后续周期独立同分布。
 有跨次状态依赖时，见 :doc:`../start_using/stateful_models`。
 
