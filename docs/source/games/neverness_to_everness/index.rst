@@ -110,7 +110,7 @@ A/B 稀有度及棋盘格子编码保持原样。
 ``NTEMonopolyModel`` 是用户调用入口，负责解释位置、垫抽和目标数量等游戏参数，
 多件递推交给 ``HitProcessAnalysis``，再将联合分布转换为 ``FiniteDist``。
 公共文件职责：``builder.py`` 负责构建；``transition.py`` 负责转移与配套验证；
-``hit_process.py`` 负责命中过程及分析；``analysis.py`` 负责稳态求解、奖励期望和分类汇总。
+``hit_process.py`` 负责命中过程及分析；``stationary.py`` 求平稳分布，``rewards.py`` 计算奖励期望和分类汇总。
 不为奖励统计另建模块。
 
 .. code-block:: python
@@ -403,12 +403,14 @@ API
 偏差约 0.05465 个百分点，略超一位小数的通常舍入界限；原因未明，保留原始
 显示值与计算值的差异，不调整权重或强制归一化来拟合显示表。
 
-从仓库根目录运行以下命令，将沿用 ``DrawDistribution`` 双图模板输出四期主载具
-的环石柱状分布与无填充 CDF，保存 PNG/SVG 到 ``figure/``；期望合并至左上角说明。
+从仓库根目录运行以下命令，在 ``figure/`` 中生成各期主载具的 PNG 和 SVG。
 
 .. code-block:: bash
 
-   python -m GGanalysis.games.neverness_to_everness.figure_plot_blind_box
+   python -m GGanalysis.games.neverness_to_everness.figure_plot
+
+``plot_blind_box(version="1.1", target=0)`` 返回指定奖品的花费双图。
+上图显示各档首次获得奖品的概率，下图显示累计概率。横轴为累计消耗的环石。
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel
    :members: __call__, expectations

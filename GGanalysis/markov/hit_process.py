@@ -12,7 +12,8 @@ from typing import Sequence, Iterator
 import numpy as np
 import scipy.sparse as sp
 
-from GGanalysis.markov.analysis import TransitionRewards, stationary_solve, event_count_state_dist
+from .stationary import stationary_solve
+from .rewards import TransitionRewards, event_count_state_dist
 from GGanalysis.markov.builder import ProbabilityMatrixBuilder
 from GGanalysis.markov.state_space import StateSpace
 from GGanalysis.markov.transition import (

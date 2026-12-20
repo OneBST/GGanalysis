@@ -13,14 +13,14 @@ from GGanalysis.state_distribution import StateDist
 __all__ = [
     'P_3', 'P_2', 'P_1', 'P_2_TENPULL', 'P_1_TENPULL', 'P_3UP', 'P_2UP',
     'up_3star', 'up_2star', 'SimpleDualCollection', 'pull_exchange_dp_1',
-    'pull_exchange_dp_10', 'get_common_refund', 'STANDER_3STAR', 'EXCHANGE_PULL',
+    'pull_exchange_dp_10', 'get_common_refund', 'STANDARD_3STAR', 'EXCHANGE_PULL',
     'PITY_3STAR_CHARGE', 'CHARGE_TICKET_MILESTONES', 'up_3star_charge',
     'charge_state_dist', 'charge_dual_collection', 'charge_ten_pull_cost',
 ]
 
 P_3, P_2, P_1 = 0.03, 0.185, 0.785
 P_3UP, P_2UP = 0.007, 0.03
-STANDER_3STAR = 20  # 旧专栏的非 UP 三星人数示例
+STANDARD_3STAR = 20  # 旧专栏的非 UP 三星人数示例
 EXCHANGE_PULL = 200
 
 # 十连全为一星时末位改为二星，三星率不变。
@@ -91,7 +91,7 @@ def charge_dual_collection(
     Returns
     -------
     FiniteDist
-        集齐两人的实际抽数分布，十连模式的下标仍为抽数。未扣里程赠券。
+        集齐两个角色的实际抽数分布，十连模式的下标仍为抽数。未扣里程赠券。
     """
     up = PITY_3STAR_CHARGE[1:]
     cross = np.full(_FULL_CHARGE, cross_p, dtype=float)
@@ -156,9 +156,9 @@ class SimpleDualCollection:
     """始终抽 A 池，计算自然抽到同期两位 UP 的情况，不计兑换。"""
 
     def __init__(self, base_p: float = P_3, up_p: float = P_3UP,
-                 other_charactors: int = STANDER_3STAR) -> None:
+                 other_characters: int = STANDARD_3STAR) -> None:
         self.model = GeneralCouponCollection(
-            [up_p, (base_p-up_p)/other_charactors], ['A_UP', 'B_UP'])
+            [up_p, (base_p-up_p)/other_characters], ['A_UP', 'B_UP'])
 
     def get_dist(self, calc_pull: int = EXCHANGE_PULL) -> tuple[np.ndarray, ...]:
         """依次返回 0 至 calc_pull 抽时集齐、仅 A、仅 B、均无的概率数组。"""
@@ -183,11 +183,11 @@ def _dual_probabilities(a: float, b: float, batches: int, batch: int,
     return none, one
 
 
-def _exchange_cdf(base_p: float, up_p: float, other_charactors: int,
+def _exchange_cdf(base_p: float, up_p: float, other_characters: int,
                   exchange_pos: int, batch: int, switch: bool) -> np.ndarray:
     """固定大小的一批抽完后才换池。第一井可补缺一人，第二井必齐。"""
     batches = (2*exchange_pos + batch-1)//batch
-    none, one = _dual_probabilities(up_p, (base_p-up_p)/other_charactors, batches, batch, switch)
+    none, one = _dual_probabilities(up_p, (base_p-up_p)/other_characters, batches, batch, switch)
     first = (exchange_pos + batch-1)//batch
     cdf = 1 - none
     cdf[:first] -= one[:first]
@@ -197,22 +197,22 @@ def _exchange_cdf(base_p: float, up_p: float, other_charactors: int,
     return cdf
 
 
-def pull_exchange_dp_1(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+def pull_exchange_dp_1(base_p: float = P_3, up_p: float = P_3UP, other_characters: int = STANDARD_3STAR,
                        exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
     """国服点数制，出 A 即换 B 池，返回按单抽索引的双目标集齐 CDF。"""
-    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 1, True)
+    return _exchange_cdf(base_p, up_p, other_characters, exchange_pos, 1, True)
 
 
-def pull_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+def pull_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_characters: int = STANDARD_3STAR,
                         exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
     """国服点数制，每个十连结束可换池，返回按十连索引的双目标集齐 CDF。"""
-    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 10, True)
+    return _exchange_cdf(base_p, up_p, other_characters, exchange_pos, 10, True)
 
 
-def no_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_charactors: int = STANDER_3STAR,
+def no_exchange_dp_10(base_p: float = P_3, up_p: float = P_3UP, other_characters: int = STANDARD_3STAR,
                       exchange_pos: int = EXCHANGE_PULL) -> np.ndarray:
     """国服点数制，始终抽 A 池，返回按十连索引的含兑换集齐 CDF。"""
-    return _exchange_cdf(base_p, up_p, other_charactors, exchange_pos, 10, False)
+    return _exchange_cdf(base_p, up_p, other_characters, exchange_pos, 10, False)
 
 
 def get_common_refund(rc3: float = 0.5, rc2: float = 1, rc1: float = 1, has_up: bool = False) -> float:

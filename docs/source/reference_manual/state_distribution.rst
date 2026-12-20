@@ -66,6 +66,8 @@
 
 ``K.apply(joint, max_cost=pull)`` 只保留花费不超过预算的系数，不归一化。
 直接法只计算预算内的系数，FFT 法完成线性卷积后再裁剪。
+输入均非负时，FFT 引入的微小负系数和不可能出现的花费前缀归零，
+带符号的核保留负系数。
 
 ``stateful_item_num_dist(first_dist, cycle_kernel, pull)`` 计算固定预算内的命中数量。
 首件是 ``StateDist``，周期是同一边界空间的 ``StateKernel``，二者必须覆盖

@@ -1,4 +1,4 @@
-import numpy as np
+from GGanalysis.distribution_1d import linear_p_increase
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import DualPityModel, PityModel
@@ -21,10 +21,7 @@ __all__ = [
 ]
 
 # 白夜极光6星保底概率表
-PITY_6STAR = np.zeros(91)
-PITY_6STAR[1:51] = 0.02
-PITY_6STAR[51:91] = np.arange(1, 41) * 0.025 + 0.02
-PITY_6STAR[90] = 1
+PITY_6STAR = linear_p_increase(0.02, 51, 0.025, hard_pity=90)
 # 其他无保底物品初始概率
 P_5 = 0.095
 P_4 = 0.33

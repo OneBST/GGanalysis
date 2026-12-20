@@ -1,5 +1,6 @@
 """鸣潮 1.0 后的角色与武器唤取。"""
 import numpy as np
+from GGanalysis.distribution_1d import linear_p_increase
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import DualPityModel, PityModel
@@ -25,9 +26,7 @@ PITY_5STAR[71:76] = np.arange(1, 5+1) * 0.08 + PITY_5STAR[70]
 PITY_5STAR[76:80] = np.arange(1, 4+1) * 0.1 + PITY_5STAR[75]
 PITY_5STAR[79] = 1
 # 鸣潮普通4星保底概率表
-PITY_4STAR = np.zeros(11)
-PITY_4STAR[1:10] = 0.06
-PITY_4STAR[10] = 1
+PITY_4STAR = linear_p_increase(0.06, step=0, hard_pity=10)
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
@@ -40,34 +39,7 @@ up_4star_character, up_4star_specific_character = common_4star.featured(0.5, 3)
 up_5star_weapon = PityModel(PITY_5STAR)
 up_4star_weapon, up_4star_specific_weapon = up_4star_character, up_4star_specific_character
 
-if __name__ == '__main__':
-    print(1.5*common_5star(1).exp)
-    print(5*up_5star_character(1).exp)
-    print(5*up_5star_weapon(1).exp)
-    print(7*up_5star_character(1).exp+5*up_5star_weapon(1).exp)
-    print(PITY_5STAR[70])
-    print(PITY_5STAR[75])
-    '''
-    print(PITY_5STAR[70:])
-    close_dis = 1
-    pity_begin = 0
-    p_raise = 0
-    for i in range(50, 75+1):
-        # 枚举开始上升位置
-        PITY_5STAR = np.zeros(81)
-        PITY_5STAR[1:i] = 0.008
-        for j in range(1, 10):
-            # 枚举每抽上升概率
-            p_step = j / 100
-            PITY_5STAR[i:80] = np.arange(1, 80-i+1) * p_step + 0.008
-            PITY_5STAR[80] = 1
-            common_5star = PityModel(PITY_5STAR)
-            p = 1 / common_5star(1).exp
-            if p > 0.018:
-                # 达到要求进行记录
-                if p-0.018 < close_dis:
-                    close_dis = p-0.018
-                    pity_begin = i
-                    p_raise = p_step
-                    print(p, i, p_step, PITY_5STAR[70:81])
-    '''
+
+if __name__ == "__main__":
+    for label, model in (("角色", up_5star_character), ("武器", up_5star_weapon)):
+        print(label, "首个 UP 平均抽数", model.moments()[0])

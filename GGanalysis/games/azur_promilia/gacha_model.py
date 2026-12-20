@@ -17,6 +17,7 @@
     保底独立计算，30 抽内必出五星角色，满 30 抽关闭。
 """
 import numpy as np
+from GGanalysis.distribution_1d import linear_p_increase
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import PityModel
@@ -31,7 +32,7 @@ __all__ = [
     'common_4star',
     'up_4star_character',
     'up_4star_specific_character',
-    'stander_4star_character',
+    'standard_4star_character',
     'four_star_weapon',
     'BASE_P_W5STAR',
     'SOFT_PITY_BEGIN_W5STAR', 'HARD_PITY_W5STAR',
@@ -67,9 +68,7 @@ PITY_W5STAR[61:71] = BASE_P_W5STAR + np.arange(1, 11) * STEP_W5STAR
 PITY_W5STAR[71:80] = PITY_W5STAR[70] + np.arange(1, 10) * _LATE_STEP
 PITY_W5STAR[80] = 1
 # 蓝色星原普通4星保底概率表：1~9抽6%，第10抽保底
-PITY_4STAR = np.zeros(HARD_PITY_4STAR+1)
-PITY_4STAR[1:HARD_PITY_4STAR] = BASE_P_4STAR
-PITY_4STAR[HARD_PITY_4STAR] = 1
+PITY_4STAR = linear_p_increase(BASE_P_4STAR, step=0, hard_pity=HARD_PITY_4STAR)
 
 common_5star = PityModel(PITY_5STAR)
 common_5star_weapon = PityModel(PITY_W5STAR)
@@ -84,5 +83,5 @@ up_4star_character, up_4star_specific_character = common_4star.featured(
     FOUR_STAR_CHARACTER_POOL["up_character"], 2, guarantee=False)
 up_4star_weapon, up_4star_specific_weapon = common_4star_weapon.featured(
     FOUR_STAR_WEAPON_POOL["up_weapon"], 3, guarantee=False)
-stander_4star_character = JointPityModel(_character, target_share=FOUR_STAR_CHARACTER_POOL["other_character"])
+standard_4star_character = JointPityModel(_character, target_share=FOUR_STAR_CHARACTER_POOL["other_character"])
 four_star_weapon = JointPityModel(_character, target_share=FOUR_STAR_CHARACTER_POOL["weapon"])

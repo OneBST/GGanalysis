@@ -1,219 +1,157 @@
-from GGanalysis.plot_tools import *
-from GGanalysis.distribution_1d import FiniteDist, pad_zero
-from matplotlib.ticker import AutoMinorLocator
+"""抽卡分位图、花费分布与累计概率图。单图入口返回 Figure，批量导出见 plot_tools。"""
+from collections.abc import Sequence
+
 import matplotlib.cm as cm
-import os
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.ticker import PercentFormatter
+import numpy as np
+
+from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.plot_tools import (
+    _finish_figure, add_quantile_line, add_stroke_dot, add_vertical_quantile_pmf,
+    default_item_num_mark, get_default_description, plot_axes, plot_pair, plot_style,
+    plot_cdf as _draw_cdf, plot_pmf as _draw_pmf, probability_grid, quantile_marks,
+    save_figure, set_square_grid_fig, stroke_white, style_axis,
+)
 
 __all__ = [
-    'QuantileFunction',
-    'DrawDistribution',
+    'QuantileFunction', 'DrawDistribution', 'plot_quantiles', 'plot_pmf',
+    'plot_cdf', 'plot_distribution', 'plot_cost_distribution', 'save_figure',
 ]
 
-class QuantileFunction(object):
+_LEVELS = (.1, .25, .5, .75, .9, .99)
+
+
+def _complete(dist: FiniteDist) -> bool:
+    return not dist.tail_mass and abs(dist.cdf[-1] - 1) <= 1e-12
+
+
+def _exchange_curve(data: list[FiniteDist], count: int, price: int) -> tuple[np.ndarray, bool]:
+    """每满 price 抽兑换一次。第 t 抽只需自然获得 count - t // price 份。"""
+    parts = []
+    for exchanged in range(count):
+        dist = data[count - exchanged]
+        start = exchanged * price
+        stop = start + price
+        if len(dist) <= start and _complete(dist):
+            break
+        parts.append(dist.cdf[start:stop])
+        if len(dist) < stop or (len(dist) == stop and _complete(dist)):
+            # 已知自然上限时可提前结束。缺少尾部时保留已知前缀。
+            return np.concatenate(parts), _complete(dist)
+    return np.concatenate([*parts, [1.]]), True
+
+
+class QuantileFunction:
+    """多目标分位图。dist_data[i] 为获得 i 份的花费分布，从第 0 份开始。
+
+    max_pull 包含最后一抽。is_finite 表示有无硬上限。若只有前几份有硬上限，
+    用 finite_count 指定份数。plot_direct_exchange 适用于兑换不改变后续抽取状态的卡池。
+    """
     def __init__(
-            self,
-            dist_data: list=None,           # 输入数据，为包含finite_dist_1D类型的列表
-            title='获取物品对抽数的分位函数', # 图表标题
-            item_name='道具',               # 绘图中对道具名称的描述
-            save_path='figure',             # 默认保存路径
-            y_base_gap=50,                  # y轴刻度基本间隔，实际间隔为这个值的整倍数
-            y2x_base=4/3,                   # 基础高宽比
-            y_force_gap=None,               # y轴强制间隔
-            is_finite=True,                 # 是否能在有限次数内达到目标（不包括井）
-            direct_exchange=None,           # 是否有井
-            plot_direct_exchange=False,     # 绘图是否展示井
-            max_pull=None,                  # 绘图时截断的最高抽数
-            line_colors=None,               # 给出使用颜色的列表
-            mark_func=default_item_num_mark,# 标记道具数量的名称 如1精 6命 满潜等
-            mark_offset=-0.3,               # 标记道具的标志的偏移量
-            text_head=None,                 # 标记文字（前）
-            text_tail=None,                 # 标记文字（后）
-            mark_exp=True,                  # 是否在图中标注期望值
-            mark_max_pull=True,             # 是否在图中标注最多需要抽数
-            description_func=get_default_description,
-            cost_name='抽'
-        ) -> None:
-        # 输入检查
+        self, dist_data: Sequence[FiniteDist | np.ndarray],
+        title='获取物品对抽数的分位函数', item_name='道具', save_path='figure',
+        y_base_gap=50, y2x_base=4/3, y_force_gap=None, is_finite=True,
+        direct_exchange=None, plot_direct_exchange=False, max_pull=None, line_colors=None,
+        mark_func=default_item_num_mark, mark_offset=-.3, text_head=None, text_tail=None,
+        mark_exp=True, mark_max_pull=True, description_func=get_default_description,
+        cost_name='抽', *, finite_count: int | None = None, quantile_pos=_LEVELS,
+    ) -> None:
         if line_colors is not None and len(dist_data) != len(line_colors):
-            raise ValueError("Item number must match colors!")
-        
-        # 经常修改的参数
+            raise ValueError("颜色数须与分布数一致")
+
         self.title = title
         self.item_name = item_name
         self.save_path = save_path
-        for i, data in enumerate(dist_data):  # 转换numpy数组为有限一维分布类型
-            if isinstance(data, np.ndarray):
-                dist_data[i] = FiniteDist(data)
-        self.data = dist_data
-        self.is_finite = is_finite
+        self.data = [d if isinstance(d, FiniteDist) else FiniteDist(d) for d in dist_data]
+        self.data_num = len(self.data)
+        self.cdf_data = [d.cdf for d in self.data]
+        self.direct_exchange = direct_exchange
+        self.plot_direct_exchange = plot_direct_exchange and direct_exchange is not None
+        self.is_finite = is_finite if finite_count is None else finite_count > 0
+        self.exp = self.data[1].exp if self.data_num > 1 else None
+        if finite_count is None:
+            finite_count = self.data_num - 1 if is_finite else 0
+        self._bounded = [i <= finite_count and _complete(d) for i, d in enumerate(self.data)]
+        if self.plot_direct_exchange and self.data_num > 1:
+            for i in range(1, self.data_num):
+                self.cdf_data[i], self._bounded[i] = _exchange_curve(self.data, i, direct_exchange)
+            self.is_finite = True
+            self.exp = np.sum(1 - self.cdf_data[1][:-1]) if self._bounded[1] else None
+        self.max_pull = len(self.cdf_data[-1]) - 1 if max_pull is None else max_pull
+        self.line_colors = cm.Blues(np.linspace(.5, .9, self.data_num)) if line_colors is None else line_colors
         self.y_base_gap = y_base_gap
         self.y2x_base = y2x_base
         self.y_force_gap = y_force_gap
+        self.x_grids = 10
         self.mark_func = mark_func
         self.mark_offset = mark_offset
-        self.y_gap = self.y_base_gap
-        self.x_grids = 10
-        self.x_gap = 1 / self.x_grids
-        self.text_head = text_head
-        self.text_tail = text_tail
         self.mark_exp = mark_exp
         self.mark_max_pull = mark_max_pull
-        self.direct_exchange = direct_exchange
-        self.plot_direct_exchange = False
-        if self.direct_exchange is not None:
-            if plot_direct_exchange:
-                self.is_finite = True
-                self.plot_direct_exchange = True
-        
+        self.mark_pos = .5
+        self.text_head = text_head
+        self.text_tail = text_tail
         self.description_func = description_func
         self.cost_name = cost_name
-        
-        # 参数的默认值
         self.xlabel = '获取概率'
-        self.ylabel = f'投入{self.cost_name}数'
-        self.quantile_pos = [0.1, 0.25, 0.5, 0.75, 0.9, 0.99]
-        self.mark_pos = 0.5
-        self.stroke_width = 2
-        self.stroke_color = 'white'
-        self.text_bias_x = -3/100 #-3/100
-        self.text_bias_y = 3/100
-        self.plot_path_effect = [pe.withStroke(linewidth=self.stroke_width, foreground=self.stroke_color)]
-        
-        # 处理未指定数值部分 填充默认值
-        if dist_data is not None:
-            self.data_num = len(self.data)
-            self.exp = self.data[1].exp  # 不含井的期望
-        else:
-            self.data_num = 0
-            self.exp = None
-        if max_pull is None:
-            if dist_data is None:
-                self.max_pull = 100
-            else:
-                self.max_pull = len(self.data[-1]) - 1
-        else:
-            self.max_pull = max_pull
-        if line_colors is None:
-            self.line_colors = cm.Blues(np.linspace(0.5, 0.9, self.data_num))
-        else:
-            self.line_colors = line_colors
+        self.ylabel = f'投入{cost_name}数'
+        self.quantile_pos = quantile_pos
 
-        # 计算cdf
-        cdf_data = []
-        for i, data in enumerate(self.data):
-            if self.is_finite: 
-                cdf_data.append(data.cdf)
-            else:
-                cdf_data.append(pad_zero(data.dist, self.max_pull)[:self.max_pull+1].cumsum())
-        # 有井且需要画图的情况下的计算
-        if self.plot_direct_exchange:
-            calc_cdf = []
-            for i in range(len(self.data)):
-                if i == 0:
-                    calc_cdf.append(np.ones(1, dtype=float))
-                    continue
-                # 遍历以前的个数 吃井次数为 i-j 次
-                ans_cdf = np.copy(cdf_data[i][:i*self.direct_exchange+1])
-                for j in range(1, i):
-                    b_pos = self.direct_exchange*(i-j)
-                    e_pos = self.direct_exchange*(i-j+1)
-                    fill_ans = np.copy(cdf_data[j][b_pos:e_pos])
-                    ans_cdf[b_pos:e_pos] = np.pad(fill_ans, (0, len(ans_cdf[b_pos:e_pos])-len(fill_ans)), 'constant', constant_values=1)
-                if i*self.direct_exchange+1 <= len(ans_cdf):
-                    ans_cdf[i*self.direct_exchange] = 1
-                calc_cdf.append(ans_cdf)
-            self.cdf_data = calc_cdf
-        else:
-            self.cdf_data = cdf_data
-
-    # 绘制图像
-    def show_figure(self, dpi=300, savefig=False):
-        # 绘图部分
-        fig, ax, _, _, y_grids, y_gap = set_square_grid_fig(
-            max_pull=self.max_pull,
-            x_grids=self.x_grids,
-            y_base_gap=self.y_base_gap,
-            y2x_base=self.y2x_base,
-            y_force_gap=self.y_force_gap
-        )
-        fig.set_dpi(dpi)
-        ax.set_title(self.title, weight='bold', size=18)
-        ax.set_xlabel('获取概率', weight='medium', size=12)
-        ax.set_ylabel(f'投入{self.cost_name}数', weight='medium', size=12)
-        
-        # 分道具数量添加分位函数
-        for i, (data, color) in enumerate(zip(self.cdf_data[1:], self.line_colors[1:])):
+    @plot_style
+    def plot(self, ax: Axes | None = None, *, dpi: int = 100) -> Figure:
+        """绘制各目标的分位曲线，返回新建的图或 ax 所属的图。"""
+        fig, axis, _, _, gap, rows = set_square_grid_fig(
+            self.max_pull, self.x_grids, self.y_base_gap, self.y2x_base, self.y_force_gap, ax=ax)
+        if ax is None:
+            fig.set_dpi(dpi)
+        axis.set_title(self.title, weight='bold', size=min(16, 360 / max(1, len(self.title))), pad=9)
+        axis.set_xlabel(self.xlabel, size=12)
+        axis.set_ylabel(self.ylabel, size=12)
+        for i, cdf in enumerate(self.cdf_data[1:], 1):
             add_quantile_line(
-                ax,
-                data[:self.max_pull+1],
-                color=color,
-                item_num=i+1,
-                linewidth=2.5,
-                quantile_pos=self.quantile_pos,
-                add_vertical_line=(i+1==len(self.cdf_data)-1),
-                is_finite=self.is_finite,
-                add_end_mark=True,
-                mark_func=self.mark_func,
+                axis, cdf[:self.max_pull + 1], color=self.line_colors[i], item_num=i,
+                quantile_pos=self.quantile_pos, add_vertical_line=i == self.data_num - 1,
+                is_finite=self._bounded[i] and len(cdf) <= self.max_pull + 1,
+                add_end_mark=True, mark_func=self.mark_func, mark_offset=self.mark_offset,
+                mark_pos=self.mark_pos, y_gap=gap,
             )
+        if self.data_num == 1:
+            return fig
+        cap = len(self.cdf_data[1]) - 1
+        note = self.description_func(
+            item_name=self.item_name, cost_name=self.cost_name, text_head=self.text_head,
+            mark_exp=self.exp if self.mark_exp else None,
+            direct_exchange=self.direct_exchange if self.plot_direct_exchange else None,
+            show_max_pull=cap if self.mark_max_pull and self._bounded[1] else None,
+            is_finite=self.is_finite if self.mark_max_pull else None, text_tail=self.text_tail)
+        axis.text(0, gap*rows, note, size=10, color='#495966', va='top', linespacing=1.4,
+                  path_effects=stroke_white)
+        return fig
 
-        # 根据传入函数生成描述文本
-        description_text = self.description_func(
-            item_name=self.item_name,
-            cost_name=self.cost_name,
-            text_head=self.text_head,
-            mark_exp=self.exp,
-            direct_exchange=self.direct_exchange,
-            show_max_pull=len(self.data[1])-1,  # 对于非有限情况也可以传进去，会自动判断
-            is_finite=self.is_finite,
-            text_tail=self.text_tail,
-            )  # 不含井的情况
+    def show_figure(self, dpi=300, savefig=False) -> Figure:
+        """显示分位图，或按标题保存。"""
+        return _finish_figure(self.plot(dpi=dpi), savefig, self.save_path, self.title, dpi)
 
-        # 添加上描述文本
-        ax.text(
-            0, y_grids*y_gap,
-            description_text,
-            weight='bold',
-            size=12,
-            color='#B0B0B0',
-            path_effects=stroke_white,
-            horizontalalignment='left',
-            verticalalignment='top'
-        )
 
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, self.title+'.png'), dpi=dpi)
-        else:
-            plt.show()
-
-class DrawDistribution(object):
-    def __init__(   self,
-                    dist_data=None,  # 输入数据，为finite_dist_1D类型的分布列
-                    max_pull=None,
-                    title='获取物品所需抽数分布及累进概率',
-                    item_name='道具',
-                    cost_name='抽',
-                    save_path='figure',
-                    show_description=True,
-                    quantile_pos=[0.1, 0.25, 0.5, 0.75, 0.9, 0.99],
-                    description_pos=0,
-                    show_exp=True,
-                    show_peak=True,
-                    is_finite=True,
-                    text_head=None,
-                    text_tail=None,
-                    description_func=get_default_description,
-                ) -> None:
-        # 初始化参数
-        if isinstance(dist_data, np.ndarray):
+class DrawDistribution:
+    """单目标花费分布。max_pull 包含最后一抽，无固定上限时传 is_finite=False。"""
+    def __init__(
+        self, dist_data: FiniteDist | np.ndarray, max_pull=None,
+        title='获取物品所需抽数分布及累计概率', item_name='道具', cost_name='抽',
+        save_path='figure', show_description=True, quantile_pos=_LEVELS, description_pos=0,
+        show_exp=True, show_peak=True, is_finite=True, text_head=None, text_tail=None,
+        description_func=get_default_description,
+    ) -> None:
+        if not isinstance(dist_data, FiniteDist):
             dist_data = FiniteDist(dist_data)
         self.dist_data = dist_data
-        self.max_pull = len(dist_data) if max_pull is None else max_pull
+        self.max_pull = len(dist_data) - 1 if max_pull is None else max_pull
         self.show_description = show_description
         self.title = title
         self.item_name = item_name
         self.cost_name = cost_name
+        self._unit = '次' if cost_name == '十连' else cost_name
         self.text_head = text_head
         self.text_tail = text_tail
         self.description_pos = description_pos
@@ -222,320 +160,191 @@ class DrawDistribution(object):
         self.show_exp = show_exp
         self.show_peak = show_peak
 
-        # 绘图分位点
-        self.quantile_pos = quantile_pos
+        self.quantile_pos = () if quantile_pos is None else quantile_pos
         self.is_finite = is_finite
 
         # 绘图时横向两侧留空
         self.x_free_space = 1/40
-        self.x_left_lim = 0-self.max_pull*self.x_free_space
-        self.x_right_lim = self.max_pull+self.max_pull*self.x_free_space
-        # 分布最值
-        self.max_pos = dist_data[:].argmax()
+        margin = max(.5, self.max_pull * self.x_free_space)
+        self.x_left_lim = -margin
+        self.x_right_lim = self.max_pull + margin
+        self.max_pos = dist_data.dist.argmax()
         self.max_mass = dist_data.dist[self.max_pos]
 
-        # 切换分布画图方式阈值，低于为阶梯状分布，高于为近似连续分布
         self.switch_len = 200
-        # 描边默认值
-        self.plot_path_effect = stroke_white
 
-    def show_dist(self, figsize=(9, 5), dpi=300, savefig=False, title=None):
-        '''绘制pmf'''
-        # 创建 figure
-        fig, ax = plt.subplots(1, 1, constrained_layout=True)
-        fig.set_size_inches(figsize)
-        # 设置标题
-        if title is None:
-            ax.set_title(f"所需{self.cost_name}数分布", weight='bold', size=15)
-            title = self.title
-            fig.suptitle(self.title, weight='bold', size=20)
-        else:
-            ax.set_title(title, weight='bold', size=15)
-        # 绘制分布
-        self.add_dist(ax, quantile_pos=self.quantile_pos)
-        # 保存图像
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, title+'.png'), dpi=dpi)
-        else:
-            plt.show()
+    @plot_style
+    def plot_pmf(self, ax: Axes | None = None, *, figsize=(9, 5), dpi=100, title=None, color='C0') -> Figure:
+        """绘制花费概率，返回 ax 所属的图或新图。"""
+        fig, ax = plot_axes(ax, figsize, dpi)
+        ax.set_title(title or self.title, weight='bold', size=15)
+        self.add_dist(ax, self.quantile_pos, main_color=color)
+        return fig
 
-    def show_cdf(self, figsize=(9, 5), dpi=300, savefig=False, title=None):
-        '''绘制cdf'''
-        # 一张图的创建
-        fig, ax = plt.subplots(1, 1, constrained_layout=True)
-        fig.set_size_inches(figsize)
-        # 设置标题
-        if title is None:
-            ax.set_title("累积分布函数", weight='bold', size=15)
-            title = self.title
-            fig.suptitle(self.title, weight='bold', size=20)
-        else:
-            ax.set_title(title, weight='bold', size=15)
-        # 绘制累积概率函数
-        self.add_cdf(ax, show_title=False, show_xlabel=True)
-        # 保存图像
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, title+'.png'), dpi=dpi)
-        else:
-            plt.show()
+    @plot_style
+    def plot_cdf(self, ax: Axes | None = None, *, figsize=(9, 5), dpi=100, title=None, color='C0') -> Figure:
+        """绘制累计概率，返回 ax 所属的图或新图。"""
+        fig, ax = plot_axes(ax, figsize, dpi)
+        self.add_cdf(ax, title=title or self.title, main_color=color)
+        return fig
 
-    def show_two_graph(
-            self,
-            savefig=False,
-            figsize=(9, 8),
-            dpi=300,
-            color='C0',
-            ):
-        '''绘制分布及累积分布图'''
-        # 两张图的创建
-        fig, axs = plt.subplots(2, 1, constrained_layout=True)
-        fig.set_size_inches(figsize)
-        '''
-        # 创建一个新的 GridSpec 实例
-        gs = gridspec.GridSpec(2, 1, height_ratios=[5, 3], figure=fig)
-        # 重新设置 axs 中每个子图的位置和大小
-        axs[0].set_position(gs[0].get_position(fig))
-        axs[1].set_position(gs[1].get_position(fig))
-        '''
-        ax_dist = axs[0]
-        ax_cdf = axs[1]
+    @plot_style
+    def plot_distribution(self, axes: Sequence[Axes] | None = None, *, figsize=(9, 8),
+                          dpi=100, color='C0') -> Figure:
+        """依次绘制花费概率和累计概率。传入同一张图的两个坐标轴可组合排版。"""
+        fig, (top, bottom) = plot_pair(axes, figsize, dpi)
+        top.set_title(self.title, weight='bold', size=15)
+        self.add_dist(top, self.quantile_pos, show_xlabel=False, main_color=color)
+        self.add_cdf(bottom, title='累计概率', main_color=color)
+        return fig
 
-        # 设置标题
-        fig.suptitle(self.title, weight='bold', size=20)
-        ax_dist.set_title(f"所需{self.cost_name}数分布", weight='bold', size=15)
-        ax_cdf.set_title("累积分布函数", weight='bold', size=15)
-        # 两张图的绘制
-        # 绘制分布
-        self.add_dist(ax_dist, quantile_pos=self.quantile_pos, show_xlabel=False)
-        
-        # 绘制累积概率函数
-        self.add_cdf(ax_cdf, show_title=False, show_xlabel=True)
-        # 保存图像
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, self.title+'.png'), dpi=dpi)
-        else:
-            plt.show()
+    def show_dist(self, figsize=(9, 5), dpi=300, savefig=False, title=None) -> Figure:
+        """显示花费分布，或按标题保存。"""
+        fig = self.plot_pmf(figsize=figsize, dpi=dpi, title=title)
+        return _finish_figure(fig, savefig, self.save_path, title or self.title, dpi)
 
-    def add_dist(  
-                    self, 
-                    ax,
-                    quantile_pos=None,
-                    show_xlabel=True,
-                    show_grid=True,
-                    show_description=True,
-                    fill_alpha=0.5,
-                    minor_ticks=10,
-                    main_color='C0',
-                ):
-        '''给图增加分布列的绘制，当分布较为稀疏时采用柱状图绘制，较为密集时近似为连续函数绘制（或者叫 pmf 概率质量函数）'''
-        dist = self.dist_data
-        # 设置x/y范围
+    def show_cdf(self, figsize=(9, 5), dpi=300, savefig=False, title=None) -> Figure:
+        """显示累计概率，或按标题保存。"""
+        fig = self.plot_cdf(figsize=figsize, dpi=dpi, title=title)
+        return _finish_figure(fig, savefig, self.save_path, title or self.title, dpi)
+
+    def show_two_graph(self, savefig=False, figsize=(9, 8), dpi=300, color='C0') -> Figure:
+        """显示双图，或按标题保存。"""
+        fig = self.plot_distribution(figsize=figsize, dpi=dpi, color=color)
+        return _finish_figure(fig, savefig, self.save_path, self.title, dpi)
+
+    def _setup(self, ax, ylabel, show_xlabel, show_grid, minor_ticks, show_description):
+        style_axis(ax)
         ax.set_xlim(self.x_left_lim, self.x_right_lim)
-        ax.set_ylim(0, self.max_mass*1.26)
-        # 设置标签
         if show_xlabel:
-            ax.set_xlabel(f'{self.cost_name}数', weight='bold', size=12, color='black')
-        ax.set_ylabel(f'本{self.cost_name}概率', weight='bold', size=12, color='black')
-        # 开启主次网格和显示
+            label = '十连次数' if self.cost_name == '十连' else f'{self.cost_name}数'
+            ax.set_xlabel(label, weight='bold', size=12)
+        ax.set_ylabel(ylabel, weight='bold', size=12)
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
         if show_grid:
-            ax.grid(visible=True, which='major', linestyle='-', linewidth=1)
-            ax.grid(visible=True, which='minor', linestyle='-', linewidth=0.5)
-            ax.minorticks_on()
-            ax.xaxis.set_minor_locator(AutoMinorLocator(minor_ticks))
-        
-        # 根据疏密程度切换绘图方式
-        if(len(dist) <= self.switch_len):
-            # 分布较短
-            plot_pmf(ax, dist[:self.max_pull], main_color, self.is_finite, is_step=True, fill_alpha=fill_alpha)
-        else:
-            # 分布较长
-            plot_pmf(ax, dist[:self.max_pull], main_color, self.is_finite, is_step=False, fill_alpha=fill_alpha)
-        # 标记期望值与方差
-        # ax.axvline(x=dist.exp, c="lightgray", ls="--", lw=2, zorder=5, 
-        #             path_effects=[pe.withStroke(linewidth=3, foreground="white")])
-        
-        # 绘制分位线
+            probability_grid(ax, minor_ticks, 2)
+        complete = self.is_finite and _complete(self.dist_data)
+        cap = len(self.dist_data) - 1
+        if self.show_description and show_description:
+            note = self.description_func(
+                item_name=self.item_name, cost_name=self.cost_name, text_head=self.text_head,
+                mark_exp=self.dist_data.exp if self.show_exp else None,
+                show_max_pull=cap if complete else None, is_finite=self.is_finite, text_tail=self.text_tail)
+            ax.text(self.description_pos, .72, note, transform=ax.get_xaxis_transform(),
+                    size=10, color='#495966', path_effects=stroke_white, va='top', zorder=11)
+        return complete and cap <= self.max_pull
+
+    @plot_style
+    def add_dist(self, ax, quantile_pos=None, show_xlabel=True, show_grid=True, show_description=True,
+                 fill_alpha=.5, minor_ticks=10, main_color='C0'):
+        """在指定坐标轴上添加概率质量函数。"""
+        values = self.dist_data.dist[:self.max_pull + 1]
+        end = self._setup(ax, '花费概率', show_xlabel, show_grid, minor_ticks, show_description)
+        peak = np.max(values) or 1.
+        ax.set_ylim(0, peak * (1.46 if quantile_pos is not None and len(quantile_pos) else 1.2))
+        _draw_pmf(ax, values, main_color, end, len(values) <= self.switch_len, fill_alpha)
         if quantile_pos is not None:
-            add_vertical_quantile_pmf(ax, dist[:self.max_pull], mark_name=self.cost_name, quantile_pos=self.quantile_pos)
+            add_vertical_quantile_pmf(ax, values, quantile_pos, mark_name=self._unit)
+        mean = self.dist_data.exp
+        marks = []
+        if self.show_exp and 0 <= mean <= len(values) - 1:
+            marks.append((mean, f'期望 {mean:.1f} {self._unit}'))
+        if self.show_peak and self.max_pos < len(values) and self.max_mass > 0 and (not marks or self.max_pos != mean):
+            marks.append((self.max_pos, f'峰值 {self.max_pos} {self._unit}'))
+        for x, label in marks:
+            y = np.interp(x, np.arange(len(values)), values)
+            ax.annotate(label, (x, y), xytext=(0, 4), textcoords='offset points',
+                        ha='center', color='#495966', size=10, zorder=11, path_effects=stroke_white)
+            add_stroke_dot(ax, x, y, color=main_color, s=10)
 
-        if self.show_exp:
-            # 绘制期望
-            exp_y = (int(dist.exp)+1-dist.exp) * dist.dist[int(dist.exp)] + (dist.exp-int(dist.exp)) * dist.dist[int(dist.exp+1)]
-            ax.text(
-                dist.exp+len(dist)/200, exp_y+self.max_mass*0.01, '期望'+str(round(dist.exp, 1))+self.cost_name,
-                color='gray',
-                weight='bold',
-                size=10,
-                horizontalalignment='center',
-                verticalalignment='bottom',
-                zorder=11,
-                path_effects=self.plot_path_effect
-            )
-            # 曲线上期望处打点
-            add_stroke_dot(ax, dist.exp, exp_y, color=main_color, s=10, path_effects=[pe.withStroke(linewidth=2.5, foreground='white')])
-        if self.show_peak:
-            # 绘制峰值
-            ax.text(
-                self.max_pos, self.max_mass*1.01, '峰值'+str(self.max_pos)+self.cost_name,
-                color='gray',
-                weight='bold',
-                size=10,
-                horizontalalignment='center',
-                verticalalignment='bottom',
-                zorder=11,
-                path_effects=self.plot_path_effect
-            )
-            # 峰值处打点
-            add_stroke_dot(ax, self.max_pos, self.max_mass, color=main_color, s=10, path_effects=[pe.withStroke(linewidth=2.5, foreground='white')])
-
-        # 设置说明文字
-        description_text = self.description_func(
-            item_name=self.item_name,
-            cost_name=self.cost_name,
-            text_head=self.text_head,
-            mark_exp=self.dist_data.exp,
-            show_max_pull=len(dist)-1,  # 对于非有限情况也可以传进去，会自动判断
-            is_finite=self.is_finite,
-            text_tail=self.text_tail,
-            )  # 不含井的情况
-        if show_description:
-            ax.text(
-                self.description_pos, self.max_mass*1.1,
-                description_text,
-                weight='bold',
-                size=12,
-                color='#B0B0B0',
-                path_effects=self.plot_path_effect,
-                horizontalalignment='left',
-                verticalalignment='top',
-                zorder=11)
-    
-    # 给图增加累积质量函数
-    def add_cdf(    
-                    self,
-                    ax,
-                    title='累积分布函数',
-                    main_color='C0',
-                    minor_ticks=10,
-                    show_title=True,
-                    show_grid=True,
-                    show_xlabel=True,
-                    show_description=False,
-                ):
-        dist = self.dist_data
-        cdf = dist.dist.cumsum()
-
-        # 设置标题和标签
+    @plot_style
+    def add_cdf(self, ax, title='累计概率', main_color='C0', minor_ticks=10, show_title=True,
+                show_grid=True, show_xlabel=True, show_description=False):
+        """在指定坐标轴上添加累计概率和预算内能达到的分位点。"""
+        cdf = self.dist_data.cdf[:self.max_pull + 1]
+        end = self._setup(ax, '累计概率', show_xlabel, show_grid, minor_ticks, show_description)
         if show_title:
-            ax.set_title(title, weight='bold', size=15)
-        if show_xlabel:
-            ax.set_xlabel(f"{self.cost_name}数", weight='bold', size=12, color='black')
-        ax.set_ylabel('累进概率', weight='bold', size=12, color='black')
-        # 设置x/y范围和刻度
-        ax.set_xlim(self.x_left_lim, self.x_right_lim)
-        ax.set_ylim(0,1.15)
+            ax.set_title(title, weight='bold', size=15, pad=9)
+        ax.set_ylim(0, 1.18)
         ax.set_yticks(np.linspace(0, 1, 11))
-        ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1.0))
-        # 开启主次网格和显示
-        if show_grid:
-            ax.grid(visible=True, which='major', linestyle='-', linewidth=1)
-            ax.grid(visible=True, which='minor', linestyle='-', linewidth=0.5)
-            ax.minorticks_on()
-            ax.xaxis.set_minor_locator(AutoMinorLocator(minor_ticks))
-            ax.yaxis.set_minor_locator(AutoMinorLocator(2))
+        _draw_cdf(ax, cdf, main_color, end, len(cdf) <= self.switch_len)
+        for pos, level in quantile_marks(cdf, self.quantile_pos):
+            ax.vlines(pos, 0, cdf[pos], colors='lightgray', lw=2, linestyles='--')
+            add_stroke_dot(ax, pos, cdf[pos], color=main_color, s=10)
+            ax.annotate(f'{pos}{self._unit}\n{level:.0%}', (pos, cdf[pos]), xytext=(-3, 3),
+                        textcoords='offset points', ha='right', weight='bold', size=10,
+                        color='#495966', path_effects=stroke_white, zorder=11)
 
-        # 根据疏密程度切换绘图方式
-        if(len(dist) <= self.switch_len):
-            # 分布较短
-            plot_cdf(ax, cdf[:self.max_pull], line_color=main_color, dist_end=self.is_finite, is_step=True)
-        else:
-            # 分布较长
-            plot_cdf(ax, cdf[:self.max_pull], line_color=main_color, dist_end=self.is_finite, is_step=False)
-        # ax.plot(range(1, len(dist)),cdf[1:],
-        #         color=main_color,
-        #         linewidth=3,
-        #         path_effects=[pe.withStroke(linewidth=3, foreground='white')],
-        #         zorder=10)
-        # 标注末尾是否为长尾分布
-        # if self.is_finite is False:
-        #     ax.scatter( len(cdf)-1, cdf[len(dist)-1],
-        #                 s=10, color=main_color, marker=">", zorder=11)
-        # 绘制网格
-        ax.grid(visible=True, which='major', color='lightgray', linestyle='-', linewidth=1)
-        # 绘制分位点及标注文字
-        offset = transforms.ScaledTranslation(-0.05, 0.01, plt.gcf().dpi_scale_trans)
-        trans = ax.transData + offset
-        for p in self.quantile_pos:
-            pos = np.searchsorted(cdf, p, side='left')
-            if pos >= len(cdf): # 长度超界
-                continue
-            # ax.plot([self.x_left_lim-1, pos], [cdf[pos], cdf[pos]], c="lightgray", linewidth=2, linestyle="--", zorder=0)
-            ax.plot([pos, pos], [-1, cdf[pos]], c="lightgray", linewidth=2, linestyle="--", zorder=0)
-            add_stroke_dot(ax, pos, cdf[pos], color=main_color, s=10, path_effects=[pe.withStroke(linewidth=2.5, foreground='white')])
-            ax.text(pos, cdf[pos], str(pos)+f'{self.cost_name}\n'+str(round(p*100))+'%',
-                    weight='bold',
-                    size=10,
-                    color='gray',
-                    transform=trans,
-                    horizontalalignment='right',
-                    verticalalignment='bottom',
-                    path_effects=self.plot_path_effect)
-        
-        # 设置说明文字
-        description_text = self.description_func(
-            item_name=self.item_name,
-            cost_name=self.cost_name,
-            text_head=self.text_head,
-            mark_exp=self.dist_data.exp,
-            show_max_pull=len(dist)-1,  # 对于非有限情况也可以传进去，会自动判断
-            is_finite=self.is_finite,
-            text_tail=self.text_tail,
-            )  # 不含井的情况
-        if show_description:
-            ax.text(
-                self.description_pos, 1.033,
-                description_text,
-                weight='bold',
-                size=12,
-                color='#B0B0B0',
-                path_effects=self.plot_path_effect,
-                horizontalalignment='left',
-                verticalalignment='top',
-                zorder=11)
 
-if __name__ == '__main__':
-    # 测试分位图绘制
-    import GGanalysis.games.genshin_impact as GI
-    import time
-    # fig = QuantileFunction(
-    #     GI.up_5star_character(7, multi_dist=True),
-    #     title='测试标题',
-    #     item_name='UP五星角色',
-    #     text_head='采用官方公示模型',
-    #     text_tail='@一棵平衡树 '+time.strftime('%Y-%m-%d',time.localtime(time.time())),
-    #     max_pull=1400,
-    #     # mark_func=,
-    #     line_colors=cm.YlOrBr(np.linspace(0.4, 0.9, 7+1)),  # cm.OrAKges(np.linspace(0.5, 0.9, 6+1)),
-    #     # y_base_gap=25,
-    #     # y2x_base=2,
-    #     is_finite=True)
-    # fig.show_figure(dpi=300, savefig=True)
-    pass
-    a = GI.common_5star(1)
-    fig = DrawDistribution(
-        a,
-        item_name='五星道具',
-        quantile_pos=[0.1, 0.2, 0.3, 0.5, 0.9],
-        text_head='采用官方公示模型',
-        text_tail='@一棵平衡树 '+time.strftime('%Y-%m-%d',time.localtime(time.time())),
-    )
-    fig.show_dist()
-    # fig.show_cdf()
-    # fig.show_two_graph()
-    
+def plot_quantiles(curves: Sequence[FiniteDist | np.ndarray], ax: Axes | None = None,
+                   *, dpi: int = 100, **kwargs) -> Figure:
+    """绘制多目标分位图。curves 从零份开始，其余选项传给 QuantileFunction。"""
+    return QuantileFunction(curves, **kwargs).plot(ax, dpi=dpi)
+
+
+def plot_pmf(dist: FiniteDist | np.ndarray, ax: Axes | None = None, *,
+             dpi: int = 100, figsize=(9, 5), color='C0', **kwargs) -> Figure:
+    """绘制单目标花费概率。其余选项传给 DrawDistribution，返回图对象。"""
+    return DrawDistribution(dist, **kwargs).plot_pmf(ax, dpi=dpi, figsize=figsize, color=color)
+
+
+def plot_cdf(dist: FiniteDist | np.ndarray, ax: Axes | None = None, *,
+             dpi: int = 100, figsize=(9, 5), color='C0', **kwargs) -> Figure:
+    """绘制单目标累计概率。其余选项传给 DrawDistribution，返回图对象。"""
+    return DrawDistribution(dist, **kwargs).plot_cdf(ax, dpi=dpi, figsize=figsize, color=color)
+
+
+def plot_distribution(dist: FiniteDist | np.ndarray, axes: Sequence[Axes] | None = None, *,
+                      dpi: int = 100, figsize=(9, 8), color='C0', **kwargs) -> Figure:
+    """绘制花费与累计概率双图。其余选项传给 DrawDistribution，返回图对象。"""
+    return DrawDistribution(dist, **kwargs).plot_distribution(axes, dpi=dpi, figsize=figsize, color=color)
+
+
+@plot_style
+def plot_cost_distribution(costs: np.ndarray, probabilities: np.ndarray,
+                           axes: Sequence[Axes] | None = None, *, title: str,
+                           cost_name: str, description: str = '', pulls=None,
+                           digits: int = 2, dpi: int = 100) -> Figure:
+    """绘制离散花费档位的命中概率和累计概率，返回双图。
+
+    costs 为递增的累计花费，可从免费档开始。probabilities 为各档首次命中的概率，
+    pulls 为对应抽次，默认从第 1 抽起。digits 为单档概率的百分数小数位数。
+    """
+    costs = np.asarray(costs)
+    probabilities = np.asarray(probabilities)
+    cumulative = np.cumsum(probabilities)
+    if pulls is None:
+        pulls = np.arange(1, len(costs) + 1)
+    fig, (top, bottom) = plot_pair(axes, (9, 6.5), dpi, gridspec_kw={'height_ratios': [5, 4]})
+    padding = max(1, costs[-1] * .055)
+    width = min(np.diff(costs)) * .65 if len(costs) > 1 else padding
+    left, right = -padding, costs[-1] + padding
+    for ax in (top, bottom):
+        ax.set_xlim(left, right)
+        ax.set_xticks(costs, [str(x) for x in costs], rotation=35, ha='right')
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.grid(color='#dce4ed', lw=.7)
+        ax.set_axisbelow(True)
+    top.set_title(title, weight='bold', size=15, pad=10)
+    top.set_ylabel('本档概率')
+    top.set_ylim(0, probabilities.max() * 1.3)
+    top.bar(costs, probabilities, width=width, color='#23679a')
+    top.text(.03, .92, description, transform=top.transAxes, va='top', size=10,
+             linespacing=1.45, color='#354a60', path_effects=stroke_white)
+    bottom.set(xlabel=f'累计花费（{cost_name}）', ylabel='累计概率', ylim=(0, 1.12))
+    bottom.step(np.r_[left, costs, right], np.r_[0, cumulative, cumulative[-1]],
+                where='post', color='#23679a', lw=1.8)
+    bottom.scatter(costs, cumulative, s=25, color='#23679a', edgecolors='white', zorder=3)
+    for i, (pull, x, p, cdf) in enumerate(zip(pulls, costs, probabilities, cumulative)):
+        # 相邻档位靠得很近时，将文字上下错开。
+        stagger = i % 2 and x - costs[i-1] < .105 * (right - left)
+        top.annotate(f'第{pull}抽\n{p:.{digits}%}', (x, p),
+                     xytext=(0, 33 if stagger else 6), textcoords='offset points',
+                     ha='center', size=9, color='#354a60', path_effects=stroke_white)
+        high = cdf > .8
+        dy = 42 if stagger else 12
+        bottom.annotate(f'{x}{cost_name}\n{cdf:.2%}', (x, cdf),
+                        xytext=(-8 if high else 0, -dy if high else dy), textcoords='offset points',
+                        ha='right' if high else 'center', va='top' if high else 'bottom', size=9, color='#354a60',
+                        path_effects=stroke_white, arrowprops={'arrowstyle': '-', 'color': 'gray', 'lw': .6})
+    return fig

@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.stats import binom
-from GGanalysis.distribution_1d import FiniteDist, calc_expectation, cdf2dist
+from GGanalysis.distribution_1d import FiniteDist, _cost_prefix, cdf2dist
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, GachaLayer, PityLayer, _sum_moments
 from GGanalysis.markov.coupon_collection import GeneralCouponCollection
 from typing import Any, Union
@@ -11,7 +11,64 @@ __all__ = [
     'PityModel', 'DualPityModel', 'PityBernoulliModel', 'DualPityBernoulliModel',
 ]
 
-class GachaModel(object):
+def _independent_draws(
+    item_num: int, multi_dist: bool, first: FiniteDist, *later: FiniteDist,
+    max_pull: int | None = None,
+) -> FiniteDist | list[FiniteDist]:
+    """按顺序组合相互独立的等待，最后一个间隔可重复。各模型自行处理零目标。
+
+    传 first、full 表示首件有初始条件，第二件起完全重置。若第二件仍有
+    特殊条件，可传 first、second、full。只有第一件时无需计算后续间隔。
+    max_pull 可限制中间分布长度。花费非负，删去超预算项不影响后续预算内结果。
+    """
+    def within_budget(d: FiniteDist) -> FiniteDist:
+        if max_pull is None:
+            return d
+        # 全零前缀在卷积中会被压成一格。有表外质量时仍保留查询范围。
+        if len(d) < max_pull + 1 and not d.tail_mass:
+            return d
+        return _cost_prefix(d, max_pull + 1)
+
+    first = within_budget(first)
+    if item_num == 1:
+        return [FiniteDist.delta(0), first] if multi_dist else first
+    intervals = (first, *(within_budget(d) for d in later[:item_num - 1]))
+    if multi_dist:
+        result = [FiniteDist.delta(0), first]
+        for i in range(1, item_num):
+            step = intervals[min(i, len(intervals) - 1)]
+            prev = result[-1]
+            dist = prev * step
+            dist.exp, dist.var = prev.exp + step.exp, prev.var + step.var
+            result.append(within_budget(dist))
+        return result
+
+    prefix, cycle = intervals[:-1], intervals[-1]
+    repeats = item_num - len(prefix)
+    dist = cycle if repeats == 1 else cycle ** repeats
+    for step in reversed(prefix):
+        dist = step * dist
+    dist.exp = sum(d.exp for d in prefix) + repeats * cycle.exp
+    dist.var = sum(d.var for d in prefix) + repeats * cycle.var
+    return within_budget(dist)
+
+
+def _guaranteed_by(dist: FiniteDist, pull: int) -> FiniteDist:
+    """第 pull 抽仍未出则强制命中。输入等待分布须已覆盖保底前的所有抽次。"""
+    if pull < 1:
+        raise ValueError("保底剩余抽数须为正")
+    if pull == 1 and dist[0] == 0:
+        return FiniteDist([0., 1.], tail_mass=0.)
+    if pull >= len(dist) and not dist.tail_mass:
+        return dist
+    if pull > len(dist):
+        raise ValueError("等待分布未覆盖保底前的抽次")
+    # 直接合并保底及以后各项，避免用 1 - CDF 消掉很小的尾概率。
+    p = dist.dist
+    return FiniteDist(np.r_[p[:pull], p[pull:].sum() + (dist.tail_mass or 0.)], tail_mass=0.)
+
+
+class GachaModel:
     '''所有抽卡模型的基类'''
     pass
 
@@ -35,21 +92,9 @@ class CommonGachaModel(GachaModel):
             return FiniteDist.delta(0)
         params = self._build_parameter_list(*args, **kwds)
         full, first = self._forward(params, first_only=item_num == 1)
-        if item_num == 1:
-            return [FiniteDist.delta(0), first] if multi_dist else first
-
-        if multi_dist:
-            results = [FiniteDist.delta(0), first]
-            for i in range(1, item_num):
-                dist = results[-1] * full
-                dist.exp = first.exp + full.exp * i
-                dist.var = first.var + full.var * i
-                results.append(dist)
-            return results
-        dist = first * full ** (item_num - 1)
-        dist.exp = first.exp + full.exp * (item_num - 1)
-        dist.var = first.var + full.var * (item_num - 1)
-        return dist
+        if full is None:
+            return _independent_draws(item_num, multi_dist, first)
+        return _independent_draws(item_num, multi_dist, first, full)
 
     def _build_parameter_list(self) -> list[dict]:
         """按层顺序给出首次条件参数，无参数的层使用空字典。"""
@@ -105,47 +150,35 @@ class _CollectionModel(CommonGachaModel):
 
 
 class BernoulliGachaModel(GachaModel):
-    '''伯努利抽卡类'''
-    def __init__(self, p, e_error = 1e-8, max_dist_len=1e5) -> None:
-        super().__init__()
-        self.p = p  # 伯努利试验概率
+    """每抽独立、成功率固定的等待时间模型。"""
+
+    def __init__(self, p: float, e_error: float = 1e-8, max_dist_len: int = 100_000) -> None:
+        self.p = p
         self.e_error = e_error
         self.max_dist_len = max_dist_len
 
     def moments(self, item_num: int = 1) -> tuple[float, float]:
-        """返回固定独立成功率下获得 item_num 个目标的完整 (期望, 方差)。"""
-        return item_num / self.p, item_num * (1-self.p) / self.p**2
+        """返回获得 item_num 个目标的完整 (期望, 方差)。"""
+        return item_num / self.p, item_num * (1 - self.p) / self.p**2
 
-    def __call__(self, item_num: int, calc_pull: int=None) -> FiniteDist:
-        '''
-            返回获得 item_num 个目标所需抽数的分布。
-            calc_pull 表示计算的最高抽数，高于此不计算；不指定则自动选择长度。
-        '''
+    def __call__(self, item_num: int, calc_pull: int | None = None) -> FiniteDist:
+        """calc_pull 限制输出到第几抽。省略时按期望的尾部相对误差选长。"""
         if item_num == 0:
             return FiniteDist.delta(0)
-        output_E, output_D = self.moments(item_num)
-        if calc_pull is None:
-            test_len = max(int(output_E), 2)
-            while True:
-                x = np.arange(test_len+1)
-                output_dist = self.p * (binom.pmf(item_num-1, x-1, self.p))
-                output_dist[0] = 0
-                output_dist = FiniteDist(output_dist)
-                calc_error = abs(calc_expectation(output_dist)-output_E)/output_E
-                if calc_error < self.e_error or test_len > self.max_dist_len:
-                    if test_len > self.max_dist_len:
-                        print('Warning: distribution is too long! len:', test_len, 'Error:', calc_error)
-                    output_dist.tail_mass = max(0.0, 1.0 - float(np.sum(output_dist.dist)))
-                    output_dist.exp = output_E
-                    output_dist.var = output_D
-                    return output_dist
-                test_len *= 2
-        # 指定长度时不内嵌理论方差和期望
-        x = np.arange(calc_pull+1)
-        output_dist = self.p * (binom.pmf(item_num-1, x-1, self.p))
-        output_dist[0] = 0
-        return FiniteDist(output_dist, trim_tail_zeros=False,
-                          tail_mass=float(binom.cdf(item_num-1, calc_pull, self.p)))
+        mean, var = self.moments(item_num)
+        limit = calc_pull
+        if limit is None:
+            limit = max(int(mean), 2)
+            # 第 k 次成功在 t 的概率乘 t/E[T]，等于第 k+1 次成功在 t+1 的概率。
+            # 用二项 CDF 直接求剩余期望占比，选好长度后只生成一次分布。
+            while limit <= self.max_dist_len and binom.cdf(item_num, limit + 1, self.p) >= self.e_error:
+                limit *= 2
+        pmf = np.zeros(limit + 1)
+        pmf[1:] = self.p * binom.pmf(item_num - 1, np.arange(limit), self.p)
+        tail = float(binom.cdf(item_num - 1, limit, self.p))
+        if calc_pull is not None:
+            return FiniteDist(pmf, trim_tail_zeros=False, tail_mass=tail)
+        return FiniteDist(pmf, exp=mean, var=var, tail_mass=tail)
 
 
 class CouponCollectorModel(_CollectionModel):

@@ -1,4 +1,4 @@
-import numpy as np
+from GGanalysis.distribution_1d import linear_p_increase
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import (
@@ -24,19 +24,16 @@ __all__ = [
     'common_2star',
     'up_6star',
     'specific_up_5star',
-    'specific_stander_6star',
+    'specific_standard_6star',
     'both_up_5star',
-    'stander_charactor_collection',
+    'standard_character_collection',
     'dual_up_specific_6star',
     'dual_up_both_6star',
     'triple_pool_6star',
 ]
 
 # 重返未来1999普通6星保底概率表
-PITY_6STAR = np.zeros(71)
-PITY_6STAR[1:61] = 0.015
-PITY_6STAR[61:71] = np.arange(1, 11) * 0.025 + 0.015
-PITY_6STAR[70] = 1
+PITY_6STAR = linear_p_increase(0.015, 61, 0.025, hard_pity=70)
 # 其他无保底物品初始概率
 P_5 = 0.085
 P_4 = 0.4
@@ -50,7 +47,7 @@ P_3s = 0.44340267
 P_2s = 0.04690482
 # 定义获取星级物品的模型
 common_6star = PityModel(PITY_6STAR)
-_chain = PriorityPityChain([PITY_6STAR, [0, P_5], [0] + [P_4]*9 + [1], [0, P_3], [0, P_2]],
+_chain = PriorityPityChain([PITY_6STAR, [0, P_5], linear_p_increase(P_4, step=0, hard_pity=10), [0, P_3], [0, P_2]],
                            extra_state=0)
 common_5star = JointPityModel(_chain, 1)
 common_4star = JointPityModel(_chain, 2)
@@ -62,9 +59,9 @@ specific_up_5star = JointPityModel(_chain, 1, target_share=0.5/2)
 # 定义集齐两个UP五星模型
 both_up_5star = GeneralCouponCollectorModel([P_5s/4, P_5s/4], ['up5star1', 'up5star2'])
 # 常驻获取特定6星角色
-specific_stander_6star = PityBernoulliModel(PITY_6STAR, 1/11)
+specific_standard_6star = PityBernoulliModel(PITY_6STAR, 1/11)
 # 定义集齐常驻
-stander_charactor_collection = PityCouponCollectorModel(PITY_6STAR, 11)
+standard_character_collection = PityCouponCollectorModel(PITY_6STAR, 11)
 # 常驻自选六星角色池抽到特定自选六星角色模型
 dual_up_specific_6star = DualPityBernoulliModel(PITY_6STAR, [0, 0.7, 1], 1/2)
 dual_up_both_6star = DualPityCouponCollectorModel(PITY_6STAR, [0, 0.7, 1], 2)
@@ -74,6 +71,6 @@ triple_pool_6star = PityBernoulliModel(PITY_6STAR, 1/3)
 if __name__ == '__main__':
     # print(PITY_6STAR)
     print(common_6star(1).exp, 1/common_6star(1).exp)
-    # print(stander_charactor_collection(target_types=2).exp)
+    # print(standard_character_collection(target_types=2).exp)
     print(dual_up_specific_6star(1).exp)
     print(dual_up_both_6star().exp)

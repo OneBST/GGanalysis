@@ -8,7 +8,8 @@ import numpy as np
 import scipy.sparse as sp
 
 from GGanalysis.distribution_1d import FiniteDist
-from GGanalysis.markov.analysis import stationary_solve, event_count_state_dist
+from .stationary import stationary_solve
+from .rewards import event_count_state_dist
 from GGanalysis.markov.builder import TransitionBuilder
 from GGanalysis.markov.state_space import StateSpace
 

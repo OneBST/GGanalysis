@@ -169,18 +169,11 @@
     print('期望星琼', jade_dist.exp)
     print('6300 星琼内获得的概率', jade_dist.cdf[6300])
 
-从仓库根目录运行绘图脚本：
+从仓库根目录运行以下命令，在 ``figure/`` 中生成 PNG 和 SVG。
 
 .. code-block:: console
 
-    python -m GGanalysis.games.honkai_star_rail.figure_plot_phantasia_showstage
+    python -m GGanalysis.games.honkai_star_rail.figure_plot
 
-脚本输出各消耗档位的概率与期望，在 ``figure/`` 中保存
-``phantasia_showstage_star_lotto.png`` 和同名 SVG。
-上图为八个实际星琼档位的等宽柱状图，每根柱子标注恰好在该档获得时装的
-概率；下图为无面积填充的累计概率阶梯图，每个档位标注星琼和累计概率，
-上下绘图区高度比为 5:4，左右两端各留出 500 星琼空间，
-竖向次网格线按 100 星琼的固定间隔绘制。
-绘图复用 ``DrawDistribution.show_two_graph`` 模板的布局、网格和文字样式，
-调整数据图元、x 轴档位及期望标注，同时显示星琼与按 160 星琼折算的星轨专票数
-（均保留两位小数）。
+``plot_phantasia_showstage()`` 返回花费双图。上图显示各档首次获得时装的概率，
+下图显示累计概率。首抽免费，平均花费同时按每张 160 星琼折算成星轨专票。

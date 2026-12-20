@@ -1,12 +1,14 @@
 """明日方舟国服寻访，规则日期和适用范围见同目录 GACHA_MECHANICS.md。"""
+from functools import cached_property
 from typing import Any, Literal, Union
 
 import numpy as np
-from GGanalysis.distribution_1d import FiniteDist, cut_dist, p2dist
+from GGanalysis.distribution_1d import FiniteDist, cut_dist, p2dist, linear_p_increase
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
-from GGanalysis.basic_models import CommonGachaModel, PityBernoulliModel, PityModel
+from GGanalysis.basic_models import CommonGachaModel, PityBernoulliModel, PityModel, _independent_draws
+from GGanalysis.state_distribution import StateDist, StateKernel
 
 __all__ = [
     'PITY_6STAR',
@@ -31,10 +33,7 @@ __all__ = [
 ]
 
 # 设置6星概率递增表
-PITY_6STAR = np.zeros(100)
-PITY_6STAR[1:51] = 0.02
-PITY_6STAR[51:99] = np.arange(1, 49) * 0.02 + 0.02
-PITY_6STAR[99] = 1
+PITY_6STAR = linear_p_increase(0.02, 51, 0.02, hard_pity=99)
 # 五星概率表。六星优先，并重置五星进度。
 PITY_5STAR = np.zeros(42, dtype=float)
 PITY_5STAR[1:16] = 0.08
@@ -51,7 +50,7 @@ _SELECTION_PULLS = (150, 300)
 _GIFT_PULLS = 300
 _EXCHANGE_COST = 300
 
-class AK_Limit_Model(CommonGachaModel):
+class AKLimitModel(CommonGachaModel):
     '''
     方舟限定池同时获取限定6星及陪跑6星模型
     
@@ -73,97 +72,49 @@ class AK_Limit_Model(CommonGachaModel):
         return [{'item_pity': item_pity}, {}, {}]
 
 
-class HardTypePityDP():
-    '''
-        类型硬保底DP（这里称原神的“平稳机制”为类型软保底，是一个类型的机制）
-        描述超过一定抽数没有获取某类道具时，下次再获取道具时必为某类道具之一，直至某类道具获得完全的模型
-        调用返回获得1个指定类型道具所需抽数分布
-        TODO 稍加修改改为集齐k种道具所需的抽数分布
-    '''
-    def __init__(self, item_pull_dist, type_pity_gap, item_types=2, up_rate=1, type_pull_shift=0) -> None:
-        '''以获取此道具抽数分布、类型保底抽数、道具类别数量初始化'''
+class HardTypePityDP:
+    """首次抽到指定 UP 的等待时间。跨过选调档位后的首个六星使用该档概率。"""
+
+    def __init__(self, item_pull_dist: FiniteDist, type_pity_gap: int, item_types: int = 2,
+                 up_rate: float = 1, type_pull_shift: int = 0) -> None:
         self.item_pull_dist = item_pull_dist
-        self.item_pity_pos = len(self.item_pull_dist) - 1
+        self.item_pity_pos = len(item_pull_dist) - 1
         self.type_pity_gap = type_pity_gap
         self.item_types = item_types
         self.up_rate = up_rate
-        self.type_pull_shift = type_pull_shift  # 用于处理 51 101 151 这类情况,shift=1
+        self.type_pull_shift = type_pull_shift
+        if item_types <= 0 or self.item_pity_pos >= type_pity_gap:
+            raise ValueError("类别数须为正，六星硬保底须短于选调间隔")
 
-        # 输入检查
-        if self.item_types <= 0:
-            raise ValueError("item_types must above 0!")
-        if self.item_pity_pos >= self.type_pity_gap:
-            raise ValueError("Only support item_pity_pos < type_pity_pos")
+    def __call__(self, item_pity: int = 0, type_pity: int = 0) -> np.ndarray:
+        # 六星间隔短于选调间隔，因此两次出货之间至多跨过一档。
+        gap, shift = self.type_pity_gap, self.type_pull_shift
+        limit = self.item_pity_pos + gap * self.item_types - type_pity + shift
+        stage = np.maximum(np.arange(limit + 1) - 1 + type_pity - shift, 0) // gap
+        natural = self.up_rate / self.item_types
+        first = cut_dist(self.item_pull_dist, item_pity)[1:]
+        full = self.item_pull_dist[1:]
+        pending = np.zeros(limit + 1)
+        hit = np.zeros(limit + 1)
+        pending[0] = 1.
+        for last in range(limit):
+            if pending[last] == 0:
+                continue
+            wait = first if last == 0 else full
+            nxt = slice(last + 1, min(last + len(wait), limit) + 1)
+            rate = np.where(stage[nxt] == stage[last], natural, stage[nxt] / self.item_types)
+            mass = pending[last] * wait[:len(rate)]
+            hit[nxt] += mass * rate
+            pending[nxt] += mass * (1 - rate)
+        return hit
 
-    def __call__(self, item_pity=0, type_pity=0) -> np.ndarray:
-        # 根据保底情况计算极限位置
-        calc_pulls = len(
-            self.item_pull_dist) - 1 + self.type_pity_gap * self.item_types - type_pity + self.type_pull_shift
-        # 状态定义
-        # 第0维为恰好在某一抽获得了道具，但一直没有目标类型
-        # 第1维为是否获得目标类型
-        M = np.zeros((calc_pulls + 1, 2), dtype=float)
-        M[0, 0] = 1
-        # 处理垫抽情况
-        condition_dist = cut_dist(self.item_pull_dist, item_pity)
-        # 开始DP 理论上用numpy矢量操作会快一点，但是这样不好写if就放弃了
-        for i in range(1, calc_pulls + 1):
-            # 枚举上次获得物品位置
-            for j in range(max(0, i - self.item_pity_pos), i):
-                # 有保底的情况下单独考虑
-                use_dist = self.item_pull_dist
-                if j == 0:
-                    use_dist = condition_dist
-                    if i - j >= len(use_dist):
-                        continue
-                        # 处理种类平稳情况，这里考虑的是倍数情况下
-                if max(i - 1 + type_pity - self.type_pull_shift, 0) // self.type_pity_gap != max(
-                        j - 1 + type_pity - self.type_pull_shift, 0) // self.type_pity_gap:
-                    # 跨过平稳抽数的整倍数时触发了种类平稳，判断此时还没有抽到需求种类时转移的概率
-                    type_p = (max(i - 1 + type_pity - self.type_pull_shift, 0) // self.type_pity_gap) / self.item_types
-                    # print(j, i, type_p)
-                else:
-                    # 没触发种类平稳
-                    type_p = self.up_rate / self.item_types
-                M[i, 0] += M[j, 0] * (1 - type_p) * use_dist[i - j]
-                M[i, 1] += M[j, 0] * type_p * use_dist[i - j]
-        return M[:, 1]
 
 class AKHardPityModel(CommonGachaModel):
-    '''
-    针对通过统计发现的类型保底
-    
-    该机制目前仅发现存在于标准寻访-双UP轮换池（不包含中坚寻访-双UP轮换池），尚未知该机制的累计次数是否会跨卡池继承, `详细信息参看一个资深的烧饼-视频 <https://www.bilibili.com/video/BV1ib411f7YF/>`_ 
-    '''
-    def __init__(self, no_type_pity_dist: FiniteDist, item_pull_dist, type_pity_gap, item_types=2, up_rate=1,
-                 type_pull_shift=0) -> None:
-        super().__init__()
-        self.DP_module = HardTypePityDP(item_pull_dist, type_pity_gap, item_types, up_rate, type_pull_shift)
-        self.no_type_pity_dist = no_type_pity_dist
+    """旧标准双 UP 的类型保底。首个目标到手后，后续按普通池计算。"""
 
-    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0, type_pity=0) -> Union[
-        FiniteDist, list]:
-        if item_num == 0:
-            return FiniteDist.delta(0)
-        if not multi_dist:
-            return FiniteDist(self.DP_module(item_pity, type_pity)) * self.no_type_pity_dist ** (item_num - 1)
-        else:
-            ans_list = [FiniteDist([1]), FiniteDist(self.DP_module(item_pity, type_pity))]
-            for i in range(2, item_num + 1):
-                ans_list.append(ans_list[i - 1] * self.no_type_pity_dist)
-            return ans_list
-
-class AKDirectionalModel(CommonGachaModel):
-    '''
-    针对描述的寻访规则调整中提到的 `定向选调机制 <https://www.bilibili.com/read/cv22596510>`_ （在这里称为类型保底）
-    
-    - ``type_pity_gap`` 类型保底触发间隔抽数
-    - ``item_types`` 道具类别个数，可以简单理解为UP了几个干员
-    - ``up_rate`` 道具所占比例
-    - ``type_pull_shift`` 保底类型偏移量，默认为0（无偏移）
-    '''
-    def __init__(self, no_type_pity_dist: FiniteDist, item_pull_dist, type_pity_gap, item_types=2, up_rate=1,
-                 type_pull_shift=0) -> None:
+    def __init__(self, no_type_pity_dist: FiniteDist, item_pull_dist: FiniteDist,
+                 type_pity_gap: int, item_types: int = 2, up_rate: float = 1,
+                 type_pull_shift: int = 0) -> None:
         super().__init__()
         self.DP_module = HardTypePityDP(item_pull_dist, type_pity_gap, item_types, up_rate, type_pull_shift)
         self.no_type_pity_dist = no_type_pity_dist
@@ -171,44 +122,52 @@ class AKDirectionalModel(CommonGachaModel):
         self.item_pull_dist = item_pull_dist
         self.type_pull_shift = type_pull_shift
 
-    def _get_dist(self, item_num, item_pity, type_pity):
-        if item_num == 1:
-            return FiniteDist(self.DP_module(item_pity, type_pity))
-        # 第一个保底的概率分布 (没有归一化)
-        c_dist = FiniteDist(self.DP_module(item_pity, type_pity))
-        c_dist[:self.type_pity_gap + self.type_pull_shift - type_pity + 1] = 0
-        # 其他保底的概率分布 (没有归一化)
-        f_dist = FiniteDist(self.DP_module(0, 0))
-        f_dist[:self.type_pity_gap + self.type_pull_shift + 1] = 0
-        # 第一个不保底的概率分布 (没有归一化)
-        first_lucky = FiniteDist(
-            self.DP_module(item_pity, type_pity)[:self.type_pity_gap + self.type_pull_shift - type_pity + 1])
-        # 随后不保底的概率分布 (没有归一化)
-        rest_lucky = FiniteDist(self.no_type_pity_dist[:self.type_pity_gap + self.type_pull_shift + 1])
-
-        ans = FiniteDist([0])
-        # 处理第一个就保底
-        ans += (c_dist * self.no_type_pity_dist ** (item_num - 1))
-        # 处理其他情况
-        for i in range(2, item_num + 1):
-            ans += (first_lucky * rest_lucky ** (i - 2) * f_dist * self.no_type_pity_dist ** (item_num - i))
-        # 处理一直不保底的情况
-        ans += first_lucky * rest_lucky ** (item_num - 1)
-        return ans
-    
-    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0, type_pity=0) -> Union[
-        FiniteDist, list]:
+    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0,
+                 type_pity: int = 0) -> FiniteDist | list[FiniteDist]:
         if item_num == 0:
             return FiniteDist.delta(0)
-        # 定向已触发但尚未兑现时，继续未出六星只改变六星水位。
-        type_pity = min(type_pity, self.type_pity_gap + self.type_pull_shift)
+        first = FiniteDist(self.DP_module(item_pity, type_pity))
+        return _independent_draws(item_num, multi_dist, first, self.no_type_pity_dist)
+
+
+class AKDirectionalModel(AKHardPityModel):
+    """单次定向选调。提前抽到 UP 后重新累计，触发选调后本期不再有选调。"""
+
+    def _first(self, item_pity: int, type_pity: int) -> StateDist:
+        # 两列分别表示出货后仍有选调机会、已用掉选调机会。
+        limit = self.type_pity_gap + self.type_pull_shift
+        type_pity = min(type_pity, limit)
+        p = self.DP_module(item_pity, type_pity)
+        split = limit - type_pity + 1
+        mass = np.zeros((len(p), 2))
+        mass[:split, 0] = p[:split]
+        mass[split:, 1] = p[split:]
+        return StateDist(mass)
+
+    @cached_property
+    def _cycle(self) -> StateKernel:
+        available = self._first(0, 0)
+        ordinary = self.no_type_pity_dist
+        kernel = np.zeros((max(len(available), len(ordinary)), 2, 2))
+        kernel[:len(available), :, 0] = available.coeff
+        kernel[:len(ordinary), 1, 1] = ordinary.dist
+        return StateKernel(kernel)
+
+    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0,
+                 type_pity: int = 0) -> FiniteDist | list[FiniteDist]:
+        if item_num == 0:
+            return FiniteDist.delta(0)
+        current = self._first(item_pity, type_pity)
         if not multi_dist:
-            return self._get_dist(item_num, item_pity, type_pity)
-        else:
-            ans_list = [FiniteDist([1])]
-            for i in range(1, item_num + 1):
-                ans_list.append(self._get_dist(i, item_pity, type_pity))
-            return ans_list
+            if item_num > 1:
+                current = self._cycle.apply_power(int(item_num) - 1, current)
+            return current.marginal_cost()
+        result = [FiniteDist.delta(0), current.marginal_cost()]
+        for _ in range(1, item_num):
+            current = self._cycle @ current
+            result.append(current.marginal_cost())
+        return result
+
 
 def _check_start(item_pity: int, max_pulls: int | None, tail_tol: float) -> None:
     if not 0 <= item_pity < len(PITY_6STAR)-1:
@@ -510,4 +469,4 @@ new_first_dual_up_specific_6star = new_dual_up_specific_6star
 
 # 限定池自然出货。赠送和兑换由 *_with_rewards 处理。
 limited_up_6star = PityBernoulliModel(PITY_6STAR, _LIMITED_SHARE)
-limited_both_up_6star = AK_Limit_Model(PITY_6STAR, 2*_LIMITED_SHARE, total_item_types=2, collect_item=2)
+limited_both_up_6star = AKLimitModel(PITY_6STAR, 2*_LIMITED_SHARE, total_item_types=2, collect_item=2)

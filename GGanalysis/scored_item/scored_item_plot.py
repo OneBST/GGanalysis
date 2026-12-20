@@ -1,9 +1,16 @@
-from GGanalysis.scored_item.scored_item import *
-from GGanalysis.plot_tools import *
-from matplotlib.ticker import AutoMinorLocator
+import numpy as np
+from itertools import cycle
+from matplotlib import rcParams
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+import matplotlib.patheffects as pe
+
+from GGanalysis.scored_item.scored_item import ScoredItem
+from GGanalysis.plot_tools import (
+    _finish_figure, add_stroke_dot, add_vertical_quantile_pmf, plot_pmf, stroke_white,
+    plot_axes, plot_pair, plot_style, probability_grid, style_axis,
+)
 import matplotlib.ticker as mtick
-import matplotlib.cm as cm
-import os
 
 '''
     为词条评分类道具开发的画图工具
@@ -92,83 +99,43 @@ class ScoredItemDistribution():
 
         # 切换分布画图方式阈值，低于为阶梯状分布，高于为近似连续分布
         self.switch_len = 200
-        
-        # 这里必须重新计算一次分数，因为非整数情况分数分配到两侧导致直接套用分数导致不能归一化
-        weights = np.zeros(len(item.score_dist))    # 用于归一化的分数
-        self.fig_stat_ratio = {}  # 副词条占比
 
-        # 绘制占比是按照词条数还是加权分数
-        if component_use_weight:
-            for key in self.item.sub_stats_exp.keys():
-                if self.stats_score.get(key, np.zeros(1)) > 0:
-                    weights += item.sub_stats_exp[key] * self.stats_score.get(key, np.zeros(1))
-            for key in self.item.sub_stats_exp.keys():
-                if self.stats_score.get(key, np.zeros(1)) > 0:
-                    a = self.item.sub_stats_exp.get(key, np.zeros(1)) * self.stats_score.get(key, np.zeros(1))
-                    self.fig_stat_ratio[key] = np.divide(a, weights, out=np.zeros_like(a), where=weights!=0)
-        else:
-            for key in self.item.sub_stats_exp.keys():
-                if self.stats_score.get(key, np.zeros(1)) > 0:
-                    weights += item.sub_stats_exp[key]
-            for key in self.item.sub_stats_exp.keys():
-                if self.stats_score.get(key, np.zeros(1)) > 0:
-                    a = self.item.sub_stats_exp.get(key, np.zeros(1))
-                    self.fig_stat_ratio[key] = np.divide(a, weights, out=np.zeros_like(a), where=weights!=0)
-
-        # 描边默认值
+        # 分数会拆分到相邻档位，按实际分配的词条贡献重新计算占比。
+        parts = {key: values * (self.stats_score[key] if component_use_weight else 1)
+                 for key, values in item.sub_stats_exp.items() if self.stats_score.get(key, 0) > 0}
+        total = sum(parts.values(), np.zeros(len(item.score_dist)))
+        self.fig_stat_ratio = {
+            key: np.divide(values, total, out=np.zeros_like(total), where=total != 0)
+            for key, values in parts.items()
+        }
         self.plot_path_effect = stroke_white
 
-    def show_dist(self, figsize=(12, 5), dpi=300, savefig=False, title=None):
-        '''绘制pmf'''
-        # 创建 figure
-        fig, ax = plt.subplots(1, 1, constrained_layout=True)
-        fig.set_size_inches(figsize)
-        # 设置标题
-        if title is None:
-            ax.set_title(f"{self.item_name}{self.score_name}分布", weight='bold', size=15)
-            title = self.title
-            fig.suptitle(self.title, weight='bold', size=20)
-        else:
-            ax.set_title(title, weight='bold', size=15)
-        # 绘制分布
+    @plot_style
+    def plot_pmf(self, ax: Axes | None = None, *, figsize=(12, 5), dpi=100, title=None) -> Figure:
+        """绘制评分分布，返回新图或 ax 所属的图。"""
+        fig, ax = plot_axes(ax, figsize, dpi)
+        ax.set_title(title or self.title, weight='bold', size=15)
         self.add_score_dist(ax, quantile_pos=self.quantile_pos)
-        # 保存图像
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, title+'.png'), dpi=dpi)
-        else:
-            plt.show()
+        return fig
 
-    def show_dist_component(
-            self,
-            savefig=False,
-            figsize=(12, 8),
-            dpi=300,
-            ):
-        '''绘制分布及累积分布图'''
-        # 两张图的创建
-        fig, axs = plt.subplots(2, 1, constrained_layout=True, gridspec_kw={'height_ratios': [2, 1]})
-        fig.set_size_inches(figsize)
+    @plot_style
+    def plot_components(self, axes: tuple[Axes, Axes] | None = None, *, figsize=(12, 8), dpi=100) -> Figure:
+        """在上下两个坐标轴绘制评分分布和副词条占比，返回图对象。"""
+        fig, (top, bottom) = plot_pair(axes, figsize, dpi, gridspec_kw={'height_ratios': [2, 1]})
+        top.set_title(self.title, weight='bold', size=15)
+        self.add_score_dist(top, quantile_pos=self.quantile_pos, show_xlabel=False)
+        self.add_stats_component(bottom)
+        return fig
 
-        ax_dist = axs[0]
-        ax_component = axs[1]
+    def show_dist(self, figsize=(12, 5), dpi=300, savefig=False, title=None) -> Figure:
+        """显示评分分布，或按标题保存。"""
+        fig = self.plot_pmf(figsize=figsize, dpi=dpi, title=title)
+        return _finish_figure(fig, savefig, self.save_path, title or self.title, dpi)
 
-        # 设置标题
-        ax_dist.set_title(f"{self.item_name}{self.score_name}分布", weight='bold', size=15)
-        ax_component.set_title(f"{self.score_name}{'加权' if self.component_use_weight else '未加权'}构成", weight='bold', size=15)
-        fig.suptitle(self.title, weight='bold', size=20)
-        # 两张图的绘制
-        self.add_score_dist(ax_dist, quantile_pos=self.quantile_pos, show_xlabel=False)  # 绘制词条分布
-        self.add_stats_component(ax_component)  # 绘制词条组成
-
-        # 保存图像
-        if savefig:
-            if not os.path.exists(self.save_path):
-                os.makedirs(self.save_path)
-            fig.savefig(os.path.join(self.save_path, self.title+'.png'), dpi=dpi)
-        else:
-            plt.show()
+    def show_dist_component(self, savefig=False, figsize=(12, 8), dpi=300) -> Figure:
+        """显示评分分布和词条占比，或按标题保存。"""
+        fig = self.plot_components(figsize=figsize, dpi=dpi)
+        return _finish_figure(fig, savefig, self.save_path, self.title, dpi)
 
     def set_xticks(self, ax):
         '''设置x刻度及xlim'''
@@ -178,6 +145,7 @@ class ScoredItemDistribution():
         ax.set_xticks([self.score_per_tick*i for i in range(0, int(len(self.item)/self.score_per_tick)+1)], \
                       [i for i in range(0, int(len(self.item)/self.score_per_tick)+1)])
 
+    @plot_style
     def add_score_dist(
                 self,
                 ax,
@@ -192,37 +160,27 @@ class ScoredItemDistribution():
         dist = self.item.score_dist
 
         # 设置x/y范围并设置x轴分数
+        style_axis(ax)
         self.set_xticks(ax)
-        ax.set_ylim(0, self.max_mass*1.12)
+        ax.set_ylim(0, (self.max_mass or 1.)*1.32)
         # 设置标签
         if show_xlabel:
             ax.set_xlabel(f'{self.score_name}', weight='bold', size=12, color='black')
         ax.set_ylabel('分数分布', weight='bold', size=12, color='black')
         # 设置百分位y轴
         ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0))
-        
+
         # 开启主次网格和显示
         if show_grid:
-            ax.grid(visible=True, which='major', linestyle='-', linewidth=1)
-            ax.grid(visible=True, which='minor', linestyle='-', linewidth=0.5)
-            ax.minorticks_on()
-            ax.xaxis.set_minor_locator(AutoMinorLocator(self.x_minor_ticks))
+            probability_grid(ax, self.x_minor_ticks)
 
         # 根据疏密程度切换绘图方式
-        if(len(dist) <= self.switch_len):
-            # 分布较短
-            plot_pmf(ax, dist[:], main_color, is_step=True, fill_alpha=fill_alpha)
-        else:
-            # 分布较长
-            plot_pmf(ax, dist[:], main_color, is_step=False, fill_alpha=fill_alpha)
-        # 标记期望值与方差
-        exp_y = (int(dist.exp)+1-dist.exp) * dist.dist[int(dist.exp)] + (dist.exp-int(dist.exp)) * dist.dist[int(dist.exp+1)]
-        
-        # 绘制分位线
+        plot_pmf(ax, dist.dist, main_color, is_step=len(dist) <= self.switch_len, fill_alpha=fill_alpha)
         if quantile_pos is not None:
-            add_vertical_quantile_pmf(ax, dist[:], mark_name=self.score_name, pos_func=lambda x:x/self.score_per_tick, quantile_pos=self.quantile_pos, pos_rate=1.05, show_mark_name=False)
+            add_vertical_quantile_pmf(ax, dist[:], mark_name=self.score_name, pos_func=lambda x:x/self.score_per_tick, quantile_pos=quantile_pos, pos_rate=1.05, show_mark_name=False)
 
-        if self.show_exp:
+        if self.show_exp and 0 <= dist.exp <= len(dist) - 1:
+            exp_y = np.interp(dist.exp, np.arange(len(dist)), dist.dist)
             # 绘制期望
             ax.text(
                 dist.exp+len(dist)/200, exp_y+self.max_mass*0.01, f'期望{dist.exp/self.score_per_tick:.2f}'+self.score_name,
@@ -256,7 +214,7 @@ class ScoredItemDistribution():
             score_per_tick=self.score_per_tick,
             score_name=self.score_name,
             text_head=self.text_head,
-            mark_exp=dist.exp/self.score_per_tick,
+            mark_exp=dist.exp/self.score_per_tick if self.show_exp and np.isfinite(dist.exp) else None,
             text_tail=self.text_tail
             )
         if show_description:
@@ -270,7 +228,8 @@ class ScoredItemDistribution():
                 horizontalalignment='left',
                 verticalalignment='top',
                 zorder=11)
-            
+
+    @plot_style
     def add_stats_component(
             self,
             ax,
@@ -279,6 +238,7 @@ class ScoredItemDistribution():
             show_xlabel=True,
         ):
         # 设置x/y范围并设置x轴分数
+        style_axis(ax)
         self.set_xticks(ax)
         ax.set_ylim(0, 1)
         # 设置百分位y轴
@@ -289,29 +249,21 @@ class ScoredItemDistribution():
             ax.set_ylabel('未加权构成占比', weight='bold', size=12, color='black')
         # 开启主次网格和显示
         if show_grid:
-            ax.grid(visible=True, which='major', linestyle='-', linewidth=1)
-            ax.grid(visible=True, which='minor', linestyle='-', linewidth=0.5)
-            ax.minorticks_on()
-            ax.xaxis.set_minor_locator(AutoMinorLocator(self.x_minor_ticks))
+            probability_grid(ax, self.x_minor_ticks)
         # 是否绘制x轴标签
         if show_xlabel:
             ax.set_xlabel(f'{self.score_name}', weight='bold', size=12, color='black')
         # 获得 matplotlib 默认颜色循环，并使其循环
-        def mpl_color_cycle():
-            prop_cycle = plt.rcParams['axes.prop_cycle']
-            mlp_colors = prop_cycle.by_key()['color']
-            while True:
-                for color in mlp_colors:
-                    yield color
-        color_cycler = mpl_color_cycle()  # 创建一个迭代器
-        # 绘制主要累积值
+        if not self.fig_stat_ratio:
+            return
+        color_cycler = cycle(rcParams['axes.prop_cycle'].by_key()['color'])
         sorted_keys = sorted(self.fig_stat_ratio.keys())
         ax.stackplot(
             range(len(self.item.score_dist)), [self.fig_stat_ratio[key] for key in sorted_keys],
             labels=[self.stats_name.get(key, str(key))+' 权重:'+str(self.stats_score[key]) for key in sorted_keys],
             alpha=alpha,
             where=self.item.score_dist.dist>0,
-            colors=[self.stats_colors.get(key, next(color_cycler)) for key in sorted_keys], 
+            colors=[self.stats_colors.get(key, next(color_cycler)) for key in sorted_keys],
             zorder=10
         )
         # 设置图例
@@ -320,13 +272,9 @@ class ScoredItemDistribution():
             loc='lower left',
             fancybox=False,
             frameon=False,
-            # shadow=True, 
+            # shadow=True,
             ncols=len(self.fig_stat_ratio.keys()),
             mode="expand",
             borderaxespad=0.,
             prop={'weight': 'normal', 'size': 10}
         )
-
-
-if __name__ == '__main__':
-    pass

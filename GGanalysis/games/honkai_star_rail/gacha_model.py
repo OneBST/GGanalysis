@@ -4,7 +4,7 @@ from typing import Literal
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import DualPityModel, PityModel
-from GGanalysis.distribution_1d import FiniteDist, p2dist
+from GGanalysis.distribution_1d import FiniteDist, p2dist, linear_p_increase
 
 __all__ = [
     'PITY_5STAR',
@@ -28,20 +28,11 @@ __all__ = [
 ]
 
 # 星穹铁道普通5星保底概率表
-PITY_5STAR = np.zeros(91)
-PITY_5STAR[1:74] = 0.006
-PITY_5STAR[74:90] = np.arange(1, 17) * 0.06 + 0.006
-PITY_5STAR[90] = 1
+PITY_5STAR = linear_p_increase(0.006, 74, 0.06, hard_pity=90)
 # 星穹铁道普通4星保底概率表
-PITY_4STAR = np.zeros(11)
-PITY_4STAR[1:9] = 0.051
-PITY_4STAR[9] = 0.051 + 0.51
-PITY_4STAR[10] = 1
+PITY_4STAR = linear_p_increase(0.051, 9, 0.51, hard_pity=10)
 # 星穹铁道武器池5星保底概率表
-PITY_W5STAR = np.zeros(81)
-PITY_W5STAR[1:66] = 0.008
-PITY_W5STAR[66:80] = np.arange(1, 15) * 0.07 + 0.008
-PITY_W5STAR[80] = 1
+PITY_W5STAR = linear_p_increase(0.008, 66, 0.07, hard_pity=80)
 # 星穹铁道武器池4星保底概率表
 PITY_W4STAR = np.array([0,0.066,0.066,0.066,0.066,0.066,0.066,0.066,0.466,0.866,1])
 

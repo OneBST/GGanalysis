@@ -12,6 +12,7 @@
 
    genshin_impact/index
    honkai_star_rail/index
+   honkai_impact_3rd_v2/index
    arknights/index
    arknights_endfield/index
    zenless_zone_zero/index
@@ -26,3 +27,16 @@
    petit_planet/index
    azur_promilia/index
    infinity_nikki/index
+
+
+生成概率图
+------------------------
+
+原神、明日方舟、少女前线2、鸣潮、白夜极光、重返未来：1999、蔚蓝档案、幻塔、崩坏：星穹铁道和异环
+均可从游戏目录的 ``figure_plot`` 模块调用 ``draw_figures``。导入模块不生成文件。
+
+.. code-block:: python
+
+   from GGanalysis.games.wuthering_waves.figure_plot import draw_figures
+
+   draw_figures(save_path="figure", dpi=200)

@@ -7,6 +7,8 @@
 核心工具与定义位置
 --------------------------------------
 
+公共计算与绘图的迁移建议见 :doc:`model_and_plot_plan`。
+
 先选择现成模型，再考虑组合抽卡层；只有现有能力不能表达机制时才新增工具。
 通用数学能力放公共模块，游戏特有规则放 ``GGanalysis/games/<game>/``。
 
@@ -36,8 +38,8 @@
      - ``StateSpace``、``TransitionBuilder``、``HitTransitionBuilder``、``HitProcessAnalysis``；``StateRewards``、``group_mass``、``PriorityPityChain``
      - 状态编码、转移构建、命中过程、稳态与事件奖励统计、多稀有度保底优先级
    * - ``GGanalysis/scored_item/``
-     - ``scored_item.py``、``scored_item_tools.py``
-     - 装备评分分布及组合、筛选
+     - ``scored_item.py``、``scored_item_tools.py``、``genshin_like_scored_item.py``
+     - 装备评分、筛选及按权重无放回抽取副词条
    * - ``GGanalysis/simulation/``
      - ``Statistics``、``HoyoItemSim``、``HoyoItemSetSim``
      - 可复用的统计工具及装备抽样模拟
@@ -96,13 +98,21 @@ Markov 的整体结构、构造入口和选型路线见 :doc:`reference_manual/m
   不满足条件时使用相应状态递推。
 * **集齐问题**：先查 ``basic_models.py`` 的集齐模型和
   ``markov/coupon_collection.py``，区分等概率与不等概率物品。
-* **长期概率或多稀有度相互挤占**：查阅 ``markov/analysis.py`` 和
+* **长期概率或多稀有度相互挤占**：查阅 ``markov/stationary.py`` 和
   ``markov/priority_pity.py``，明确初始分布与稳态解的适用条件。
 
 ``GachaModel`` 目前是空基类，不会自动检查接口或实现计算。
 ``GachaLayer`` 返回 ``(完整分布, 条件分布)``，自定义层应保持该约定。
 使用 ``MarkovLayer`` 只表示某一层由马尔可夫过程计算；若外层仍使用
 ``CommonGachaModel`` 的多目标组合，仍须满足后续周期 IID 假设。
+
+游戏特例可复用 ``basic_models._independent_draws``。依次传入相互独立的
+首件、第二件等等待分布，最后一项作为后续重复周期。原神定轨只需区分首件，
+绝区零自选复刻还要保留第二件的大保底。明日方舟单 UP 的选调机会可能跨次保留，
+用 ``StateDist``、``StateKernel`` 区分机会是否已用。
+
+``_guaranteed_by`` 把保底抽次及以后所有概率合并到该抽，仅用于实际必出的机制。
+仅限制输出表长时用 ``distribution_1d._cost_prefix``，保留完整矩并累计尾质量。
 
 统一采用已有数据语义：``FiniteDist.dist[t]`` 表示花费恰为 ``t`` 的概率，
 保底表 ``pity_p[k]`` 表示前面未获得目标时第 ``k`` 抽的条件概率（索引 0 为占位）。

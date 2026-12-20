@@ -26,7 +26,7 @@ from typing import Iterable, Literal, Union
 import numpy as np
 from scipy.fft import irfft, next_fast_len, rfft
 
-from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.distribution_1d import FiniteDist, _clip_fft_roundoff
 
 
 ConvolutionMethod = Literal["auto", "direct", "fft"]
@@ -47,7 +47,10 @@ def _readonly_view(array: np.ndarray) -> np.ndarray:
 
 
 def _clear_impossible_costs(result: np.ndarray, left: np.ndarray, right: np.ndarray) -> np.ndarray:
-    """卷积的最小花费为两端最小花费之和，仅清理严格不可能的前缀。"""
+    """保留带符号的核。概率核复用一维卷积的负舍入误差处理。"""
+    if result.min() < 0 and left.min() >= 0 and right.min() >= 0:
+        _clip_fft_roundoff(result)
+
     def first_cost(coeff: np.ndarray) -> int:
         for i, layer in enumerate(coeff):
             if np.any(layer):

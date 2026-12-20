@@ -284,6 +284,14 @@ def _conditional_wait(dist: Union[np.ndarray, 'FiniteDist'], cut_pos: int) -> 'F
                       trim_tail_zeros=False)
 
 
+def _cost_prefix(dist: 'FiniteDist', length: int) -> 'FiniteDist':
+    """保留给定长度的等待概率表和完整矩，丢弃的系数累加到已知尾质量。"""
+    p = dist.dist
+    tail = float(p[length:].sum()) + (dist.tail_mass or 0.)
+    return FiniteDist(pad_zero(p[:length], length), trim_tail_zeros=False, tail_mass=tail,
+                      exp=dist.exp, var=dist.var)
+
+
 def calc_item_num_dist(dist_list: list['FiniteDist'], pull) -> 'FiniteDist':
     '''
     根据的获得 0-k 个道具所需抽数分布列表计算使用 pull 抽时获得道具数量分布（第k个位置表达的是≥k的概率）

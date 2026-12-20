@@ -1,10 +1,6 @@
 import numpy as np
 from typing import Union
-from scipy.signal import convolve
-from GGanalysis.distribution_1d import FiniteDist, cdf2dist, pad_zero
-from itertools import permutations, combinations
-from copy import deepcopy
-import time
+from GGanalysis.distribution_1d import FiniteDist, _convolve, cdf2dist, pad_zero
 
 '''
     词条评分型道具类
@@ -126,16 +122,16 @@ class ScoredItem():
             # 两者都是词条型道具的情况下，进行卷积合并
             new_score_dist = self.score_dist * other.score_dist
             new_sub_exp = {}
-            key_set = set(self.sub_stats_exp.keys())
-            key_set.update(other.sub_stats_exp.keys())
-            for key in key_set:
-                a = convolve(self.score_dist.dist * self.sub_stats_exp.get(key, np.zeros(1)), \
-                             other.score_dist.dist)
-                b = convolve(other.score_dist.dist * other.sub_stats_exp.get(key, np.zeros(1)), \
-                             self.score_dist.dist)
-                a = pad_zero(a, len(new_score_dist))
-                b = pad_zero(b, len(new_score_dist))
-                new_sub_exp[key] = np.divide((a + b), new_score_dist.dist, out=np.zeros_like(new_score_dist.dist), where=new_score_dist.dist!=0)
+            left, right = self.score_dist.dist, other.score_dist.dist
+            p = new_score_dist.dist
+            for key in self.sub_stats_exp.keys() | other.sub_stats_exp.keys():
+                # 先卷积各侧的概率加权贡献，再除以总分概率得到条件期望。
+                contribution = np.zeros_like(p)
+                if key in self.sub_stats_exp:
+                    contribution += _convolve(left * self.sub_stats_exp[key], right)[:len(p)]
+                if key in other.sub_stats_exp:
+                    contribution += _convolve(right * other.sub_stats_exp[key], left)[:len(p)]
+                new_sub_exp[key] = np.divide(contribution, p, out=np.zeros_like(p), where=p != 0)
             return ScoredItem(new_score_dist, new_sub_exp, stats_score=self.stats_score)
         else:
             # other为常数的情况下，进行数乘，数乘下不影响副词条平均值

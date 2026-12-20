@@ -1,19 +1,14 @@
-import numpy as np
+"""崩坏3 第二部角色补给。"""
+
 from GGanalysis.basic_models import PityModel
+from GGanalysis.distribution_1d import linear_p_increase
 
-# 这里是没有什么东西的荒原喵~ 模型没做好
-__all__ = [
-]
+__all__ = ["PITY_S", "s_character"]
 
-# 崩坏3第二部扩充补给S级保底概率表（推测值）
-PITY_S = np.zeros(91)
-PITY_S[1:90] = 0.0072
-PITY_S[90] = 1
-
-# 定义获取各等级物品的模型
+PITY_S = linear_p_increase(0.0072, step=0, hard_pity=90)
 s_character = PityModel(PITY_S)
 
 
-if __name__ == '__main__':
-    print(s_character(1).exp, 1/s_character(1).exp)
-    pass
+if __name__ == "__main__":
+    mean, _ = s_character.moments()
+    print("S 级角色平均抽数与综合概率", mean, 1 / mean)

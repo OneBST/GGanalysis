@@ -32,7 +32,7 @@
 
 ``up_3star_charge`` 使用 :class:`~GGanalysis.basic_models.PityModel`。
 ``item_pity`` 是进入本池时同类已有的积分。只抽同一学生时，每次命中都重置，
-后续等待周期独立同分布。集齐两人时还要记录已持有谁，以及能否在这一抽后切池。
+后续等待周期独立同分布。集齐两个角色时还要记录已持有谁，以及能否在这一抽后切池。
 
 .. code-block:: python
 
@@ -99,7 +99,7 @@
    from GGanalysis import cdf2dist
 
    # 旧专栏假设另有 20 名等权三星，其中包括同期另一位目标。
-   cdf = BA.pull_exchange_dp_10(other_charactors=20)
+   cdf = BA.pull_exchange_dp_10(other_characters=20)
    print(cdf[20], cdf2dist(cdf).exp * 10)  # 约 80.54%，185.85 抽
 
 验证与绘图

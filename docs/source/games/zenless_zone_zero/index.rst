@@ -81,6 +81,24 @@ S 级会重置 A 级保底。代理人、音擎和邦布的 A 级模型默认卷
 
 .. automethod:: GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_weapon
 
+自选复刻
+------------------------
+
+``pick_up_5star_character`` 和 ``pick_up_5star_weapon`` 的首个 S 必出自选目标，
+第二个 S 才使用原有的大保底。``first_ten_discount=True`` 按首十连花 8 盘、
+后续单抽计费。一次十连内获得多个目标只支付一次首十连费用。
+
+.. code-block:: python
+
+   from GGanalysis.games.zenless_zone_zero import common_4star, pick_up_5star_weapon
+   from GGanalysis.games.zenless_zone_zero.case_pull_expectation import calc_pickup_pool_cycle_exp
+
+   print(common_4star.chain.item_num_dist(1, 10)[0])  # 长期十连没有 A 级的概率约 3.95%
+   pulls, items = calc_pickup_pool_cycle_exp(pick_up_5star_weapon)
+
+每期先十连、未出 S 就单抽到出 S，保留下期垫抽和大保底。
+长期每期角色池平均实抽 62.40 次，音擎池 50.11 次，折扣后的母带消耗再减 2。
+
 邦布频段
 ------------------------
 

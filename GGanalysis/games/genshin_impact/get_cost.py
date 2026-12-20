@@ -60,8 +60,8 @@ if __name__ == '__main__':
     play_days = 365+2*30        # 游玩时间
     # print('免费获取部分', get_free_pulls(play_days))
     resin_cost_per_day = 800    # 每日体力消耗原石
-    get_charactors = 74*1.5     # 总角色数量
+    get_characters = 74*1.5     # 总角色数量
     get_weapons = 147           # 总武器数量
     # 估算的总抽数(当然这里换成准确值算的更准)
-    tot_pulls = int(get_charactors*62.297+get_weapons*53.25-(195/365)*play_days)    # 这里扣除了常驻送抽
+    tot_pulls = int(get_characters*62.297+get_weapons*53.25-(195/365)*play_days)    # 这里扣除了常驻送抽
     print('估计花销', get_gacha_cost(tot_pulls, play_days)+get_resin_cost(resin_cost_per_day, play_days))

@@ -30,16 +30,14 @@ _EXPORT_GROUPS = {
     'markov.transition': ('MarkovTransition',),
     'markov.builder': ('ProbabilityMatrixBuilder', 'TransitionBuilder'),
     'markov.hit_process': ('HitTransitionBuilder', 'HitProcess', 'HitProcessAnalysis'),
-    'markov.analysis': (
-        'first_hitting_time', 'stationary_power', 'stationary_eigs',
-        'stationary_solve', 'StationaryInfo', 'StateRewards', 'group_mass',
-        'ChainAnalysis', 'AbsorptionResult', 'TransitionRewards', 'event_count_state_dist',
-    ),
+    'markov.stationary': ('stationary_power', 'stationary_eigs', 'stationary_solve', 'StationaryInfo'),
+    'markov.absorption': ('first_hitting_time', 'ChainAnalysis', 'AbsorptionResult'),
+    'markov.rewards': ('StateRewards', 'group_mass', 'TransitionRewards', 'event_count_state_dist'),
 }
 _EXPORT_MODULES = {
     name: module for module, names in _EXPORT_GROUPS.items() for name in names
 }
-_SUBMODULES = ('distribution_1d', 'state_distribution', 'gacha_layers', 'basic_models', 'markov')
+_SUBMODULES = ('distribution_1d', 'state_distribution', 'gacha_layers', 'basic_models', 'joint_pity', 'markov')
 __all__ = [*_EXPORT_MODULES, *_SUBMODULES]
 
 

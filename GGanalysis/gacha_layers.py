@@ -6,7 +6,7 @@ from scipy import sparse
 from scipy.sparse.linalg import splu
 
 from GGanalysis.distribution_1d import FiniteDist, _conditional_wait, _geometric_sum, p2dist
-from GGanalysis.markov.analysis import first_hitting_time
+from GGanalysis.markov.absorption import first_hitting_time
 from GGanalysis.markov.transition import MarkovTransition
 from GGanalysis.markov.state_space import StateSpace
 

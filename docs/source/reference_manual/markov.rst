@@ -178,7 +178,7 @@
 事件、奖励与分类汇总
 --------------------------------------
 
-``analysis.py`` 中的 ``StateRewards`` 记录从各状态出发执行一步时的期望奖励。
+``rewards.py`` 中的 ``StateRewards`` 记录从各状态出发执行一步时的期望奖励。
 输入是 ``{名称: 长度为 N 的权重向量}``；``expectation(p)`` 对归一化分布执行
 ``R @ p``，返回各名称对应的一步期望。传入逐抽稳态分布即得到长期每抽奖励率。
 事件指示量的期望是事件概率，奖励数量可以大于 1，各事件也可以重叠。
@@ -237,7 +237,13 @@ API
 .. autoclass:: GGanalysis.markov.builder.ProbabilityMatrixBuilder
    :members:
 
-.. automodule:: GGanalysis.markov.analysis
+.. automodule:: GGanalysis.markov.stationary
+   :members:
+
+.. automodule:: GGanalysis.markov.absorption
+   :members:
+
+.. automodule:: GGanalysis.markov.rewards
    :members:
 
 .. autoclass:: GGanalysis.markov.priority_pity.PriorityPityChain

@@ -252,20 +252,53 @@ B 概率为用户提供的拟合估计，保留在 ``CR_B_P`` 单处定义。
 .. code:: python
 
     import GGanalysis.games.genshin_impact as GI
-    print('武器池池在垫了30抽，有大保底，命定值为1的情况下抽1个UP五星抽数的分布')
+    print('武器池已垫 30 抽，有大保底和 1 点命定值时抽到定轨武器的分布')
     dist_w = GI.up_5star_ep_weapon(item_num=1, item_pity=30, up_pity=1, ep_pity=1)
     print('期望为', dist_w.exp, '方差为', dist_w.var, '分布为', dist_w.dist)
 
-其它模型
-------------------------
+定轨模型也支持 ``up_5star_ep_weapon.moments(item_num, item_pity, ep_pity, up_pity)``。
+命定值和武器池大保底只影响首把，满命定值优先。
+
+双 UP 武器定轨策略
+------------------------------------
+
+同一期内按单抽决策，每次获得五星后更新两把武器的剩余需求。
+``up_pity`` 表示下一把五星必为 UP，``ep_pity`` 表示命定值。重设定轨只清除命定值。
+
+.. code-block:: python
+
+   from GGanalysis.games.genshin_impact import optimal_weapon_strategy
+
+   plan = optimal_weapon_strategy(1, 1, course="A", ep_pity=1, up_pity=1)
+   assert (plan.action, plan.target) == ("reset", "A")
+   print(plan.keep_cost, plan.reset_cost)  # 约 139.78 抽和 123.14 抽
+   print(plan.pulls.cdf[150])             # 150 抽内两把都拿到的概率
+
+.. autofunction:: GGanalysis.games.genshin_impact.optimal_weapon_strategy
+
+.. autoclass:: GGanalysis.games.genshin_impact.WeaponPlan()
+   :members:
+
+旧活动池的指定常驻五星
+------------------------------------
+
+两个入口分别用角色池和武器池的五星表。默认 ``is_last_up=False`` 表示上一金已歪，
+下一个五星必为 UP。上一金为 UP 或从小保底起算时填 ``True``。
+五星次数截断后，未命中的概率保留在 ``tail_mass``。完整期望和方差由马尔可夫链计算。
+
+.. code-block:: python
+
+   from GGanalysis.games.genshin_impact import classic_standard_5star_weapon_in_up
+
+   mean, var = classic_standard_5star_weapon_in_up.moments(is_last_up=True)
 
 **5.0前从角色活动祈愿中获取位于常驻祈愿的特定五星角色的模型**
 
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_stander_5star_character_in_up
+.. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_standard_5star_character_in_up
 
 **5.0前从武器活动祈愿中获取位于常驻祈愿的特定五星武器的模型**
 
-.. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_stander_5star_weapon_in_up
+.. automethod:: GGanalysis.games.genshin_impact.gacha_model.classic_standard_5star_weapon_in_up
 
 其它使用示例
 ------------------------

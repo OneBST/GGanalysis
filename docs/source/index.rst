@@ -43,6 +43,7 @@ GGanalysis 也提供计算极端情况发生的平均回归时、计算广义 Co
    :caption: 参与开发
 
    development
+   model_and_plot_plan
 
 .. Indices and tables
 .. ==================

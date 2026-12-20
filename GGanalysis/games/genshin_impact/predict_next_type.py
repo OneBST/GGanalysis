@@ -1,46 +1,44 @@
+"""常驻池下一金的角色类别概率。"""
+from typing import TYPE_CHECKING
+
 import numpy as np
-import GGanalysis.games.genshin_impact as GI
-from matplotlib import pyplot as plt
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+from GGanalysis.games.genshin_impact import PITY_5STAR, common_5star
 from GGanalysis.games.genshin_impact.standard_pity import standard_5star_type_probability
 
-# 计算常驻类别概率
-def calc_type_P(item_pity, not_met):
-    # c = ggl.Pity5starCommon()
-    # dist = c.conditional_distribution(1, item_pity)
-    dist = GI.common_5star(1, item_pity=item_pity)
-    # 计算单抽类别概率
-    ans_P = 0
-    for i in range(1, len(dist)):
-        # 本抽之前两类进度为 item_pity+i-1、not_met+i-1。
-        ans_P += standard_5star_type_probability(not_met+i-1, item_pity+i-1)*dist[i]
-    return ans_P
+
+def calc_type_probability(item_pity: int, not_met: int | np.ndarray) -> float | np.ndarray:
+    """按下一金的等待时间加权。not_met 为距上个目标类别的抽数。"""
+    wait = common_5star(item_pity=item_pity).dist[1:]
+    elapsed = np.arange(len(wait))
+    p = standard_5star_type_probability(np.asarray(not_met)[..., None] + elapsed, item_pity + elapsed)
+    return p @ wait
 
 
-# 绘制概率图
-x = np.linspace(0, 180, 181)
-y = np.linspace(0, 89, 90)
-X, Y = np.meshgrid(x, y)
-p_map = np.zeros((90, 181), dtype=float)
-for i in range(0, 90):
-    for j in range(0, 181):
-        p_map[i][j] = calc_type_P(i, j)
+def draw_probability_map(ax: "Axes | None" = None) -> "Figure":
+    """横轴为距上次出目标类别的抽数，纵轴为五星垫抽。"""
+    from GGanalysis.plot_tools import plot_axes
 
-X = X[:, 50:]
-Y = Y[:, 50:]
-p_map = p_map[:, 50:]
+    x = np.arange(50, 181)
+    y = np.arange(len(PITY_5STAR) - 1)
+    values = np.array([calc_type_probability(i, x) for i in y])
+    levels = [0.5001, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+    fig, ax = plot_axes(ax, (15, 5), dpi=150)
+    ax.set_xticks(range(50, 181, 5))
+    ax.grid(visible=True, which="major", color="k", alpha=0.2, linewidth=1)
+    ax.grid(visible=True, which="minor", color="k", alpha=0.2, linewidth=0.5)
+    ax.minorticks_on()
+    ax.contourf(x, y, values, [*levels, 1.], cmap="PuBu")
+    ax.contour(x, y, values, levels, colors="k", linestyles="--", linewidths=1)
+    return fig
 
-# 绘图部分
-fig, ax = plt.subplots(dpi=150, figsize=(15, 5))
-ax.set_xticks(range(50, 190, 5))
-ax.grid(visible=True, which='major', color='k', alpha=0.2, linewidth=1)
-ax.grid(visible=True, which='minor', color='k', alpha=0.2, linewidth=0.5)
-plt.minorticks_on()
-ax.contourf(X, Y, p_map, [0.5001, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1], cmap=plt.cm.PuBu)
-ax.contour(X, Y, p_map, [0.5001, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99], colors='k', linestyles='--', linewidths=1)
 
-# 添加概率分界文字
-# line = ax.contour(X, Y, p_map, [0.5001, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99], colors='k', linestyles='--', linewidths=1)
-# ax.clabel(line, inline=True, fontsize=7)
-# 保存或显示图片
-# fig.savefig('v220824_img.svg')
-plt.show()
+if __name__ == "__main__":
+    from matplotlib import pyplot as plt
+
+    draw_probability_map()
+    plt.show()

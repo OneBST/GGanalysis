@@ -7,8 +7,8 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import SuperLU, splu
 
-from GGanalysis.basic_models import GachaModel
-from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.basic_models import GachaModel, _independent_draws
+from GGanalysis.distribution_1d import FiniteDist, _cost_prefix
 from GGanalysis.markov.priority_pity import PriorityPityChain, _waiting_dist
 from GGanalysis.markov.transition import validate_steps
 
@@ -193,32 +193,28 @@ class _JointWaitingTime(GachaModel):
         first = self._interval(item_pity, up_pity) if item_pity or up_pity else self._steady
         full = self._steady if item_num > 1 else first
 
-        def output(dist: FiniteDist, n: int) -> FiniteDist:
-            tail = dist.tail_mass or 0.
-            p = dist.dist
-            if calc_pull is not None:
-                tail += float(p[calc_pull + 1:].sum())
-                p = np.pad(p[:calc_pull + 1], (0, max(0, calc_pull + 1 - len(p))))
-            return FiniteDist(p, trim_tail_zeros=False, tail_mass=tail,
-                              exp=first.exp + (n - 1) * full.exp,
-                              var=first.var + (n - 1) * full.var)
+        count = min(item_num, calc_pull) if calc_pull is not None else item_num
+        intervals = (first,) if first is full else (first, full)
+        if count == 0:
+            result = [zero]
+        else:
+            result = _independent_draws(count, multi_dist, *intervals, max_pull=calc_pull)
 
-        if multi_dist:
-            results = [zero]
-            dist = first
-            for n in range(1, item_num + 1):
-                if calc_pull is not None and n > calc_pull:
-                    results.append(_outside_budget(calc_pull, first.exp + (n - 1) * full.exp,
-                                                   first.var + (n - 1) * full.var))
-                    continue
-                if n > 1:
-                    dist = dist * full
-                results.append(output(dist, n))
-            return results
-        if item_num == 1:
-            return output(first, 1)
-        dist = full ** item_num if first is full else first * full ** (item_num - 1)
-        return output(dist, item_num)
+        def output(d: FiniteDist) -> FiniteDist:
+            if calc_pull is not None and len(d) < calc_pull + 1:
+                return _cost_prefix(d, calc_pull + 1)
+            # 外部改写返回值不能改变缓存的长期间隔。
+            if d is first:
+                return FiniteDist(d, exp=d.exp, var=d.var, tail_mass=d.tail_mass)
+            return d
+
+        if not multi_dist:
+            return output(result)
+        distributions = [zero] + [output(d) for d in result[1:]]
+        for n in range(count + 1, item_num + 1):
+            distributions.append(_outside_budget(calc_pull, first.exp + (n - 1) * full.exp,
+                                                  first.var + (n - 1) * full.var))
+        return distributions
 
 
 class JointPityModel(_JointWaitingTime):
