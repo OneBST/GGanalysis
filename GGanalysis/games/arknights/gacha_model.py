@@ -3,8 +3,11 @@ from functools import cached_property
 from typing import Any, Literal, Union
 
 import numpy as np
-from GGanalysis.distribution_1d import FiniteDist, cut_dist, p2dist, linear_p_increase
-from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, PityLayer
+from GGanalysis.distribution_1d import (
+    FiniteDist, _cost_prefix, _geometric_recurrence, apply_fixed_rewards, cut_dist,
+    linear_p_increase, p2dist, pad_zero,
+)
+from GGanalysis.gacha_layers import CouponCollectorLayer, PityLayer
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import CommonGachaModel, PityBernoulliModel, PityModel, _independent_draws
@@ -62,14 +65,15 @@ class AKLimitModel(CommonGachaModel):
         if collect_item is None:
             collect_item = total_item_types
         self.layers.append(PityLayer(pity_p))
-        self.layers.append(BernoulliLayer(p, e_error, max_dist_len))
-        self.layers.append(CouponCollectorLayer(total_item_types, collect_item))
+        # 直接按缺少的种类计算本次六星带来新角色的概率，避免中间等待分布截断。
+        self.layers.append(CouponCollectorLayer(total_item_types, collect_item, e_error, max_dist_len,
+                                               group_p=p))
 
     def __call__(self, multi_dist: bool = False, item_pity=0, *args: Any, **kwds: Any) -> Union[FiniteDist, list]:
         return super().__call__(1, multi_dist, item_pity, *args, **kwds)
 
     def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
-        return [{'item_pity': item_pity}, {}, {}]
+        return [{'item_pity': item_pity}, {}]
 
 
 class HardTypePityDP:
@@ -225,47 +229,29 @@ def _dual_six(six: np.ndarray, pulls: int) -> tuple[np.ndarray, np.ndarray, np.n
 
 
 def _copies(item_num: int, multi_dist: bool, item_pity: int, max_pulls: int | None,
-            tail_tol: float, *, selection: tuple[np.ndarray, int] | None = None,
-            pulls: int = 0, gift_at: int | None = None,
-            balance: int | None = None) -> FiniteDist | list[FiniteDist]:
-    """逐抽记录第一次达到各个目标份数的质量。选调池与限定池共用六星水位递推。"""
+            tail_tol: float, *, selection: tuple[np.ndarray, int],
+            pulls: int) -> FiniteDist | list[FiniteDist]:
+    """常驻双 UP 指定干员的逐份分布。选调兑现后保留对应分支。"""
     if item_num == 0:
         return FiniteDist.delta(0)
     _check_start(item_pity, max_pulls, tail_tol)
     p6 = PITY_6STAR[1:]
-    weights, through = selection if selection is not None else ([1.], gift_at or 0)
+    weights, through = selection
 
-    # 索引依次为分支、已得份数、连续未出六星抽数，达标后移出。
+    # 索引依次为选调分支、已得份数、连续未出六星抽数，达标后移出。
     alive = np.zeros((len(weights), item_num, len(p6)))
-    initial = int(gift_at == 0) + (balance or 0) // _EXCHANGE_COST
-    if initial < item_num:
-        alive[:, initial, item_pity] = weights
-    pmf = [(np.arange(item_num) < initial).astype(float)]
+    alive[:, 0, item_pity] = weights
+    pmf = [np.zeros(item_num)]
     t = 0
     while max_pulls is None or t < max_pulls:
-        if max_pulls is None:
-            if not alive.any() or (balance is None and t >= through and alive.sum() <= tail_tol):
-                break
-        six = alive @ p6
-        if selection is None:
-            hit = six * _LIMITED_SHARE
-            miss = six - hit
-        else:
-            hit, other, off = _dual_six(six, pulls+t)
-            miss = other + off
+        if max_pulls is None and (not alive.any() or (t >= through and alive.sum() <= tail_tol)):
+            break
+        hit, other, off = _dual_six(alive @ p6, pulls+t)
         alive[:, :, 1:] = alive[:, :, :-1] * (1-p6[:-1])
-        alive[:, :, 0] = miss
+        alive[:, :, 0] = other + off
         alive[:, 1:, 0] += hit[:, :-1]
-        reached = hit.sum(axis=0)
-
-        # 同一抽自然出货后可以再赠一份、换一份。每次跨过的份数都记在该抽。
+        pmf.append(hit.sum(axis=0))
         t += 1
-        extra = int(t == gift_at) + int(balance is not None and (balance+t) % _EXCHANGE_COST == 0)
-        for _ in range(extra):
-            reached += alive.sum(axis=(0, 2))
-            alive[:, 1:] = alive[:, :-1]
-            alive[:, 0] = 0.
-        pmf.append(reached)
 
     values = np.asarray(pmf).T
     remaining = np.cumsum(alive.sum(axis=(0, 2)))
@@ -368,6 +354,21 @@ def _rewards(pulls: int, contracts: int | None, gift: bool, exchange: bool,
     return gift_at, balance if exchange else None
 
 
+def _limited_until(item_num: int, item_pity: int, gift_at: int | None,
+                   tail_tol: float) -> list[FiniteDist]:
+    """关闭兑换时，用同一批自然分布定位截断点并裁剪各份结果。"""
+    through = gift_at or 0
+    mean, variance = limited_up_6star.moments(item_num, item_pity=item_pity)
+    raw = _geometric_recurrence(
+        common_6star(), common_6star(item_pity=item_pity), [_LIMITED_SHARE] * item_num,
+        mean, variance, tail_tol, multi_dist=True, min_pull=through,
+    )
+    last = raw[item_num - int(gift_at is not None)]
+    suffix = np.cumsum(last.dist[::-1]) + last.tail_mass
+    length = max(through + 1, len(last) - int(np.searchsorted(suffix, tail_tol, side='right')))
+    return [raw[0], *(_cost_prefix(d, length) for d in raw[1:])]
+
+
 def limited_up_6star_with_rewards(
     item_num: int = 1, multi_dist: bool = False, item_pity: int = 0, *,
     pulls: int = 0, contracts: int | None = None, target: Literal['limited', 'other'] = 'limited',
@@ -388,7 +389,8 @@ def limited_up_6star_with_rewards(
         是否计入一次性赠送、是否把可用契约全部兑换目标、是否已领赠送。
         默认已满 300 抽就视作已领。若已达标但未领，传 False 即可在零抽领取。
     max_pulls, tail_tol
-        最多计算的新增抽数。默认算至兑换保证达标；关闭兑换时按剩余概率截断。
+        指定 max_pulls 时，正份数的分布保留到该抽，提前达标后补零。
+        省略时算到保证达标，关闭兑换时覆盖待领赠送并按 tail_tol 截断。
 
     Returns
     -------
@@ -398,8 +400,35 @@ def limited_up_6star_with_rewards(
     if target not in ('limited', 'other'):
         raise ValueError("target 应为 'limited' 或 'other'")
     gift_at, balance = _rewards(pulls, contracts, gift and target == 'limited', exchange, gift_claimed)
-    return _copies(item_num, multi_dist, item_pity, max_pulls, tail_tol,
-                   gift_at=gift_at, balance=balance)
+    if item_num == 0:
+        return FiniteDist.delta(0)
+    _check_start(item_pity, max_pulls, tail_tol)
+
+    # 每份兑换各占一档。可立即领取的档位记为 0，同抽赠送和兑换保留两个位置。
+    positions = [] if gift_at is None else [gift_at]
+    if balance is not None:
+        positions.extend(max(0, k * _EXCHANGE_COST - balance) for k in range(1, item_num + 1))
+    positions = sorted(positions)[:item_num]
+    if max_pulls is not None:
+        positions = [t for t in positions if t <= max_pulls]
+
+    limit = positions[-1] if len(positions) == item_num else max_pulls
+    if limit is None:
+        raw = _limited_until(item_num, item_pity, gift_at, tail_tol)
+    else:
+        raw = limited_up_6star(item_num, True, item_pity, calc_pull=limit)
+    # 预算内尚未发放奖励时，不能把自然出货的完整矩当作含赠送和兑换的矩。
+    if not positions:
+        for d in raw[1:]:
+            d.exp = d.var = None
+    dists = apply_fixed_rewards(raw, positions, finite_count=0)
+    if max_pulls is not None:
+        # 已在预算前必得的各份仍需支持按预算直接索引。
+        for k, dist in enumerate(dists[1:], 1):
+            if len(dist) <= max_pulls:
+                dists[k] = FiniteDist(pad_zero(dist.dist, max_pulls + 1), tail_mass=dist.tail_mass,
+                                      trim_tail_zeros=False)
+    return dists if multi_dist else dists[-1]
 
 
 def limited_both_up_6star_with_rewards(

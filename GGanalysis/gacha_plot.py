@@ -7,7 +7,7 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import PercentFormatter
 import numpy as np
 
-from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.distribution_1d import FiniteDist, apply_fixed_rewards
 from GGanalysis.plot_tools import (
     _finish_figure, add_quantile_line, add_stroke_dot, add_vertical_quantile_pmf,
     default_item_num_mark, get_default_description, plot_axes, plot_pair, plot_style,
@@ -25,22 +25,6 @@ _LEVELS = (.1, .25, .5, .75, .9, .99)
 
 def _complete(dist: FiniteDist) -> bool:
     return not dist.tail_mass and abs(dist.cdf[-1] - 1) <= 1e-12
-
-
-def _exchange_curve(data: list[FiniteDist], count: int, price: int) -> tuple[np.ndarray, bool]:
-    """每满 price 抽兑换一次。第 t 抽只需自然获得 count - t // price 份。"""
-    parts = []
-    for exchanged in range(count):
-        dist = data[count - exchanged]
-        start = exchanged * price
-        stop = start + price
-        if len(dist) <= start and _complete(dist):
-            break
-        parts.append(dist.cdf[start:stop])
-        if len(dist) < stop or (len(dist) == stop and _complete(dist)):
-            # 已知自然上限时可提前结束。缺少尾部时保留已知前缀。
-            return np.concatenate(parts), _complete(dist)
-    return np.concatenate([*parts, [1.]]), True
 
 
 class QuantileFunction:
@@ -66,19 +50,25 @@ class QuantileFunction:
         self.save_path = save_path
         self.data = [d if isinstance(d, FiniteDist) else FiniteDist(d) for d in dist_data]
         self.data_num = len(self.data)
-        self.cdf_data = [d.cdf for d in self.data]
         self.direct_exchange = direct_exchange
         self.plot_direct_exchange = plot_direct_exchange and direct_exchange is not None
         self.is_finite = is_finite if finite_count is None else finite_count > 0
-        self.exp = self.data[1].exp if self.data_num > 1 else None
         if finite_count is None:
             finite_count = self.data_num - 1 if is_finite else 0
-        self._bounded = [i <= finite_count and _complete(d) for i, d in enumerate(self.data)]
+        curves = self.data
         if self.plot_direct_exchange and self.data_num > 1:
-            for i in range(1, self.data_num):
-                self.cdf_data[i], self._bounded[i] = _exchange_curve(self.data, i, direct_exchange)
+            positions = [i * direct_exchange for i in range(1, self.data_num)]
+            curves = apply_fixed_rewards(self.data, positions, finite_count=finite_count)
             self.is_finite = True
-            self.exp = np.sum(1 - self.cdf_data[1][:-1]) if self._bounded[1] else None
+            self._bounded = [True] + [d.tail_mass == 0 for d in curves[1:]]
+        else:
+            self._bounded = [i <= finite_count and _complete(d) for i, d in enumerate(curves)]
+        # 定长查询会在硬上限后补零，绘制有界曲线时恢复真正的终点。
+        self.cdf_data = [d.cdf[:len(np.trim_zeros(d.dist, 'b'))] if bounded else d.cdf
+                         for d, bounded in zip(curves, self._bounded)]
+        self.exp = curves[1].exp if self.data_num > 1 else None
+        if self.plot_direct_exchange and self.data_num > 1 and not self._bounded[1]:
+            self.exp = None
         self.max_pull = len(self.cdf_data[-1]) - 1 if max_pull is None else max_pull
         self.line_colors = cm.Blues(np.linspace(.5, .9, self.data_num)) if line_colors is None else line_colors
         self.y_base_gap = y_base_gap
@@ -224,7 +214,7 @@ class DrawDistribution:
         if show_grid:
             probability_grid(ax, minor_ticks, 2)
         complete = self.is_finite and _complete(self.dist_data)
-        cap = len(self.dist_data) - 1
+        cap = len(np.trim_zeros(self.dist_data.dist, "b")) - 1 if complete else None
         if self.show_description and show_description:
             note = self.description_func(
                 item_name=self.item_name, cost_name=self.cost_name, text_head=self.text_head,

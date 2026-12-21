@@ -7,12 +7,13 @@ from scipy.stats import binom
 from GGanalysis.basic_models import (
     GachaModel, PityBernoulliModel, PityModel, _guaranteed_by, _independent_draws,
 )
-from GGanalysis.distribution_1d import FiniteDist, linear_p_increase
+from GGanalysis.distribution_1d import (
+    FiniteDist, _cost_prefix, _geometric_prefixes, apply_fixed_rewards, apply_random_rewards,
+    linear_p_increase, p2dist,
+)
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
-from .reward_calculation import (
-    RewardRule, apply_interval_reward, apply_item_reward_with_distribution, reward_positions,
-)
+from .reward_calculation import RewardRule, reward_positions
 
 __all__ = [
     'PITY_6STAR', 'PITY_5STAR', 'CHARACTER_UP_GUARANTEE', 'character_reward_position',
@@ -36,10 +37,24 @@ class AKESinglePityModel(GachaModel):
         """single_up_pity 为首份保障进度，-1 表示已用。max_pull 仅限制自然出货的表长。"""
         if item_num == 0:
             return FiniteDist.delta(0)
-        raw = self.common_up_model(item_pity=item_pity)
-        first = raw if single_up_pity == -1 else _guaranteed_by(raw, self.up_pity_pull - single_up_pity)
-        full = self.common_up_model() if item_pity and item_num > 1 else raw
-        return _independent_draws(item_num, multi_dist, first, full, max_pull=max_pull)
+        if single_up_pity == -1:
+            return self.common_up_model(item_num, multi_dist, item_pity, calc_pull=max_pull)
+
+        # 仅首份有额外保障。保底前未命中的质量全部在保底当抽结算。
+        cap = self.up_pity_pull - single_up_pity
+        raw = self.common_up_model(item_pity=item_pity, calc_pull=cap - 1)
+        first = _guaranteed_by(raw, cap)
+        if max_pull is not None and max_pull < cap:
+            first = _cost_prefix(first, max_pull + 1)
+        if item_num == 1:
+            return [FiniteDist.delta(0), first] if multi_dist else first
+        if max_pull is None:
+            return _independent_draws(item_num, multi_dist, first, self.common_up_model())
+
+        full = p2dist(self.pity_p)
+        rest = _geometric_prefixes(full, full, [self.up_p] * (item_num - 1), max_pull,
+                                   multi_dist, initial=first)
+        return [FiniteDist.delta(0), *rest] if multi_dist else rest
 
 
 class AKERewardModel(GachaModel):
@@ -56,18 +71,16 @@ class AKERewardModel(GachaModel):
 
     def _calculate(self, item_num: int, multi_dist: bool, item_pity: int,
                    single_up_pity: int, reward_counter: int,
-                   bonus: Iterable[tuple[int, np.ndarray]] = ()) -> FiniteDist | list[FiniteDist]:
+                   bonus: Iterable[tuple[int, FiniteDist]] = ()) -> FiniteDist | list[FiniteDist]:
         if item_num == 0:
             return FiniteDist.delta(0)
         # 第 n 档赠送时一定已拿够 n 件，之后的自然出货无需展开。
         positions = reward_positions(self.reward_rule, item_num, start=reward_counter)
         raw = self.base_model(item_num, True, item_pity, single_up_pity, max_pull=positions[-1])
-        cdfs = apply_interval_reward([d.cdf for d in raw], positions)
-        for pull, count in bonus:
-            cdfs = apply_item_reward_with_distribution(cdfs, count, pull)
-        if multi_dist:
-            return [FiniteDist.from_cdf(cdf) for cdf in cdfs]
-        return FiniteDist.from_cdf(cdfs[-1])
+        # 仅尚未用过的首份保障提供自然上限，后续靠累抽赠送兜底。
+        dists = apply_fixed_rewards(raw, positions, finite_count=int(single_up_pity != -1))
+        dists = apply_random_rewards(dists, bonus)
+        return dists if multi_dist else dists[-1]
 
 
 class AKECharacterRewardModel(AKERewardModel):
@@ -87,7 +100,8 @@ class AKECharacterRewardModel(AKERewardModel):
                  single_up_pity: int = 0, reward_counter: int = 0,
                  pull_reward_counter: int = 0) -> FiniteDist | list[FiniteDist]:
         """pull_reward_counter 为加急十连的累抽进度，-1 表示不再发放。"""
-        bonus = ((pos - pull_reward_counter, self.num_p) for pos in self.get_extra_pull_pos
+        count = FiniteDist(self.num_p)
+        bonus = ((pos - pull_reward_counter, count) for pos in self.get_extra_pull_pos
                  if pull_reward_counter != -1 and pos > pull_reward_counter)
         return self._calculate(item_num, multi_dist, item_pity, single_up_pity, reward_counter, bonus)
 

@@ -37,9 +37,9 @@ class ExclusiveRescreeningModel(GachaModel):
 
     def _calc_first_ten_discount(self, dist: FiniteDist, discount: int = 2) -> FiniteDist:
         """首个十连整批支付，此后逐抽停手。"""
-        p = dist.dist
-        cost = np.r_[np.zeros(10 - discount), p[:11].sum(), p[11:]]
-        return FiniteDist(cost, tail_mass=dist.tail_mass)
+        cost = np.maximum(np.arange(len(dist)), 10) - discount
+        cost[0] = 0
+        return dist.map_cost(cost)
 
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0,
                  up_pity: int = 0, first_ten_discount: bool = False) -> FiniteDist | list[FiniteDist]:

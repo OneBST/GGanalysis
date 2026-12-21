@@ -121,11 +121,10 @@ def charge_dual_collection(
                 nxt[3, second_pity] += nxt[2].sum()
             nxt[2] = 0.
         live = nxt
+    dist = FiniteDist(pmf)
     if ten_pull:
-        groups = pmf[1:].reshape(-1, batch)
-        groups[:, -1] = groups.sum(axis=1)
-        groups[:, :-1] = 0.
-    return FiniteDist(pmf)
+        return dist.map_cost(10 * ((np.arange(len(dist)) + 9) // 10))
+    return dist
 
 
 def charge_ten_pull_cost(dist: FiniteDist, mileage: int = 0) -> FiniteDist:
@@ -148,7 +147,7 @@ def charge_ten_pull_cost(dist: FiniteDist, mileage: int = 0) -> FiniteDist:
     before = mileage + 10*np.maximum(rounds-1, 0)
     tickets = np.searchsorted(milestones, before, side='right') - np.searchsorted(
         milestones, mileage, side='right')
-    return FiniteDist(np.bincount(10*(rounds-tickets), weights=dist.dist), tail_mass=dist.tail_mass)
+    return dist.map_cost(10 * (rounds - tickets))
 
 
 # 国服点数兑换：自然抽到 UP 不消耗点数，同期共享兑换。

@@ -61,12 +61,49 @@
   省略上限时，按第 k 次成功所需抽数在表外的期望占比确定长度，再生成一次概率表。
   保留完整期望和方差，用二项分布直接计算尾质量。
 
+.. _model_pull_budget:
+
+只计算预算内的概率
+--------------------------------------
+
+``calc_pull=B`` 包含第 B 抽。保底伯努利模型、双重保底伯努利模型和三种等概率集齐模型
+同时支持 ``calc_pull`` 与 ``multi_dist``。预算外未达标的概率保存在 ``tail_mass``，
+``exp``、``var`` 仍为完整花费的期望和方差。底层输入已经截断时只计算共同覆盖的部分。
+
+.. code-block:: python
+
+   from GGanalysis import PityBernoulliModel, PityCouponCollectorModel
+
+   # 每两抽出现一次高星，每次高星有一半概率是目标。
+   model = PityBernoulliModel([0, 0, 1], 0.5)
+   d = model(1, calc_pull=3)
+   assert len(d) == 4 and d.cdf[3] == 0.5 and d.tail_mass == 0.5
+   assert d.exp == 4 and d.var == 8
+
+   # 已有一种，一次求出到达各个总种数的分布。
+   collect = PityCouponCollectorModel([0, 0, 1], 4)
+   ds = collect(initial_types=1, target_types=3, multi_dist=True, calc_pull=6)
+   assert len(ds) == 4 and ds[1].exp == 0
+   assert ds[2].cdf[2] == 0.75
+   assert ds[3].cdf[4] == 0.375
+
+集齐列表下标为总种数，已达到的各档均为零花费。非等概率集合
+``GeneralCouponCollectorModel`` 可用 ``calc_pull`` 查询指定集合，保留完整期望；
+各物品的身份会影响概率，仍按目标集合单独查询。
+
+计算方式
+--------------------------------------
+
 对重置后各周期独立的模型，设首次条件分布为 ``c``，后续重置周期分布为 ``f``，获得 n 件的花费分布为
 ``c * f ** (n - 1)``。首次花费与后续周期独立，后续周期独立同分布。
 有跨次状态依赖时，见 :doc:`../start_using/stateful_models`。
 
-自动选长时，``e_error`` 用于期望等收敛检查，``max_dist_len`` 为倍增停止阈值，
-实际长度可能更长。截断结果的解释见 :doc:`basic_tools`。
+通常只需指定目标份数。已知预算时传入 ``calc_pull``，保底伯努利和等概率集齐模型
+会一次递推到指定抽次。省略预算时，单阶段筛选或查询所有阶段使用自动选长的定长递推。
+只求最终集齐分布时，多阶段使用生成函数 FFT。独立重复获取同一目标只求最终分布时使用卷积幂。
+
+``e_error`` 控制期望等收敛检查，``max_dist_len`` 是停止继续扩展的阈值，
+实际长度可能更长。算法细节见 :ref:`geometric_algorithms`，截断说明见 :doc:`basic_tools`。
 
 只求期望与方差
 --------------------------------------

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Iterable, Union
+from typing import Iterable, Iterator, Sequence, Union
+from itertools import groupby
 from typing import Callable as _Callable
 import numpy as np
 from collections import OrderedDict
@@ -12,6 +13,7 @@ __all__ = [
     'linear_p_increase', 'calc_expectation', 'calc_variance', 'dist_squeeze',
     'dist2cdf', 'cdf2dist', 'p2dist', 'dist2p', 'p2exp', 'p2var', 'pad_zero',
     'prob_a_greater_than_b', 'cut_dist', 'calc_item_num_dist',
+    'apply_fixed_rewards', 'apply_random_rewards',
     'independent_item_num_dist', 'calc_bernoulli_obtain', 'accurate_conv', 'FiniteDist',
 ]
 _SCIPY_EXPORTS = {
@@ -196,7 +198,8 @@ def dist_squeeze(dist: Union['FiniteDist', np.ndarray], squeeze_factor) -> 'Fini
     # 不足块部分单独求和
     if rem:
         out[-1] = float(tail[m_full * squeeze_factor:].sum())
-    return FiniteDist(out)
+    tail_mass = dist.tail_mass if isinstance(dist, FiniteDist) else None
+    return FiniteDist(out, tail_mass=tail_mass, trim_tail_zeros=not tail_mass)
 
 def dist2cdf(dist: Union[np.ndarray, 'FiniteDist']) -> np.ndarray:
     '''
@@ -292,6 +295,160 @@ def _cost_prefix(dist: 'FiniteDist', length: int) -> 'FiniteDist':
                       exp=dist.exp, var=dist.var)
 
 
+def apply_fixed_rewards(
+    dists: list[FiniteDist], positions: Iterable[int], *, finite_count: int | None = None,
+) -> list[FiniteDist]:
+    """在指定抽次各赠送一份目标，返回计入赠送后的逐份花费分布。
+
+    Parameters
+    ----------
+    dists
+        从第 0 份开始的自然获取分布，通常由模型的 multi_dist=True 得到。
+        第 0 份为 FiniteDist.delta(0)。各份等待时间可以相关。
+    positions
+        从当前进度起的新增抽数，按非递减顺序排列。0 表示立即领取，
+        相同位置重复出现表示同抽赠送多份。允许只赠送一次或不赠送。
+    finite_count
+        前几份具有已知自然上限。默认根据各分布的概率质量和 tail_mass 判断。
+        无自然上限且没有记录尾质量时传 0。
+
+    Returns
+    -------
+    list[FiniteDist]
+        第 k 项为累计得到至少 k 份时的花费分布。奖励在发放当抽计入，
+        不改变后续抽取。遇到截断时只返回连续可计算的部分，保留尾质量。
+    """
+    one = FiniteDist.delta(1)
+    return apply_random_rewards(dists, ((t, one) for t in positions), finite_count=finite_count)
+
+
+def apply_random_rewards(
+    dists: list[FiniteDist], rewards: Iterable[tuple[int, FiniteDist]], *,
+    finite_count: int | None = None,
+) -> list[FiniteDist]:
+    """叠加在固定抽次发放、数量随机的独立奖励。
+
+    Parameters
+    ----------
+    dists, finite_count
+        与 apply_fixed_rewards 相同。输入也可以是已计入固定赠送的逐份分布。
+    rewards
+        按抽数非递减排列的 (发放抽数, 赠送数量分布)。第 r 项概率表示送 r 份，
+        各档数量分布须完整、相互独立且独立于原抽取过程。允许同抽发放多档。
+        赠送不推进保底，也不改变后续抽取规则。
+
+    Returns
+    -------
+    list[FiniteDist]
+        下标为目标份数，索引 0 对应零花费。奖励从发放当抽起生效。
+        部分分布截断时，以各非零概率分支共同覆盖的范围为准。
+    """
+    n = len(dists) - 1
+    if n <= 0:
+        return list(dists)
+    stages = list(_reward_stages(rewards, n))
+    if not stages:
+        return list(dists)
+
+    if finite_count is None:
+        finite_count = n
+    complete = [i <= finite_count and not d.tail_mass and abs(d.p_sum - 1) <= 1e-12
+                for i, d in enumerate(dists)]
+    # remaining[i][t] 为自然获得 i 份至少需要 t 抽的概率。反向累加保留微小尾概率。
+    remaining = []
+    for d, full in zip(dists, complete):
+        tail = d.tail_mass if d.tail_mass is not None else (0. if full else max(0., 1. - d.p_sum))
+        remaining.append(np.r_[np.cumsum(d.dist[::-1])[::-1] + tail, tail])
+
+    def crossed(old: int, new: int, t: int) -> float:
+        """第 t 抽前自然获得的份数在 [new, old) 内，凭这次赠送达标。"""
+        if t >= len(dists[new]) and complete[new]:
+            return remaining[old][min(t, len(dists[old]))]
+        if t >= len(dists[old]) and complete[old]:
+            return 0.
+        if dists[old].cdf[t-1] < .5:
+            return dists[new].cdf[t-1] - dists[old].cdf[t-1]
+        return remaining[old][t] - remaining[new][t]
+
+    result = [FiniteDist.delta(0)]
+    for k in range(1, n + 1):
+        parts = []
+        for start, stop, counts, moves in stages:
+            # 获赠 j 份的分支只需自然获得 k-j 份。所有分支都须有可用的概率表。
+            branches = [(max(0, k-j), p) for j, p in counts.items()]
+            cuts = [len(dists[i]) for i, _ in branches if not complete[i]]
+            limit = min(cuts) if cuts else max(start + 1, max(len(dists[i]) for i, _ in branches))
+            end = limit if stop is None else min(limit, stop)
+            if end <= start:
+                break
+
+            # 同档内直接混合概率列。换档当抽补上仅靠此次赠送跨过目标的概率。
+            mass = np.zeros(end - start)
+            tail = 0.
+            for i, p in branches:
+                segment = dists[i].dist[start:end]
+                mass[:len(segment)] += p * segment
+                tail += p * remaining[i][min(end, len(dists[i]))]
+            if start:
+                for old, new, p in moves:
+                    if old < k:
+                        mass[0] += p * crossed(k-old, max(0, k-new), start)
+            parts.append(mass)
+            reached = not cuts and end == limit
+            if reached or end != stop:
+                break
+
+        values = np.concatenate(parts)
+        if reached:
+            values = np.trim_zeros(values, 'b')
+        cdf = np.cumsum(values)
+        if reached and abs(cdf[-1] - 1.) <= 1e-12:
+            cdf[-1] = 1.
+        result.append(FiniteDist(values, tail_mass=0. if reached else (tail or None),
+                                 cdf=cdf, trim_tail_zeros=False))
+    return result
+
+
+def _reward_stages(
+    rewards: Iterable[tuple[int, FiniteDist]], n: int,
+) -> Iterator[tuple[int, int | None, dict[int, float], list[tuple[int, int, float]]]]:
+    """按发放时点分段，记录各档累计赠送数量分布及换档时的份数变化。"""
+    start = 0
+    counts = {0: 1.}
+    moves = []
+    for pull, group in groupby(rewards, key=lambda event: event[0]):
+        if pull < start:
+            raise ValueError('发放抽数须非负且按非递减顺序排列')
+        # 同抽一次结算，避免依赖本次发放过程中间份数的概率表。
+        grant = np.array([1.])
+        for _, reward in group:
+            if reward.tail_mass or abs(reward.p_sum - 1) > 1e-12:
+                raise ValueError('赠送数量分布须完整')
+            grant = np.convolve(grant, reward.dist) if len(grant) > 1 else reward.dist
+            if len(grant) > n + 1:
+                grant = np.r_[grant[:n], grant[n:].sum()]
+        if len(grant) == 1:
+            continue
+        if pull > start:
+            yield start, pull, counts, moves
+            moves = []
+        start = pull
+        updated = {}
+        # 累计获赠达到 n 份后无需区分更多份数。
+        outcomes = [(r, p) for r, p in enumerate(grant) if p]
+        for old, weight in counts.items():
+            for r, p in outcomes:
+                new = min(n, old + r)
+                updated[new] = updated.get(new, 0.) + weight * p
+                if new > old:
+                    moves.append((old, new, weight * p))
+        counts = updated
+        if len(counts) == 1 and n in counts:
+            break
+    if start or moves:
+        yield start, None, counts, moves
+
+
 def calc_item_num_dist(dist_list: list['FiniteDist'], pull) -> 'FiniteDist':
     '''
     根据的获得 0-k 个道具所需抽数分布列表计算使用 pull 抽时获得道具数量分布（第k个位置表达的是≥k的概率）
@@ -365,24 +522,115 @@ def calc_bernoulli_obtain(dist: 'FiniteDist', p: float, e_error = 1e-8, max_dist
     - ``dist`` : 输入道具分布
     - ``p`` : 获取另一种道具概率
     - ``e_error`` : 容许期望误差比例
-    - ``max_dist_len`` : FFT 倍增停止阈值，未收敛时用递推返回截断前缀
+    - ``max_dist_len`` : 自动选长的倍增停止阈值，超出时保留尾质量
     '''
     return _geometric_sum(dist, dist, [p], e_error, max_dist_len)
 
 
-def _geometric_sum(full: 'FiniteDist', first: 'FiniteDist', probabilities: list[float],
-                   tolerance: float, max_len: int) -> 'FiniteDist':
-    """依次等待各阶段成功。每次失败重试和进入下一阶段均使用完整周期。"""
+def _geometric_prefixes(
+    full: FiniteDist, first: FiniteDist, probabilities: Sequence[float], max_pull: int,
+    multi_dist: bool = False, *, initial: FiniteDist | None = None,
+) -> FiniteDist | list[FiniteDist]:
+    """定长递推到 max_pull（含）。第 0 项是独立起始花费，默认零抽。
+
+    仅首个阶段的首次等待使用 first，失败重试和后续阶段均从 full 重置。
+    底层已截断时，只计算共同覆盖的前缀。
+    """
+    if max_pull < 0:
+        raise ValueError('calc_pull 不能为负')
+    if initial is None:
+        initial = FiniteDist.delta(0)
+    if len(probabilities) == 0:
+        return [initial] if multi_dist else initial
+
+    length = min([max_pull + 1] + [len(d) for d in (full, first, initial) if d.tail_mass])
+
+    def outside(d: FiniteDist) -> float:
+        return float(d.dist[length:].sum()) + (d.tail_mass or 0.)
+
+    mass = pad_zero(initial.dist[:length], length)
+    mean, var, tail = initial.exp, initial.var, outside(initial)
+    retry = full.dist[:length]
+    retry_tail = outside(full)
+    lfilter = _load_scipy('lfilter')
+    result = [initial]
+    for i, p in enumerate(probabilities):
+        # 生成函数 p F / (1 - (1-p) G)。每个阶段只递推一次。
+        start = first if i == 0 else full
+        b = p * start.dist[:length]
+        a = -(1 - p) * retry
+        # 免费命中概率接近 1 时，避免 1 - (1-p) 相减损失有效数字。
+        a[0] = p + (1 - p) * (1 - retry[0])
+        order = max(len(a), len(b)) - 1
+        previous = mass
+        if order:
+            mass, state = lfilter(b, a, previous, zi=np.zeros(order))
+            # lfilter 将 a[0] 归一到 1。终态给出已进入本阶段但尚未结算的质量。
+            tail += state.sum() * a[0] / p
+        else:
+            mass = previous * (b[0] / a[0])
+
+        # 加回底层表外的等待。仅尾部较大时用补集，避免丢失极小尾概率。
+        repeats = (1 - p) / p
+        missing = outside(first) if i == 0 else retry_tail
+        if missing:
+            tail += missing * previous.sum()
+        if retry_tail:
+            tail += repeats * retry_tail * mass.sum()
+        if tail > .5:
+            tail = 1. - float(mass.sum())
+
+        mean += start.exp
+        var += start.var
+        if repeats:
+            mean += repeats * full.exp
+            var += repeats * (full.var + full.exp**2 / p)
+        if multi_dist or i == len(probabilities) - 1:
+            result.append(FiniteDist(mass, trim_tail_zeros=False, exp=mean, var=var,
+                                     tail_mass=tail, metadata={'method': 'recurrence'}))
+    return result if multi_dist else result[-1]
+
+
+def _geometric_recurrence(
+    full: FiniteDist, first: FiniteDist, probabilities: Sequence[float],
+    mean: float, variance: float, tail_tol: float, *, multi_dist: bool = False,
+    min_pull: int = 0, max_len: int | float = np.inf,
+) -> FiniteDist | list[FiniteDist]:
+    """用指数尾估计初始长度，仅在实际尾质量超标时扩大重算。输入等待表须完整。"""
+    estimate = mean - np.sqrt(variance) * np.log(max(tail_tol, np.finfo(float).tiny))
+    length = max(len(first), len(full), min_pull + 1, int(min(np.ceil(estimate), max_len + 1)))
+    while True:
+        result = _geometric_prefixes(full, first, probabilities, length - 1, multi_dist)
+        last = result[-1] if multi_dist else result
+        if last.tail_mass <= tail_tol or length > max_len:
+            return result
+        length *= 2
+
+
+def _geometric_sum(full: FiniteDist, first: FiniteDist, probabilities: list[float],
+                   tolerance: float, max_len: int, *, multi_dist: bool = False) -> FiniteDist | list[FiniteDist]:
+    """单阶段或需要中间结果时逐阶段递推，多阶段只求最终分布时计算生成函数乘积。"""
     if not probabilities:
-        return FiniteDist.delta(0)
+        zero = FiniteDist.delta(0)
+        return [zero] if multi_dist else zero
     if probabilities == [1]:
-        return first
+        return [FiniteDist.delta(0), first] if multi_dist else first
+
+    limits = [len(d) for d in (full, first) if d.tail_mass]
+    if limits:
+        return _geometric_prefixes(full, first, probabilities, min(limits) - 1, multi_dist)
     repeats = sum(1/p for p in probabilities) - 1
     mean = first.exp + repeats * full.exp
     variance = (first.var + repeats * full.var
                 + sum((1-p)/p**2 for p in probabilities) * full.exp**2)
-    next_fast_len = _load_scipy('next_fast_len')
-    rfft = _load_scipy('rfft')
+    if not np.isfinite(mean + variance):
+        raise ValueError('需要完整的等待分布或已知的截断尾质量')
+    if multi_dist or len(probabilities) == 1:
+        # 柯西不等式给出表外期望上界 sqrt(E[T²] * tail)。
+        tail_tol = min(np.finfo(float).eps, (tolerance * max(1., mean))**2 / max(1., mean**2 + variance))
+        return _geometric_recurrence(full, first, probabilities, mean, variance, tail_tol,
+                                     multi_dist=multi_dist, max_len=max_len)
+
     # C F^(阶段数-1) ∏ p/(1-(1-p)F)，即使 F 恰为零也无需做除法消去 F。
     def product(f, c):
         result = c * f**(len(probabilities)-1)
@@ -391,46 +639,31 @@ def _geometric_sum(full: 'FiniteDist', first: 'FiniteDist', probabilities: list[
                 result *= p / (1 - (1-p)*f)
         return result
 
-    # 截断输入只能保证表内前缀正确。用因果递推，避免未知尾部混回前缀。
-    limits = [len(d) for d in (full, first) if d.tail_mass]
-    if limits:
-        length = min(limits)
-    elif not np.isfinite(mean + variance):
-        raise ValueError('需要完整的等待分布或已知的截断尾质量')
-    else:
-        length = max(int(mean + 10*np.sqrt(variance)), len(full), len(first), 2)
-        previous = None
-        zero = product(full[0], first[0])
-        while True:
-            length = next_fast_len(length, real=True)
-            spectrum = product(rfft(full.dist, n=length), rfft(first.dist, n=length))
-            values = _irfft_probability(spectrum, length)
-            # 只移除不可能位置的混叠噪声，免费命中有真实的零花费质量。
-            if not zero:
-                minimum = int(np.argmax(first.dist != 0))
-                minimum += (len(probabilities)-1) * int(np.argmax(full.dist != 0))
-                values[:minimum] = 0.
-            values[0] = zero
-            converged, errors = _fft_probability_converged(
-                values, previous, mean, 1.0, tolerance)
-            if converged:
-                return FiniteDist(values, exp=mean, var=variance,
-                                  metadata={'method': 'fft', 'errors': errors})
-            if length > max_len:
-                break
-            previous = values
-            length *= 2
-
-    # 超出 FFT 搜索上限时，用同一生成函数的分母递推截断前缀。
-    lfilter = _load_scipy('lfilter')
-    values = pad_zero(first.dist[:length], length)
-    for i, p in enumerate(probabilities):
-        denominator = -(1-p) * full.dist[:length]
-        denominator[0] += 1
-        numerator = np.array([p]) if i == 0 else p * full.dist[:length]
-        values = lfilter(numerator, denominator, values)
-    return FiniteDist(values, exp=mean, var=variance, trim_tail_zeros=False,
-                      tail_mass=max(0., 1-float(values.sum())), metadata={'method': 'recurrence'})
+    length = max(int(mean + 10*np.sqrt(variance)), len(full), len(first), 2)
+    next_fast_len = _load_scipy('next_fast_len')
+    rfft = _load_scipy('rfft')
+    previous = None
+    zero = product(full[0], first[0])
+    while True:
+        length = next_fast_len(length, real=True)
+        spectrum = product(rfft(full.dist, n=length), rfft(first.dist, n=length))
+        values = _irfft_probability(spectrum, length)
+        # 只移除不可能位置的混叠噪声，免费命中有真实的零花费质量。
+        if not zero:
+            minimum = int(np.argmax(first.dist != 0))
+            minimum += (len(probabilities)-1) * int(np.argmax(full.dist != 0))
+            values[:minimum] = 0.
+        values[0] = zero
+        converged, errors = _fft_probability_converged(
+            values, previous, mean, 1.0, tolerance)
+        if converged:
+            return FiniteDist(values, exp=mean, var=variance,
+                              metadata={'method': 'fft', 'errors': errors})
+        if length > max_len:
+            break
+        previous = values
+        length *= 2
+    return _geometric_prefixes(full, first, probabilities, length - 1)
 
 
 def accurate_conv(dist_a: 'FiniteDist', dist_b: 'FiniteDist') -> 'FiniteDist':
@@ -832,6 +1065,16 @@ class FiniteDist:
     def quantile_point(self, quantile_p):
         '''返回分位点位置'''
         return np.searchsorted(self.cdf, quantile_p, side='left')
+
+    def map_cost(self, costs: Sequence[int] | np.ndarray) -> 'FiniteDist':
+        """按累计花费表换算分布，返回以新花费为下标的 FiniteDist。
+
+        costs[t] 是原花费为 t 时实际支付的非负整数，须覆盖从 0 到分布末项。
+        多个位置对应同一花费时合并概率。只换算已计算的部分，未计算的质量
+        仍记入 tail_mass。适用于给定 t 即可确定花费的情况。
+        """
+        mass = np.bincount(costs[:len(self)], weights=self.__dist)
+        return FiniteDist(mass, tail_mass=self.tail_mass, trim_tail_zeros=not self.tail_mass)
 
     def normalized(self) -> 'FiniteDist':
         '''返回分布进行归一化后的结果'''

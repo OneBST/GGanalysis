@@ -22,7 +22,7 @@ def plot_blind_box(version: str = "1.1", target: int = 0, *,
     means = model.expectations(target)
     dist = model(target)
     pulls = np.flatnonzero(dist.dist)
-    costs = np.r_[0, np.cumsum(model.costs["annulith"])][pulls]
+    costs = model._cumulative_costs("annulith", 0)[pulls]
     description = (
         f"目标为{BLIND_BOX_CONFIGS[version]['prizes'][target]}，从完整奖池开始\n"
         f"加权不放回，平均开 {means['pull']:.2f} 次，最多 {model.total} 次\n"

@@ -32,11 +32,10 @@ def draw_figures(save_path: str | Path = "figure", dpi: int = 300) -> None:
             mark_func=gf2_character,
             is_finite=True),
         plot(
-            GF2.up_common_specific_character.joint(item_num=7, multi_dist=True),
+            GF2.up_common_specific_character.joint(item_num=7, multi_dist=True, max_steps=1200, tail_tol=0),
             title='少前2追放特定UP标准人形抽取概率',
             item_name='特定UP标准人形',
             text_head='零垫抽起算，精英优先，标准保底顺延\n两名UP人形各占标准物品的12.5%',
-            max_pull=1200,
             mark_func=gf2_character,
             line_colors=cm.Purples(np.linspace(0.5, 0.9, 7+1)),
             is_finite=False),
@@ -50,11 +49,10 @@ def draw_figures(save_path: str | Path = "figure", dpi: int = 300) -> None:
             line_colors=cm.Reds(np.linspace(0.5, 0.9, 6+1)),
             is_finite=True),
         plot(
-            GF2.up_common_specific_weapon.joint(item_num=6, multi_dist=True),
+            GF2.up_common_specific_weapon.joint(item_num=6, multi_dist=True, max_steps=500, tail_tol=0),
             title='少前2追放特定UP标准武器抽取概率',
             item_name='特定UP标准武器',
             text_head='零垫抽起算，精英优先，标准保底顺延\n三把UP武器各占标准物品的25%',
-            max_pull=500,
             mark_func=gf2_weapon,
             is_finite=False),
     ):

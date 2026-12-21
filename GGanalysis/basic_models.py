@@ -1,6 +1,8 @@
 import numpy as np
 from scipy.stats import binom
-from GGanalysis.distribution_1d import FiniteDist, _cost_prefix, cdf2dist
+from GGanalysis.distribution_1d import (
+    FiniteDist, _cost_prefix, _geometric_prefixes, _geometric_sum, cdf2dist,
+)
 from GGanalysis.gacha_layers import BernoulliLayer, CouponCollectorLayer, GachaLayer, PityLayer, _sum_moments
 from GGanalysis.markov.coupon_collection import GeneralCouponCollection
 from typing import Any, Union
@@ -105,11 +107,17 @@ class CommonGachaModel(GachaModel):
         """单目标只需末层的条件分布，中间层仍须提供完整重置周期。"""
         if parameter_list is None:
             parameter_list = self._build_parameter_list()
+        pair = self._before_last(parameter_list)
+        last = self.layers[-1]
+        if first_only:
+            return None, last._forward(pair, False, **parameter_list[-1])
+        return last(pair, **parameter_list[-1])
+
+    def _before_last(self, params: list[dict]) -> tuple[FiniteDist, FiniteDist] | None:
+        """生成最外层筛选或集齐之前的完整周期和首个条件周期。"""
         pair = None
-        for i, (layer, params) in enumerate(zip(self.layers, parameter_list, strict=True)):
-            if first_only and i == len(self.layers)-1:
-                return None, layer._forward(pair, False, **params)
-            pair = layer(pair, **params)
+        for layer, kwargs in zip(self.layers[:-1], params[:-1], strict=True):
+            pair = layer(pair, **kwargs)
         return pair
 
     def _layer_moments(self, item_num: int, **conditions) -> tuple[float, float]:
@@ -141,6 +149,29 @@ class _IIDModel(CommonGachaModel):
 
 
 class _CollectionModel(CommonGachaModel):
+    def _collect(self, initial_types: int, target_types: int | None, multi_dist: bool,
+                 calc_pull: int | None, **progress: int) -> FiniteDist | list[FiniteDist]:
+        layer = self.layers[-1]
+        target = layer.types if target_types is None else target_types
+        stages = layer._stages(initial_types, target)
+        if not stages:
+            return [FiniteDist.delta(0) for _ in range(target + 1)] if multi_dist else FiniteDist.delta(0)
+        params = self._build_parameter_list(initial_types=initial_types, target_types=target, **progress)
+        pair = self._before_last(params)
+        if pair is None:
+            full = first = FiniteDist.delta(1)
+        else:
+            full, first = pair
+        if calc_pull is None:
+            result = _geometric_sum(full, first, stages, layer.e_error, layer.max_dist_len,
+                                    multi_dist=multi_dist)
+        else:
+            result = _geometric_prefixes(full, first, stages, calc_pull, multi_dist)
+        if multi_dist:
+            # 列表按总种数索引，已经拥有的各档都不需要再抽。
+            return [FiniteDist.delta(0) for _ in range(initial_types)] + result
+        return result
+
     def moments(self, initial_types: int = 0, **conditions) -> tuple[float, float]:
         """返回集齐一次的 (期望, 方差)，无需计算分布。
 
@@ -176,9 +207,7 @@ class BernoulliGachaModel(GachaModel):
         pmf = np.zeros(limit + 1)
         pmf[1:] = self.p * binom.pmf(item_num - 1, np.arange(limit), self.p)
         tail = float(binom.cdf(item_num - 1, limit, self.p))
-        if calc_pull is not None:
-            return FiniteDist(pmf, trim_tail_zeros=False, tail_mass=tail)
-        return FiniteDist(pmf, exp=mean, var=var, tail_mass=tail)
+        return FiniteDist(pmf, exp=mean, var=var, tail_mass=tail, trim_tail_zeros=calc_pull is None)
 
 
 class CouponCollectorModel(_CollectionModel):
@@ -187,8 +216,10 @@ class CouponCollectorModel(_CollectionModel):
         super().__init__()
         self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
     
-    def __call__(self, initial_types: int = 0, target_types: int = None) -> Union[FiniteDist, list]:
-        return super().__call__(1, False, initial_types, target_types)
+    def __call__(self, initial_types: int = 0, target_types: int | None = None,
+                 *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
+        """求达到目标总种数的花费。multi_dist 按总种数返回列表，calc_pull 限制到指定抽次（含）。"""
+        return self._collect(initial_types, target_types, multi_dist, calc_pull)
 
     def _build_parameter_list(self, initial_types: int = 0, target_types: int = None) -> list[dict]:
         return [{'initial_types': initial_types, 'target_types': target_types}]
@@ -200,8 +231,11 @@ class PityCouponCollectorModel(_CollectionModel):
         self.layers.append(PityLayer(pity_p))
         self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
     
-    def __call__(self, initial_types: int = 0, item_pity = 0, target_types: int = None) -> Union[FiniteDist, list]:
-        return super().__call__(1, False, item_pity, initial_types, target_types)
+    def __call__(self, initial_types: int = 0, item_pity = 0, target_types: int | None = None,
+                 *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
+        """求达到目标总种数的花费。multi_dist 按总种数返回列表，calc_pull 限制到指定抽次（含）。"""
+        return self._collect(initial_types, target_types, multi_dist, calc_pull,
+                             item_pity=item_pity)
 
     def _build_parameter_list(self, item_pity: int = 0, initial_types: int = 0, target_types: int = None) -> list[dict]:
         return [
@@ -217,8 +251,11 @@ class DualPityCouponCollectorModel(_CollectionModel):
         self.layers.append(PityLayer(pity_p2))
         self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
     
-    def __call__(self, initial_types: int = 0, item_pity = 0, up_pity: int = 0, target_types: int = None) -> Union[FiniteDist, list]:
-        return super().__call__(1, False, item_pity, up_pity, initial_types, target_types)
+    def __call__(self, initial_types: int = 0, item_pity = 0, up_pity: int = 0, target_types: int | None = None,
+                 *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
+        """求达到目标总种数的花费。multi_dist 按总种数返回列表，calc_pull 限制到指定抽次（含）。"""
+        return self._collect(initial_types, target_types, multi_dist, calc_pull,
+                             item_pity=item_pity, up_pity=up_pity)
 
     def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0, initial_types: int = 0, target_types: int = None) -> list[dict]:
         return [
@@ -235,8 +272,9 @@ class GeneralCouponCollectorModel(GachaModel):
         self.max_dist_len = max_dist_len
         self.model = GeneralCouponCollection(p_list, item_name)
 
-    def __call__(self, init_item: list=None, target_item: list=None) -> FiniteDist:
-        # 输入处理
+    def __call__(self, init_item: list | None = None, target_item: list | None = None, *,
+                 calc_pull: int | None = None) -> FiniteDist:
+        """指定已有物品与目标集合。calc_pull 限定逐抽递推的预算，保留完整期望。"""
         if init_item is None:
             init_state = self.model.default_init_state
         else:
@@ -248,6 +286,12 @@ class GeneralCouponCollectorModel(GachaModel):
         output_E = self.model.get_expectation(init_state, target_state)
         if output_E == 0:
             return FiniteDist([1], exp=0, tail_mass=0)
+        if calc_pull is not None:
+            if calc_pull < 0:
+                raise ValueError('calc_pull 不能为负')
+            cdf = self.model.get_collection_p(calc_pull, init_state, target_state)
+            return FiniteDist(np.diff(cdf, prepend=0.), cdf=cdf, exp=output_E,
+                              tail_mass=max(0., 1. - cdf[-1]), trim_tail_zeros=False)
         cdf_iterator = self.model.iter_collection_p(init_state, target_state)
         cdf = [next(cdf_iterator)]
         partial_E = 0.0
@@ -294,20 +338,43 @@ class DualPityModel(_IIDModel):
     def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0) -> list[dict]:
         return [{'item_pity': item_pity}, {'item_pity': up_pity}]
 
-class PityBernoulliModel(_IIDModel):
+class _BernoulliFilterModel(_IIDModel):
+    """最后一层按固定概率筛选，之前的保底层合成首次与重置等待。"""
+
+    def _filtered(self, item_num: int, multi_dist: bool, calc_pull: int | None,
+                  **progress: int) -> FiniteDist | list[FiniteDist]:
+        if item_num == 0:
+            return FiniteDist.delta(0)
+        if calc_pull is None and item_num > 1 and not multi_dist:
+            # 完整分布只求最后一份时，沿用独立周期的卷积幂。
+            return super().__call__(item_num, multi_dist, **progress)
+        full, first = self._before_last(self._build_parameter_list(**progress))
+        layer = self.layers[-1]
+        if calc_pull is None:
+            return _geometric_sum(full, first, [layer.p] * item_num, layer.e_error, layer.max_dist_len,
+                                  multi_dist=multi_dist)
+        if not multi_dist and 0 <= calc_pull < item_num and not full[0] and not first[0]:
+            mean, var = self._layer_moments(item_num, **progress)
+            return FiniteDist(np.zeros(calc_pull + 1), trim_tail_zeros=False, tail_mass=1., exp=mean, var=var)
+        return _geometric_prefixes(full, first, [layer.p] * item_num, calc_pull, multi_dist)
+
+
+class PityBernoulliModel(_BernoulliFilterModel):
     '''保底伯努利抽卡类'''
     def __init__(self, pity_p, p, e_error = 1e-8, max_dist_len=1e5) -> None:
         super().__init__()
         self.layers.append(PityLayer(pity_p))
         self.layers.append(BernoulliLayer(p, e_error, max_dist_len))
 
-    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity=0) -> Union[FiniteDist, list]:
-        return super().__call__(item_num, multi_dist, item_pity)
+    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0, *,
+                 calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
+        """返回指定份数的花费分布。calc_pull 限制到指定抽次（含），保留完整矩与尾质量。"""
+        return self._filtered(item_num, multi_dist, calc_pull, item_pity=item_pity)
 
     def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
         return [{'item_pity': item_pity}, {}]
 
-class DualPityBernoulliModel(_IIDModel):
+class DualPityBernoulliModel(_BernoulliFilterModel):
     '''双重保底伯努利类'''
     def __init__(self, pity_p1, pity_p2, p, e_error = 1e-8, max_dist_len=1e5) -> None:
         super().__init__()
@@ -315,8 +382,10 @@ class DualPityBernoulliModel(_IIDModel):
         self.layers.append(PityLayer(pity_p2))
         self.layers.append(BernoulliLayer(p, e_error, max_dist_len))
     
-    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity = 0, up_pity = 0) -> Union[FiniteDist, list]:
-        return super().__call__(item_num, multi_dist, item_pity, up_pity)
+    def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0,
+                 up_pity: int = 0, *, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
+        """返回指定份数的花费分布。calc_pull 限制到指定抽次（含），两层进度只影响首轮。"""
+        return self._filtered(item_num, multi_dist, calc_pull, item_pity=item_pity, up_pity=up_pity)
 
     def _build_parameter_list(self, item_pity: int = 0, up_pity: int = 0) -> list[dict]:
         return [{'item_pity': item_pity}, {'item_pity': up_pity}, {}]

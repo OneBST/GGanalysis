@@ -36,7 +36,9 @@
                    item_name="UP 角色", mark_func=lambda n: f"{n-1}命")
     plt.show()
 
-``max_pull`` 包含指定的最后一抽。无固定上限时传 ``is_finite=False``。
+支持 :ref:`model_pull_budget` 的模型可直接传入 ``calc_pull``，绘图时默认显示到计算末项。
+联合模型用 ``joint(max_steps=600, tail_tol=0)`` 精算前 600 抽，保留完整期望。
+绘图参数 ``max_pull`` 只限制显示范围，包含指定的最后一抽。无固定上限时传 ``is_finite=False``。
 仅首份有硬保底的多目标图传 ``finite_count=1``。圆点表示已到上限，三角表示曲线仍有后续。
 
 保存与批量出图

@@ -129,7 +129,7 @@ def draw_figures(save_path: str | Path = 'figure', dpi: int = 220) -> None:
         (4, BA.up_3star, '三星', BA.EXCHANGE_PULL, 850, plt.cm.YlOrBr),
         (15, BA.up_2star, '二星', None, 950, plt.cm.GnBu),
     ]:
-        dists = [FiniteDist.delta(0)] + [model(i) for i in range(1, count+1)]
+        dists = [FiniteDist.delta(0)] + [model(i, calc_pull=limit) for i in range(1, count+1)]
         plot = QuantileFunction(
             dists, title=f'蔚蓝档案国服获取 UP {name}学生概率', item_name=f'UP {name}学生',
             text_head=f'指定学生的自然招募概率 {model.p:.1%}', mark_func=BA_character,

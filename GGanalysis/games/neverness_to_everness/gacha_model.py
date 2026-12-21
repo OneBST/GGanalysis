@@ -178,8 +178,9 @@ class NTEWeaponUPModel(PityBernoulliModel):
         super().__init__(PITY_WEAPON_5STAR, WEAPON_UP_GIVEN_5STAR)
 
     def _first_dist(self, item_pity: int = 0, up_pity: int = 0) -> FiniteDist:
-        base = super().__call__(item_pity=item_pity)
-        return _guaranteed_by(base, WEAPON_UP_PITY - up_pity)
+        cap = WEAPON_UP_PITY - up_pity
+        base = super().__call__(item_pity=item_pity, calc_pull=cap - 1)
+        return _guaranteed_by(base, cap)
 
     def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0) -> tuple[float, float]:
         """返回给定 S 和 UP 水位时，获得 item_num 件 UP 的 (平均件数, 方差)。

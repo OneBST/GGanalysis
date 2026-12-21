@@ -53,8 +53,7 @@ def charge_mixed_cost(item_pity: int = 0, *, mileage: int = 0, tickets: int = 0)
     if mileage < 0 or tickets < 0:
         raise ValueError("里程和券数不能为负")
     dist = up_3star_charge(item_pity=item_pity)
-    cost = _paid_schedule(mileage, tickets, False)
-    return FiniteDist(np.bincount(cost[:len(dist)], weights=dist.dist))
+    return dist.map_cost(_paid_schedule(mileage, tickets, False))
 
 
 @lru_cache(maxsize=24)

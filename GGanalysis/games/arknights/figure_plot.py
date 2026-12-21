@@ -52,8 +52,8 @@ def plot_dual_collection(ax: Axes | None = None) -> plt.Figure:
 @plot_style
 def plot_limited(axes: tuple[Axes, Axes] | None = None) -> plt.Figure:
     """赠送与兑换的跳变直接画阶梯 CDF，曲线中已含全部奖励。"""
-    data = AK.limited_up_6star_with_rewards(6, multi_dist=True)
     draw = np.arange(601)
+    data = AK.limited_up_6star_with_rewards(6, multi_dist=True, max_pulls=draw[-1])
     fig, (left, right) = plot_pair(axes, (12, 5.6), horizontal=True, sharey=True)
     if axes is None:
         fig.subplots_adjust(left=.07, right=.975, top=.78, bottom=.14, wspace=.10)
@@ -71,12 +71,12 @@ def plot_limited(axes: tuple[Axes, Axes] | None = None) -> plt.Figure:
     left.set_title('至少获得指定份数', loc='left', weight='bold', pad=10)
     right.set_title('获得六份满潜，三种规则对比', loc='left', weight='bold', pad=10)
     for k, (d, color) in enumerate(zip(data[1:], plt.cm.viridis(np.linspace(.08, .84, 6))), 1):
-        left.step(draw, d.cdf[np.minimum(draw, len(d)-1)], where='post', lw=2, color=color, label=f'{k} 份')
+        left.step(draw, d.cdf[draw], where='post', lw=2, color=color, label=f'{k} 份')
     left.legend(loc='lower right', ncol=3, frameon=False, fontsize=10)
     for d, text, color in [
         (data[6], '赠送和兑换', '#006f6a'),
-        (AK.limited_up_6star_with_rewards(6, gift=False), '仅兑换', '#c26513'),
-        (AK.limited_up_6star(6), '仅自然抽取', '#616b8c'),
+        (AK.limited_up_6star_with_rewards(6, gift=False, max_pulls=draw[-1]), '仅兑换', '#c26513'),
+        (AK.limited_up_6star(6, calc_pull=draw[-1]), '仅自然抽取', '#616b8c'),
     ]:
         right.step(draw, d.cdf[draw], where='post', lw=2.4, color=color,
                    label=f'{text}    {d.cdf[300]:.2%}')
@@ -93,10 +93,10 @@ def draw_figures(save_path: str | Path = 'figure', dpi: int = 300) -> None:
     _quantiles(AK.single_up_6star(6, True), '明日方舟限时标准单 UP',
                '连续 150 抽未中后，下个六星为目标\n每期一次，首份最多 249 抽',
                1000, 'GnBu', folder, dpi, finite_count=1)
-    _quantiles(AK.new_dual_up_specific_6star(6, True), '明日方舟常驻双 UP 指定干员',
+    _quantiles(AK.new_dual_up_specific_6star(6, True, max_pulls=2200), '明日方舟常驻双 UP 指定干员',
                '标准和中坚选调，累计 150 和 300 抽\n两档各一次，首份最多 399 抽',
                2200, 'PuRd', folder, dpi, finite_count=1)
-    _quantiles(AK.limited_up_6star(6, True), '明日方舟当期限定自然抽取',
+    _quantiles(AK.limited_up_6star(6, True, calc_pull=1400), '明日方舟当期限定自然抽取',
                '当期限定占六星的 35%\n不计赠送和契约兑换',
                1400, 'YlOrBr', folder, dpi)
     export_figure(plot_dual_collection(), folder, '明日方舟常驻双 UP 同时获取两人', dpi,

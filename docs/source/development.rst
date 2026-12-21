@@ -93,6 +93,14 @@ Markov 的整体结构、构造入口和选型路线见 :doc:`reference_manual/m
 * **获得目标后仍保留影响未来的状态**：使用 ``StateDist`` 与 ``StateKernel``
   衔接阶段。可通过 ``markov/hit_process.py`` 构建命中过程和周期核。
   不能先丢掉结束状态，再对单次边缘花费分布做卷积幂。
+* **只查询预算内的概率**：伯努利筛选与等概率集齐模型使用 ``calc_pull``。
+  ``distribution_1d._geometric_prefixes`` 逐阶段递推并保留预算外质量。
+  ``initial`` 可传入已单独结算的首份花费，后续阶段须在完整重置后开始。
+  自动选长使用 ``_geometric_sum``。游戏已知完整矩和尾概率要求时，
+  可用 ``_geometric_recurrence`` 估算长度并检查尾质量，见 :ref:`geometric_algorithms`。
+* **给定抽次额外获得目标**：将逐份花费分布传给 ``apply_fixed_rewards`` 或
+  ``apply_random_rewards``，见 :ref:`draw_rewards`。若奖励依赖自然出货或改变后续状态，
+  直接在状态转移中结算。
 * **固定抽数下获得多少个道具**：IID 周期且每抽最多获得一个目标时，可用
   ``independent_item_num_dist``，首次条件分布通过 ``c_dist`` 传入。
   不满足条件时使用相应状态递推。

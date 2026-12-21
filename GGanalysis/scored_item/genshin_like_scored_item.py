@@ -41,19 +41,36 @@ def _score_tables(weights: tuple[tuple[str, float], ...], ranks: tuple[int, ...]
             create_get_state_level_up(snapshot, ranks, multiplier))
 
 
-def _standard_rolls(combinations: dict, p_4sub: float, initial: Callable, upgrade: Callable,
-                    sub_stats_filter: Callable | None, init_score: float = 0.) -> ScoredItem:
-    """三词条胚子补一条后强化四次，四词条胚子强化五次。被过滤的组合不分摊。"""
-    result = ScoredItem()
-    for group, probability in combinations.items():
-        if sub_stats_filter is not None and not sub_stats_filter(group):
-            continue
-        step = upgrade(group)
-        four = initial(group, init_score=init_score)
-        for _ in range(4):
-            four = four * step
-        result += ((1 - p_4sub) * four + p_4sub * (four * step)) * probability
-    return result
+class _StandardEquipment(ScoredItem):
+    """普通圣遗物与遗器。游戏提供主副词条权重、强化档位和初始四词条概率。"""
+
+    def __init__(
+        self, main_stat: str, type_p: float, *, main_weights: dict, sub_weights: dict,
+        stats_score: dict, ranks: list[int], multiplier: int, p_4sub: float,
+        sub_stats_filter: Callable | None, forced_combinations: dict | None,
+        init_score: float = 0.,
+    ) -> None:
+        self.main_stat = main_stat
+        self.p_4sub = p_4sub
+        drop_p = type_p * main_weights[main_stat] / dict_weight_sum(main_weights)
+        self.sub_stats_weight = dict(sub_weights)
+        self.sub_stats_weight.pop(main_stat, None)
+        if forced_combinations is None:
+            forced_combinations = get_combinations_p(self.sub_stats_weight)
+        self.sub_stats_combinations = forced_combinations
+
+        initial, upgrade = _score_tables(tuple(sorted(stats_score.items())), tuple(ranks), multiplier)
+        result = ScoredItem()
+        for group, probability in self.sub_stats_combinations.items():
+            if sub_stats_filter is not None and not sub_stats_filter(group):
+                continue
+            # 三词条胚子补一条后强化四次，四词条胚子强化五次。
+            step = upgrade(group)
+            four = initial(group, init_score=init_score)
+            for _ in range(4):
+                four = four * step
+            result += ((1 - p_4sub) * four + p_4sub * (four * step)) * probability
+        super().__init__(result.score_dist, result.sub_stats_exp, drop_p, stats_score=stats_score)
 
 
 @lru_cache(maxsize=16)

@@ -89,10 +89,7 @@ def phantasia_showstage(
     costs = np.cumsum(PHANTASIA_SHOWSTAGE_INVITATION_COST)
     if unit == 'stellar_jade':
         costs *= PHANTASIA_SHOWSTAGE_JADE_PER_INVITATION
-    probabilities = np.zeros(int(costs[-1]) + 1)
-    # 合并映射至同一花费的概率，包含零花费的免费首抽。
-    np.add.at(probabilities, costs, pull_dist.dist)
-    return FiniteDist(probabilities)
+    return pull_dist.map_cost(costs)
 
 
 if __name__ == '__main__':

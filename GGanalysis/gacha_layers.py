@@ -235,10 +235,14 @@ class DynamicProgrammingLayer(_RandomSumLayer):
 
 
 class CouponCollectorLayer(GachaLayer):
-    """等概率集齐。每次底层命中独立均匀地获得一种，目标数含已有种类。"""
+    """等概率集齐。每次底层命中以 group_p 的概率获得组内物品，组内各类等概率。
+
+    group_p 默认为 1。目标总种数含已有种类，组外结果不增加种数。
+    """
     def __init__(self, item_types: int, target_types: int | None = None,
-                 e_error: float = 1e-6, max_dist_len: int = 100_000) -> None:
+                 e_error: float = 1e-6, max_dist_len: int = 100_000, *, group_p: float = 1.) -> None:
         super().__init__()
+        self.group_p = group_p
         self.types = item_types
         self.target_types = target_types
         self.e_error = e_error
@@ -254,7 +258,7 @@ class CouponCollectorLayer(GachaLayer):
             target = self.types
         if self.types <= 0 or not 0 <= initial_types <= self.types or not 0 <= target <= self.types:
             raise ValueError('已有种数和目标种数必须在 0 至总种数之间')
-        return [(self.types-j)/self.types for j in range(initial_types, target)]
+        return [self.group_p * (self.types-j) / self.types for j in range(initial_types, target)]
 
     def _count_moments(self, initial_types: int = 0,
                        target_types: int | None = None) -> tuple[float, float, float]:

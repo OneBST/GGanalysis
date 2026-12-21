@@ -109,20 +109,36 @@
 
    import GGanalysis.games.arknights as AK
 
+   # 只看前 300 抽，按份数查询自然抽取概率。
+   natural = AK.limited_up_6star(6, multi_dist=True, calc_pull=300)
    # 满潜需六份。300 抽时计一赠一换，自然抽中至少四份即可。
    result = AK.limited_up_6star_with_rewards(6, multi_dist=True)
-   assert abs(result[6].cdf[300] - AK.limited_up_6star(4).cdf[300]) < 1e-12
+   assert abs(result[6].cdf[300] - natural[4].cdf[300]) < 1e-12
+   assert [len(d) - 1 for d in result[1:]] == [300, 300, 600, 900, 1200, 1500]
    # 只计兑换，复现旧版本的 300 抽满潜概率
    print(AK.limited_up_6star_with_rewards(6, gift=False).cdf[300])  # 约 14.88%
    # 待第 300 抽赠送，已消耗 75 契约，现有 224 张
    d = AK.limited_up_6star_with_rewards(2, pulls=299, contracts=224, item_pity=10)
+   # 已满 300 抽，赠送未领取且契约未花，零抽即可获得两份
+   saved = AK.limited_up_6star_with_rewards(2, pulls=300, contracts=300, gift_claimed=False)
+   assert saved[0] == 1
    # 已有另一名，只缺限定，下一抽就能领取赠送
    both = AK.limited_both_up_6star_with_rewards(pulls=299, owned_other=True)
    assert abs(both[1] - 1) < 1e-12
 
-在同一抽数预算内，至少获得 k 份等价于自然抽到至少 k 减赠送、兑换数。
-这给出了逐抽递推的独立校验。集齐两个角色时保留契约到足够补齐缺口，避免重复兑换。
-默认从零开始，集齐两个角色平均约 142.07 抽，最多 300 抽。
+**指定干员补潜**　先按当前六星水位计算逐份自然出货分布，再用
+``apply_fixed_rewards`` 计入赠送与兑换，见 :ref:`draw_rewards`。
+从零进度获得六份当期限定的奖励位置为 ``[300, 300, 600, 900, 1200, 1500]``。
+指定另一名当期 UP 时设 ``target="other"``，只计契约兑换。
+
+``max_pulls`` 是新增抽数预算。指定预算后，各正份数分布都保留到该抽，
+``tail_mass`` 为预算内尚未达标的概率。关闭兑换且省略预算时，先估算所需表长，
+检查实际尾概率并覆盖待领赠送。结果保留到最后一个目标的未达成概率首次不超过 ``tail_tol`` 的抽次。
+
+**集齐两个角色**　只计算自然抽取时，首名六星 UP 占六星的 70%，已有一名后，另一名占 35%。
+计入赠送和兑换时，逐抽递推六星水位和两名干员的持有状态。赠送只补当期限定，
+已持有限定时不增加种类。契约保留到足够补齐缺口时兑换。
+从零进度开始，平均约 142.07 抽，最多 300 抽。
 
 .. autofunction:: GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards
 
