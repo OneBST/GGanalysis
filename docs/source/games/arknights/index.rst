@@ -3,172 +3,197 @@
 明日方舟抽卡模型
 ========================
 
-GGanalysis 使用基本的抽卡模板模型结合 `明日方舟抽卡系统参数 <https://www.bilibili.com/read/cv20251111>`_ 定义了一系列可以直接取用的抽卡模型。需要注意的是明日方舟的抽卡系统模型的确定程度并没有很高，使用时需要注意。
+**统计模型**
 
-此外，还针对性编写了如下模板模型：
+从 ``GGanalysis.games.arknights`` 导入模型。``item_num`` 表示还需要的份数，
+``item_pity`` 是当前连续未出六星的抽数。返回分布的下标是从现在起的新增抽数。
+正份数时设 ``multi_dist=True`` 可同时取得第 0 至第 n 份的分布。
 
-    适用于计算 `定向选调 <https://www.bilibili.com/read/cv22596510>`_ 时获得特定UP六星干员的模型
-    :class:`~GGanalysis.games.arknights.gacha_model.AKDirectionalModel`
+.. code-block:: python
 
-    适用于计算通过 `统计数据 <https://www.bilibili.com/video/BV1ib411f7YF/>`_ 发现的类型硬保底的模型
-    :class:`~GGanalysis.games.arknights.gacha_model.AKHardPityModel`
+   import GGanalysis.games.arknights as AK
 
-    适用于计算集齐多种六星的模型（不考虑300井、定向选调及类型硬保底机制）
-    :class:`~GGanalysis.games.arknights.gacha_model.AK_Limit_Model`
+   # 从本期起点、零垫抽开始，300 抽内至少获得两份指定双 UP 六星
+   print(AK.new_dual_up_specific_6star(2).cdf[300])  # 约 71.52%
+   # 当期限定从零持有到满潜，计入赠送和兑换
+   print(AK.limited_up_6star_with_rewards(6).cdf[300])  # 约 33.02%
 
-.. 本节部分内容自一个资深的烧饼编写文档修改而来，MilkWind 增写内容
-
-参数意义
+六星水位与单 UP
 ------------------------
 
-    - ``item_num`` 需求道具个数，由于 sphinx autodoc 的 `bug <https://github.com/sphinx-doc/sphinx/issues/9342>`_ 在下面没有显示
+六星初始出率为 2%，连续 50 抽未出后每抽增加 2 个百分点，第 99 抽必出。
+标准寻访之间、中坚寻访之间各自继承六星水位，限定池按期独立。
+获得任意六星后水位归零。
 
-    - ``multi_dist`` 是否以列表返回获取 0-item_num 个道具的所有分布列，默认为False
+`2023 年 4 月调整 <https://www.bilibili.com/opus/776202621860970517>`_ 后，
+符合条件的限时标准单 UP 池连续 150 抽未出目标，下一名六星必为目标，每期一次。
+``type_pity`` 填本期连续未中目标的抽数，待兑现时封顶 150。已使用选调时用
+``single_up_6star_old``。零垫抽时首份平均约 66.16 抽，最多 249 抽。
 
-    - ``item_pity`` 道具保底状态，通俗的叫法为水位、垫抽，默认为0
-
-    - ``type_pity`` 定向选调的类型保底状态，默认为0，即该机制尚未开始触发；若为其它数，如20，那么就意味着定向选调机制已经垫了20抽，还有130抽就位于该保底机制的触发范围了（算上偏移量，实际为131抽）
-
-    - ``calc_pull`` 采用伯努利模型时最高计算的抽数，高于此不计算（仅五星采用伯努利模型）
-
-六星模型
-------------------------
-
-**获取任意六星干员**
+正好第 150 抽出 UP 时仍保留选调机会，第 151 抽起出六星才会消耗选调。
+多份计算用两个状态记录机会是否还在，提前出 UP 后重新累计，触发后按普通单 UP 池计算。
 
 .. automethod:: GGanalysis.games.arknights.gacha_model.common_6star
 
-.. code:: python
-
-    import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    dist = AK.common_6star(item_num=1)
-    print('抽到六星的期望抽数为：{}'.format(dist.exp))  # 34.59455493520977
-
-**无定向选调获取标准寻访-单UP六星干员**
+.. automethod:: GGanalysis.games.arknights.gacha_model.single_up_6star
 
 .. automethod:: GGanalysis.games.arknights.gacha_model.single_up_6star_old
 
-**有定向选调获取标准寻访-单UP六星干员**
+常驻标准和中坚双 UP
+------------------------
 
-.. automethod:: GGanalysis.games.arknights.gacha_model.single_up_6star
+`2025 年 3 月选调规则 <https://ak.hypergryph.com/news/3064.html>`_ 按本期累计抽数计。
+满 150 抽后的首名六星为两名 UP 之一，满 300 抽后的首名六星为另一名 UP。
+普通六星按两名 UP 各占 25% 计算，第一档选调各占 50%。自然出货不重置累计数。
+首份指定目标平均约 119.67 抽，最多 399 抽。旧名称
+``new_first_dual_up_specific_6star`` 也调用现行模型。
 
-.. code:: python
+``type_pity`` 填本期累计抽数，不封顶。若连续抽本池，累计抽数减去六星水位即上一次六星的抽数。
+若它大于 150 且不超过 300，第一档已兑现、第二档尚未兑现。
+**此时省略 first_pick 表示此前未获得过目标，故首档给了另一人。**
+若之前已经抽过目标，请填首档实际结果，或给出首档获得 A 的条件概率。
 
-    import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    dist = AK.single_up_6star(item_num=1, item_pity=0, type_pity=0)
-    print('4.6寻访机制更新后，无水位时抽到单up六星的期望抽数为：{}'.format(dist.exp))
-    
-.. container:: output stream stdout
+.. code-block:: python
 
-    ::
+   import GGanalysis.games.arknights as AK
 
-        4.6寻访机制更新后，无水位时抽到单up六星的期望抽数为：66.16056206529494
+   # 已抽 301 次，最近一名六星在第 300 抽。首档给 B，下一名六星必为 A。
+   a = AK.new_dual_up_specific_6star(type_pity=301, item_pity=1, first_pick='B')
+   assert abs(a.exp - AK.common_6star(item_pity=1).exp) < 1e-10
+   # 若首档给 A 的条件概率为 30%，则下一名六星有 70% 概率是 A。
+   mixed = AK.new_dual_up_specific_6star(type_pity=301, item_pity=1, first_pick=0.3)
+   assert abs(mixed[1] - .02*.7) < 1e-12
+   # 本池的首档还没兑现，在其他标准池出了六星，显式给出已兑档数。
+   pending = AK.new_dual_up_specific_6star(type_pity=160, item_pity=0, selections_used=0)
+   assert abs(pending[1] - .02*.5) < 1e-12
 
-**无类型硬保底轮换池获取特定六星干员**
+中途抽过其他共享水位的池时，传入本期已兑现档数 ``selections_used``。
+模型按未兑现、首档给目标、首档给另一人、两档已兑四种状态递推，过线后的每个六星至多兑现一档。
+每份分布记录首次达到该份数的概率，``tail_mass`` 为截止后仍未达标的概率。
+
+.. autofunction:: GGanalysis.games.arknights.gacha_model.new_dual_up_specific_6star
+
+同时追两名 UP 时，分别填写两人还缺的份数。两人共享六星水位和选调，
+首档结果决定第二档给谁。此入口在首档已兑时默认两种结果等可能。
+零进度各抽一份平均约 173.17 抽，最迟 399 抽。
+
+.. code-block:: python
+
+   import GGanalysis.games.arknights as AK
+
+   pair = AK.new_dual_up_both_6star(item_num_a=2, item_num_b=1)
+   print(pair.cdf[300])  # 约 65.28%
+   # 已得首档 A，距离第二档选调还有 20 抽，接下来只缺一份 B。
+   remaining = AK.new_dual_up_both_6star(0, 1, item_pity=12, type_pity=280, first_pick='A')
+   assert len(remaining) - 1 == 119
+
+.. autofunction:: GGanalysis.games.arknights.gacha_model.new_dual_up_both_6star
+
+以下保留两种历史模型。``dual_up_specific_6star_old`` 无选调，
+``dual_up_specific_6star`` 按 `旧统计假说 <https://www.bilibili.com/video/BV1ib411f7YF/>`_
+从第 202、402 抽起等待六星，只适合复现旧计算。
 
 .. automethod:: GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old
 
-**有类型硬保底时轮换池获取特定六星干员**
-
 .. automethod:: GGanalysis.games.arknights.gacha_model.dual_up_specific_6star
 
-.. code:: python
+常规限定双 UP
+------------------------
 
-    import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    dist = AK.dual_up_specific_6star(item_num=1)
-    print('准备100抽，从轮换池捞出玛恩纳的概率只有：{}%'.format(sum(dist[:100+1]) * 100))
+春节、庆典、夏季系列两名当期 UP 各占六星的 35%。按 `官方公告 <https://ak.hypergryph.com/news/4916.html>`_，
+本期满 300 抽赠送一份当期限定，仅一次。每抽另得一张契约，当前模型按每满 300 张
+即可再换一份当期 UP 计算。赠送和兑换均不重置六星水位。同一抽可自然抽中、
+领取赠送并兑换，最多同时增加三份。已有契约和待领奖励可在第零抽结算。
 
-.. container:: output stream stdout
+.. code-block:: python
 
-    ::
+   import GGanalysis.games.arknights as AK
 
-        准备100抽，从轮换池捞出玛恩纳的概率只有：49.60442859476116%
+   # 只看前 300 抽，按份数查询自然抽取概率。
+   natural = AK.limited_up_6star(6, multi_dist=True, calc_pull=300)
+   # 满潜需六份。300 抽时计一赠一换，自然抽中至少四份即可。
+   result = AK.limited_up_6star_with_rewards(6, multi_dist=True)
+   assert abs(result[6].cdf[300] - natural[4].cdf[300]) < 1e-12
+   assert [len(d) - 1 for d in result[1:]] == [300, 300, 600, 900, 1200, 1500]
+   # 只计兑换，复现旧版本的 300 抽满潜概率
+   print(AK.limited_up_6star_with_rewards(6, gift=False).cdf[300])  # 约 14.88%
+   # 待第 300 抽赠送，已消耗 75 契约，现有 224 张
+   d = AK.limited_up_6star_with_rewards(2, pulls=299, contracts=224, item_pity=10)
+   # 已满 300 抽，赠送未领取且契约未花，零抽即可获得两份
+   saved = AK.limited_up_6star_with_rewards(2, pulls=300, contracts=300, gift_claimed=False)
+   assert saved[0] == 1
+   # 已有另一名，只缺限定，下一抽就能领取赠送
+   both = AK.limited_both_up_6star_with_rewards(pulls=299, owned_other=True)
+   assert abs(both[1] - 1) < 1e-12
 
-**双UP限定池获取特定六星干员**
+**指定干员补潜**　先按当前六星水位计算逐份自然出货分布，再用
+``apply_fixed_rewards`` 计入赠送与兑换，见 :ref:`draw_rewards`。
+从零进度获得六份当期限定的奖励位置为 ``[300, 300, 600, 900, 1200, 1500]``。
+指定另一名当期 UP 时设 ``target="other"``，只计契约兑换。
+
+``max_pulls`` 是新增抽数预算。指定预算后，各正份数分布都保留到该抽，
+``tail_mass`` 为预算内尚未达标的概率。关闭兑换且省略预算时，先估算所需表长，
+检查实际尾概率并覆盖待领赠送。结果保留到最后一个目标的未达成概率首次不超过 ``tail_tol`` 的抽次。
+
+**集齐两个角色**　只计算自然抽取时，首名六星 UP 占六星的 70%，已有一名后，另一名占 35%。
+计入赠送和兑换时，逐抽递推六星水位和两名干员的持有状态。赠送只补当期限定，
+已持有限定时不增加种类。契约保留到足够补齐缺口时兑换。
+从零进度开始，平均约 142.07 抽，最多 300 抽。
+
+.. autofunction:: GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards
+
+.. autofunction:: GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards
+
+``limited_both_up_6star`` 使用 ``PityCouponCollectorModel``，组内总概率为 70%。
+``initial_types=1`` 表示已经获得其中一名，``multi_dist=True`` 返回从零种到两种的分布。
+以下入口只计自然抽取，适合对比。绘图时若已经在模型内计入兑换，直接使用返回分布，
+无需再设置 ``direct_exchange``。
 
 .. automethod:: GGanalysis.games.arknights.gacha_model.limited_up_6star
 
-    
-    需要注意的是，此模型返回的结果是不考虑井的分布。如需考虑井需要自行进行一定后处理。
-
-
-.. code:: python
-
-    import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    dist = AK.limited_up_6star(item_num=5)
-    print('一井满潜限定的概率：{}%'.format(sum(dist[:300+1]) * 100))
-
-.. container:: output stream stdout
-
-    ::
-
-        一井满潜限定的概率：14.881994954229667%
-
-**双UP限定池集齐两种UP六星干员**
-
 .. automethod:: GGanalysis.games.arknights.gacha_model.limited_both_up_6star
-
-.. code:: python
-
-    import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    dist = AK.limited_both_up_6star()
-    print('全六党吃井概率：{}%'.format((1-sum(dist[:300+1])) * 100))
-
-.. container:: output stream stdout
-
-    ::
-
-        全六党吃井概率：7.130522684168872%
 
 五星模型
 ------------------------
 
-.. attention:: 
+`玩家数据分析 <https://www.bilibili.com/opus/735904330930978841>`_ 中的五星概率递增会受六星重置影响。
+六星优先且重置五星进度。常规五星默认按长期目标间隔卷积，``calc_pull`` 可限制输出抽数。
+``common_5star.joint(3, high_pity=50, item_pity=12)`` 从六星水位 50、五星水位 12
+起算三名五星，见 :ref:`joint_pity_model`。
+首十次特惠、联动五星选调及指定人选保障另计。
 
-   明日方舟五星干员实际上有概率递增的星级保底机制，但其保底进度会被六星重置。这里对五星模型采用了近似，认为其是一个概率为考虑了概率递增的伯努利模型。另外，此处提供的五星模型也没有考虑类型保底。
-   
-   此外明日方舟五星模型没有采用 :class:`~GGanalysis.BernoulliLayer` 构建模型，而是直接采用了 :class:`~GGanalysis.BernoulliGachaModel` ，当设置 ``calc_pull`` 太低时，返回的分布概率和可能距离 1 有相当大差距，需要适当设高。
+.. list-table:: 五星干员
+   :header-rows: 1
 
-**获取任意五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.common_5star
-
-**获取单UP五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.single_up_specific_5star
-
-**获取双UP中特定五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.dual_up_specific_5star
-
-**获取三UP中特定五星干员**
-
-.. automethod:: GGanalysis.games.arknights.gacha_model.triple_up_specific_5star
-
+   * - 目标
+     - 占全部五星的比例
+     - 入口
+   * - 任意五星
+     - 100%
+     - ``common_5star``
+   * - 单 UP
+     - 50%
+     - ``single_up_specific_5star``
+   * - 双 UP 指定一人
+     - 25%
+     - ``dual_up_specific_5star``
+   * - 三 UP 指定一人
+     - 20%
+     - ``triple_up_specific_5star``
 
 自定义抽卡模型例子
 ------------------------
 
-.. attention::
+单次定向使用 ``AKDirectionalModel``，旧类型保底使用 ``AKHardPityModel``，
+等概率集齐使用公共模型 ``PityCouponCollectorModel``。以下示例均只计算自然抽取。
 
-    ``AKDirectionalModel`` 可以为某个 ``FiniteDist`` 类型的，无保底类型的分布载入定向选调机制。
-
-    ``AKHardPityModel`` 可以为某个 ``FiniteDist`` 类型的，无保底类型的分布载入类型硬保底机制。
-
-    ``AK_Limit_Model`` 未加入新增的定向选调机制，其使用的 `CouponCollectorLayer` 不考虑集齐多套的需求。该类未通过游戏包公开导出；以下扩展示例显式从 ``gacha_model`` 导入，不需要复制实现或修改 ``__all__``。
-
-**联合行动池集齐三种UP六星干员**
+**假设六星仅有三人且等概率，求集齐三人的抽数**
 
 .. code:: python
 
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    triple_up_specific_6star = AK_Limit_Model(AK.PITY_6STAR, 1, total_item_types=3, collect_item=3)
+    from GGanalysis import PityCouponCollectorModel
+    triple_up_specific_6star = PityCouponCollectorModel(AK.PITY_6STAR, 3)
     dist = triple_up_specific_6star(item_pity=5) # （默认）期望集齐一轮，此前垫了5抽
     print('期望抽数为：{}'.format(dist.exp)) # 期望抽数为：188.63258247595024
     print('方差为：{}'.format(dist.var)) # 方差为：10416.175324956945
@@ -180,7 +205,6 @@ GGanalysis 使用基本的抽卡模板模型结合 `明日方舟抽卡系统参�
 
     import GGanalysis as gg
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
     # 六星100%概率，UP三个，故抽到目标UP六星的概率为1/3
     triple_up_specific_6star = gg.PityBernoulliModel(AK.PITY_6STAR, 1 / 3) # 尚未证实定向寻访是否存在类型硬保底机制，仅使用保底伯努利模型
     dist = triple_up_specific_6star(2) # 在定向寻访池期望抽到目标六星干员两次，此前没有垫抽
@@ -216,8 +240,8 @@ GGanalysis 使用基本的抽卡模板模型结合 `明日方舟抽卡系统参�
 .. code:: python
 
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
-    both_up_5star = AK_Limit_Model(AK.PITY_5STAR, 0.5, total_item_types=2, collect_item=2)
+    from GGanalysis import PityCouponCollectorModel
+    both_up_5star = PityCouponCollectorModel(AK.PITY_5STAR, 2, group_p=0.5)
     dist = both_up_5star()  # 期望在轮换单UP池中抽到两个UP的五星干员，此前没有垫抽
     print('期望抽数为：{}'.format(dist.exp))  # 期望抽数为：63.03402819816313
 
@@ -228,7 +252,7 @@ GGanalysis 使用基本的抽卡模板模型结合 `明日方舟抽卡系统参�
     # 添加定向选调前已知存在类型硬保底的卡池为标准寻访中的单UP和双UP池，其它卡池暂无证据表明存在此机制，此处仅为演示如何定义此类模型，不能当做机制参考
     import GGanalysis as gg
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AK_Limit_Model, AKHardPityModel
+    from GGanalysis.games.arknights.gacha_model import AKHardPityModel
     # 假设定向寻访池存在类型硬保底机制
 
     # 六星100%概率，UP三个，故抽到目标UP六星的概率为1/3

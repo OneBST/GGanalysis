@@ -1,10 +1,10 @@
-'''
-    本模块五星及四星概率上升模型可信度很高，其余部分可能存在没有完全覆盖的机制
-'''
+"""角色与光锥跃迁、皮肤池。"""
 import numpy as np
 from typing import Literal
-from GGanalysis.basic_models import DualPityBernoulliModel, DualPityModel, PityModel
-from GGanalysis.distribution_1d import FiniteDist, p2dist
+from GGanalysis.joint_pity import JointPityModel
+from GGanalysis.markov import PriorityPityChain
+from GGanalysis.basic_models import DualPityModel, PityModel
+from GGanalysis.distribution_1d import FiniteDist, p2dist, linear_p_increase
 
 __all__ = [
     'PITY_5STAR',
@@ -28,36 +28,25 @@ __all__ = [
 ]
 
 # 星穹铁道普通5星保底概率表
-PITY_5STAR = np.zeros(91)
-PITY_5STAR[1:74] = 0.006
-PITY_5STAR[74:90] = np.arange(1, 17) * 0.06 + 0.006
-PITY_5STAR[90] = 1
+PITY_5STAR = linear_p_increase(0.006, 74, 0.06, hard_pity=90)
 # 星穹铁道普通4星保底概率表
-PITY_4STAR = np.zeros(11)
-PITY_4STAR[1:9] = 0.051
-PITY_4STAR[9] = 0.051 + 0.51
-PITY_4STAR[10] = 1
+PITY_4STAR = linear_p_increase(0.051, 9, 0.51, hard_pity=10)
 # 星穹铁道武器池5星保底概率表
-PITY_W5STAR = np.zeros(81)
-PITY_W5STAR[1:66] = 0.008
-PITY_W5STAR[66:80] = np.arange(1, 15) * 0.07 + 0.008
-PITY_W5STAR[80] = 1
+PITY_W5STAR = linear_p_increase(0.008, 66, 0.07, hard_pity=80)
 # 星穹铁道武器池4星保底概率表
 PITY_W4STAR = np.array([0,0.066,0.066,0.066,0.066,0.066,0.066,0.066,0.466,0.866,1])
 
 # 定义获取星级物品的模型
 common_5star = PityModel(PITY_5STAR)
-common_4star = PityModel(PITY_4STAR)
+common_4star = JointPityModel(PriorityPityChain([PITY_5STAR, PITY_4STAR], extra_state=0))
 # 定义星穹铁道角色池模型
 up_5star_character = DualPityModel(PITY_5STAR, [0, 0.5 + 0.5/8, 1])
-up_4star_character = DualPityModel(PITY_4STAR, [0, 0.5, 1])
-up_4star_specific_character = DualPityBernoulliModel(PITY_4STAR, [0, 0.5, 1], 1/3)
+up_4star_character, up_4star_specific_character = common_4star.featured(0.5, 3)
 # 定义星穹铁道武器池模型
 common_5star_weapon = PityModel(PITY_W5STAR)
-common_4star_weapon = PityModel(PITY_W4STAR)
+common_4star_weapon = JointPityModel(PriorityPityChain([PITY_W5STAR, PITY_W4STAR], extra_state=0))
 up_5star_weapon = DualPityModel(PITY_W5STAR, [0, 0.75 + 0.25/8, 1])
-up_4star_weapon = DualPityModel(PITY_W4STAR, [0, 0.75, 1])
-up_4star_specific_weapon = DualPityBernoulliModel(PITY_W4STAR, [0, 0.75, 1], 1/3)
+up_4star_weapon, up_4star_specific_weapon = common_4star_weapon.featured(0.75, 3)
 
 # 星穹铁道时装池
 # 时装抽取每次获得一项并移出奖池，不重复。抽中时装时同时获得池内全部剩余奖品
@@ -100,10 +89,7 @@ def phantasia_showstage(
     costs = np.cumsum(PHANTASIA_SHOWSTAGE_INVITATION_COST)
     if unit == 'stellar_jade':
         costs *= PHANTASIA_SHOWSTAGE_JADE_PER_INVITATION
-    probabilities = np.zeros(int(costs[-1]) + 1)
-    # 合并映射至同一花费的概率，包含零花费的免费首抽。
-    np.add.at(probabilities, costs, pull_dist.dist)
-    return FiniteDist(probabilities)
+    return pull_dist.map_cost(costs)
 
 
 if __name__ == '__main__':

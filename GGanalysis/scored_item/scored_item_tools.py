@@ -1,5 +1,12 @@
-from GGanalysis.scored_item.scored_item import *
-from GGanalysis.distribution_1d import dist2cdf
+from copy import deepcopy
+from itertools import permutations
+import time
+from typing import Union
+
+import numpy as np
+
+from GGanalysis.distribution_1d import FiniteDist, dist2cdf, pad_zero
+from GGanalysis.scored_item.scored_item import ScoredItem, ScoredItemSet
 '''
     为词条评分类道具开发的组合评估工具
 '''
@@ -124,20 +131,18 @@ class ConditionalScore():
     def __getitem__(self, idx):
         return self.possible_sequence[idx]
     
-def select_best_combination(item_set:list[ScoredItem], chose_num=1) -> ScoredItem:
+def select_best_combination(item_set:list[ScoredItem], choose_num=1) -> ScoredItem:
     '''
-        返回选取最优chose_num件后的情况，chose_num<=2
-        注意复杂度是关于以chose_num为幂次的多项式, 这个函数只在选择1或者选择2的情况下的容斥处理是对的
+        选择评分最高的一件或两件装备，返回合计分数分布。
     '''
     # 预处理小于等于某分数的概率
-    if chose_num > 2:
-        raise ValueError("chose_num should not greater than 2!")
+    if choose_num > 2:
+        raise ValueError("choose_num must not exceed 2")
     p_less = [np.cumsum(item.score_dist.dist) for item in item_set]
-    max_lenth = max([len(item) for item in item_set]) * chose_num + 1
-    ans_dist = np.zeros(max_lenth)
+    max_length = max([len(item) for item in item_set]) * choose_num + 1
+    ans_dist = np.zeros(max_length)
     ans_sub_exp = {}
-    start_time = time.time()
-    for perm in permutations(range(len(item_set)), chose_num):
+    for perm in permutations(range(len(item_set)), choose_num):
         # 枚举所有排列
         score_max = [len(item_set[i])-1 for i in perm]
         all_score_list = ConditionalScore(perm, score_max)
@@ -166,13 +171,12 @@ def select_best_combination(item_set:list[ScoredItem], chose_num=1) -> ScoredIte
             for i, s in zip(perm, score_list):
                 for key in item_set[i].sub_stats_exp.keys():
                     if key not in ans_sub_exp:
-                        ans_sub_exp[key] = np.zeros(max_lenth)
+                        ans_sub_exp[key] = np.zeros(max_length)
                     ans_sub_exp[key][score] += p * item_set[i].sub_stats_exp[key][s]
     # 求副词条平均值
     for key in ans_sub_exp.keys():
         ans_sub_exp[key] = np.divide(ans_sub_exp[key], ans_dist, \
                                 out=np.zeros_like(ans_sub_exp[key]), where=ans_dist!=0)
-    # print('Best combination calc time: {}s'.format(time.time()-start_time))
     return ScoredItem(ans_dist, ans_sub_exp, stats_score=item_set[0].stats_score)
 
 def remove_worst_combination(item_list:list[ScoredItem]) -> ScoredItem:
@@ -207,8 +211,8 @@ def sim_select_best_k(item_set:list[Union[ScoredItem, np.ndarray]], k=2, sim_pai
     '''模拟选择k个最优'''
     if k > len(item_set):
         raise ValueError("k can't greater than item number")
-    max_lenth = max([len(item)-1 for item in item_set]) * k + 1
-    ans_dist = np.zeros(max_lenth, dtype=float)
+    max_length = max([len(item)-1 for item in item_set]) * k + 1
+    ans_dist = np.zeros(max_length, dtype=float)
     print("Begin simulate!")
     start_time = time.time()
     # 每个位置随机抽样
@@ -252,7 +256,7 @@ def get_mix_dist(listA: list[ScoredItem], listB: list[ScoredItem], get_replace_r
         get_rate 用于控制是否返回每个位置道具选择替换的比例
     '''
     if len(listA) != len(listB):
-        raise ValueError("A B lenth not equal!")
+        raise ValueError("A and B must have the same length.")
     # 计算最长边
     n = max([max(len(m[0]), len(m[1])) for m in zip(listA, listB)])
     m = len(listA)

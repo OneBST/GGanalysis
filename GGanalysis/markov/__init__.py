@@ -10,14 +10,9 @@ from GGanalysis.markov.priority_pity import PriorityPityChain, stationary_item_c
 from GGanalysis.markov.hit_process import (
     HitTransitionBuilder, HitProcess, HitProcessAnalysis,
 )
-from GGanalysis.markov.analysis import (
-    StationaryInfo, StateRewards, group_mass,
-    first_hitting_time,
-    stationary_power,
-    stationary_eigs,
-    stationary_solve,
-    ChainAnalysis, AbsorptionResult, TransitionRewards, event_count_state_dist,
-)
+from .absorption import AbsorptionResult, ChainAnalysis, first_hitting_time
+from .rewards import StateRewards, TransitionRewards, event_count_state_dist, group_mass
+from .stationary import StationaryInfo, stationary_eigs, stationary_power, stationary_solve
 
 __all__ = [
     "GeneralCouponCollection",

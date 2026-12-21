@@ -16,30 +16,18 @@
 ``[None, 1]`` 选择第二维为 1 的所有状态。
 ``select_ids`` 返回编号，``hit`` 求选中质量，``clear`` 和 ``hit_and_clear`` 会原地修改概率向量。
 
-统一采用 ``P[to, from]``、``p_next = P @ p``。``TransitionBuilder.add``
-接收的参数顺序却是 ``(from_id, to_id, probability)``，不要倒置。
-``add_state`` 可直接接受多维状态；重复边概率相加。
-``build(check=True)`` 或 ``transition.validate()`` 检查完整转移的列概率和。
-检查不修改矩阵；已移除 ``check_and_fix()``，不再提供自动修复。
+转移矩阵采用 ``P[to, from]``，一步传播为 ``p_next = P @ p``。
+建边时调用 ``add(from_id, to_id, probability)``，或用 ``add_state`` 传入多维状态。
+重复边的概率相加。``build(check=True)`` 检查完整转移的列和。
 
-基础输入检查集中在 ``transition.py``，分析和命中过程复用同一实现。
-首次命中允许非归一化质量；稳态幂迭代会归一化正质量初始权重；
-事件计数、奖励和最终吸收分析要求归一化初态，不自动修复输入。
-
-矩形概率矩阵与快照
+构建概率矩阵
 --------------------------------------
 
-``ProbabilityMatrixBuilder(from_space, to_space, backend="sparse")`` 收集概率边，
-返回形状为 ``(to_space.N, from_space.N)`` 的 CSR 矩阵；``backend="dense"``
-返回 NumPy 数组。两端状态分别编码，允许不同维度和不同状态数。
-它检查有限非负概率及整数编号，重复边累加，但不要求列和为 1。
-``TransitionBuilder`` 复用它，负责同一空间上 ``MarkovTransition`` 的包装。
-
-构建器配置在初始化后固定，边可以继续添加。添加非零边会使内部缓存失效；
-``build()`` 和 ``matrix`` 均返回独立快照，修改结果不会改变构建器或此前的结果。
-两种构建器的 ``matrix`` 均为原始 NumPy/CSR 概率矩阵；
-``TransitionBuilder.build()`` 才返回 ``MarkovTransition``，可使用其传播和验证方法。
-``MarkovTransition`` 本身仍可修改；三个稳态求解入口会重新检查转移概率守恒。
+* ``ProbabilityMatrixBuilder(from_space, to_space)`` 支持不同的起点和终点空间，
+  返回形状为 ``(to_space.N, from_space.N)`` 的矩阵，适合构造部分事件。
+* ``TransitionBuilder(space)`` 用于同一空间内的一步转移，``build()`` 返回
+  ``MarkovTransition``。两种构建器的 ``matrix`` 都返回原始矩阵的独立副本，
+  默认用 CSR，指定 ``backend="dense"`` 时用 NumPy 数组。
 
 .. code-block:: python
 
@@ -78,11 +66,8 @@
 为假时先执行一步，可用于计算从目标状态出发的返回时间。
 ``return_pos=True`` 额外返回每个命中时刻的条件结束位置分布。
 
-``tail_tol=None`` 为默认值，计算满指定步数；设置有限非负阈值时，每次吸收后
-若剩余未命中质量不大于阈值就提前结束，返回数组截短至实际计算步数。
-``include_t0=True`` 时也检查零步吸收后的剩余质量。``steps`` 仍是计算上限，
-到达上限时可能尚未满足阈值，应检查返回的 ``surv``。不归一化或补全尾部；
-尾部质量小不代表尾部期望、方差误差小。永不命中的质量超过阈值时不会提前停止。
+默认计算满 ``steps`` 步。指定 ``tail_tol`` 后，剩余质量不超过该阈值即停止。
+查看 ``surv`` 可知实际剩余质量；阈值只控制概率质量，不控制尾部矩误差。
 
 .. code-block:: python
 
@@ -115,9 +100,8 @@
    * - ``stationary_eigs``
      - 求特征值 1 的向量；检查归一化和残差，不将选出的一个向量视为所有初态的长期结果
 
-可约链可能存在多个稳态，线性系统可能奇异；初态决定进入各闭合类的概率。
-这些接口不自动完成闭合类分解。``StationaryInfo`` 提供方法、是否收敛、迭代次数和残差。
-需要分解及初态相关结果时使用下述 ``ChainAnalysis``。
+``return_info=True`` 同时返回收敛信息和残差。
+可约链可能有多个稳态，使用 ``ChainAnalysis`` 按初态计算进入各闭合类的概率。
 
 状态结构、最终吸收与累计奖励
 --------------------------------------
@@ -155,13 +139,9 @@
    )
    assert total["steps"] == 1
 
-``expected_reward_until`` 将访问次数与 ``StateRewards`` 的一步期望权重相乘。
-包括进入目标的最后一步奖励，初始零步命中不产生奖励。要求从初态几乎必然
-终止；存在非终止路径时拒绝计算，应明确增加失败终止目标，而不是隐式计算
-成功条件期望。是否存在非终止路径按可达结构判断，不以小概率容差代替。
-
-``long_run_state(initial)`` 分别求闭合类内部稳态，并按初态进入各类的概率混合。
-返回长期平均占用比例；周期类的逐步分布可以振荡，不承诺逐步极限存在。
+``expected_reward_until`` 用访问次数和一步期望奖励求累计期望，包括进入目标的最后一步。
+要求从初态几乎必然终止，失败终点也可列入目标。
+``long_run_state(initial)`` 按进入各闭合类的概率混合各类稳态，返回长期平均占用比例。
 
 固定步数事件数量与奖励波动
 --------------------------------------
@@ -171,14 +151,10 @@
 矩阵总和须列归一化；一次可以获得多个，计数和转移不要求独立。
 结果是 ``StateDist``，累计轴此时表示数量，通过 ``marginal_cost()`` 得到数量分布。
 
-* ``strategy='step'`` 为默认，使用稀疏矩阵对活跃数量层批量顺序传播。
-* ``strategy='power'`` 显式构造稠密 ``StateKernel``，再调用快速幂。
-  大状态空间可能产生很大的中间核，不自动选择策略。
-* ``method`` 控制 power 的 direct/fft/auto 卷积后端，不决定 step/power。
-
-单步最多一件时，顺序传播时间为 O(steps**2 * E)，E 为非零转移边总数；
-联合分布空间为 O(steps * N)。核快速幂减少组合次数，但核的数量轴随幂增长，
-并非总计算量 O(log steps)，矩阵核自乘还可能破坏稀疏性。
+默认的 ``strategy='step'`` 逐步传播稀疏事件矩阵。
+``strategy='power'`` 将矩阵转成稠密状态核，使用快速幂；``method`` 选择卷积后端。
+单步至多一件时，顺序传播的时间为 :math:`O(n^2 E)`，空间为 :math:`O(n N)`，
+其中 n 是步数，E 是非零边数，N 是状态数。
 
 .. code-block:: python
 
@@ -192,27 +168,17 @@
    assert abs(mean - 3) < 1e-12
    assert abs(variance - 2.1) < 1e-12
 
-``TransitionRewards`` 保存一个标量奖励的转移联合一阶矩 A 和二阶矩 B。
-支持稀疏矩阵、随机及非整数奖励；不能仅将随机奖励均值平方当作二阶矩。
-``from_events`` 用整数事件矩阵构造这两个矩。
-``cumulative_moments`` 递推状态概率和累计奖励一、二阶矩，返回固定步数的
-均值、方差，不构建完整数量分布。每步奖励条件分布不得额外依赖未编码的过去。
+``TransitionRewards`` 保存奖励与转移的联合一、二阶矩。
+``from_events`` 从事件矩阵构造这两个矩，``cumulative_moments`` 逐步递推累计均值和方差。
 
-``ChainAnalysis.long_run_rewards(reward, initial)`` 要求奖励描述同一转移矩阵。
-返回各闭合类的 ``class_weights``、``mean_rates``、``variance_rates``，以及混合
-平均率 ``mean_rate`` 和类间平均率方差 ``between_class_variance``。
-每类的 ``variance_rates`` 是累计奖励方差除以步数的极限，用泊松方程求解，
-包括跨步相关性并允许周期类。若类间平均率方差非零，整体方差有平方级主项，
-不能把各类线性方差增长率混合后当作整体线性增长率。
-
-开发验证以几何周期、跨命中状态交替、一次多件、周期链和可约链作确定性对照。
-状态周期法退化到 IID 工具时一致；事件分布的均值方差与矩递推一致；
-独立 0/1 奖励的长期方差率为 p(1-p)，相关两状态奖励的结果与解析协方差和一致。
+``ChainAnalysis.long_run_rewards`` 用泊松方程求各闭合类的长期奖励率和方差增长率。
+各类平均率不同时，整体累计方差含平方级项，其系数为 ``between_class_variance``。
+独立 0/1 奖励的方差增长率为 p(1-p)，可用于核对结果。
 
 事件、奖励与分类汇总
 --------------------------------------
 
-``analysis.py`` 中的 ``StateRewards`` 记录从各状态出发执行一步时的期望奖励。
+``rewards.py`` 中的 ``StateRewards`` 记录从各状态出发执行一步时的期望奖励。
 输入是 ``{名称: 长度为 N 的权重向量}``；``expectation(p)`` 对归一化分布执行
 ``R @ p``，返回各名称对应的一步期望。传入逐抽稳态分布即得到长期每抽奖励率。
 事件指示量的期望是事件概率，奖励数量可以大于 1，各事件也可以重叠。
@@ -235,34 +201,26 @@
    assert abs(rates["coins"] - 3.0) < 1e-12
    assert group_mass([0.2, 0.3, 0.1], ["A", "A", "B"]) == {"A": 0.5, "B": 0.1}
 
-``group_mass(mass, labels)`` 只按同形状标签求和，不要求总质量为 1。
-重叠事件用独立权重或掩码表达，不塞入互斥分类。条件统计由调用者显式选取分母，
-例如“实际掷骰时的格子概率 = 每抽进入该格子的概率 / 每抽掷骰概率”；
-必须确认分子属于条件事件，并处理零分母。
-
-奖励权重由机制定义，尤其是重置之前发生的奖励，不能仅从合并后的转移矩阵推断。
-这些工具不求稳态、不模拟、不补全截断尾部。权重与公开结果采用副本隔离。
+``group_mass(mass, labels)`` 按同形状标签求和，适合互斥分类。
+重叠事件分别设置权重。求条件概率时，例如只统计实际掷骰的落点，
+用每抽进入该格子的概率除以每抽掷骰的概率。
 
 多稀有度保底
 --------------------------------------
 
-``PriorityPityChain`` 按编号从小到大处理互斥道具，实际概率为该类原始概率与
-尚未分配概率的较小值。``remove_pity=True`` 使高优先级命中也重置低优先级计数。
+``PriorityPityChain`` 按编号从小到大处理互斥道具。默认取原始概率与剩余概率的较小值，
+``conditional=True`` 时用剩余概率乘以该类条件概率。``remove_pity=True``
+使高优先级命中也重置低优先级计数。``fixed_high=True`` 使最高档按固定周期前进，
+提前命中不改变周期。
 状态数是各类 ``len(table)+extra_state-1`` 的乘积，类别数增加时可能迅速膨胀。
-稳态求解复用 ``stationary_solve(method='auto', direct_size_limit=10000)``，
-保留原有稀疏直接法阈值。迭代法避免 LU 分解的填充开销，不能消除状态空间爆炸；
-大模型应考虑可达状态压缩或专用结构。
 ``stationary_rates`` 返回各类长期每抽概率；``interarrival_dist`` 是平稳条件下
-相邻两次该类命中的间隔，其他类别在期间仍照常改变状态。
+相邻两次该类命中的间隔。``post_hit_state`` 返回刚命中后的状态分布。
+指定低星 UP 或计算多件时见 :doc:`joint_pity`。
 
 ``PriorityPityChain.item_num_dist(item_type, pull, initial=None)`` 返回指定类别
-在固定抽数内的数量 ``FiniteDist``，默认从随机时刻的完整平稳分布开始。
-提供 initial 时则从给定完整初态开始；其他类别仍正常改变保底进度。
-它与间隔分布共用类别命中/未命中矩阵，但间隔分布使用命中后加权初态。
-
-``stationary_item_count_distribution`` 是单类别链数量查询的便捷封装，
-仍返回固定长度为 pulls+1 的数组，初始保底进度按长期稳态混合；
-不等于“从零垫抽开始”的数量分布。应用见 :doc:`../start_using/stationary_distribution`。
+在固定抽数内的数量分布。默认从随机一抽前的稳态开始，也可传入完整初态。
+``stationary_item_count_distribution`` 用于单类别稳态查询，返回长度为 pulls+1
+的数组。应用见 :doc:`../start_using/stationary_distribution`。
 
 API
 --------------------------------------
@@ -279,7 +237,13 @@ API
 .. autoclass:: GGanalysis.markov.builder.ProbabilityMatrixBuilder
    :members:
 
-.. automodule:: GGanalysis.markov.analysis
+.. automodule:: GGanalysis.markov.stationary
+   :members:
+
+.. automodule:: GGanalysis.markov.absorption
+   :members:
+
+.. automodule:: GGanalysis.markov.rewards
    :members:
 
 .. autoclass:: GGanalysis.markov.priority_pity.PriorityPityChain

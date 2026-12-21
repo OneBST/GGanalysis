@@ -3,10 +3,8 @@
 from typing import Sequence, Union
 from functools import cached_property
 
-import numpy as np
-
-from GGanalysis.basic_models import GachaModel, PityBernoulliModel
-from GGanalysis.distribution_1d import FiniteDist
+from GGanalysis.basic_models import GachaModel, PityBernoulliModel, _guaranteed_by, _independent_draws
+from GGanalysis.distribution_1d import FiniteDist, linear_p_increase
 from GGanalysis.markov import MarkovTransition, StateSpace
 from GGanalysis.state_distribution import ConvolutionMethod, StateKernel
 from GGanalysis.games.neverness_to_everness.gacha_data import (
@@ -38,6 +36,7 @@ from GGanalysis.games.neverness_to_everness.stationary_statistic import (
     NacupedaStatistics,
     NTEStationaryAnalysis,
     weapon_stationary_rates,
+    common_4star_weapon,
 )
 from GGanalysis.games.neverness_to_everness.cosmetic_model import NTECosmeticModel
 from GGanalysis.games.neverness_to_everness.blind_box_model import NTEBlindBoxModel
@@ -61,6 +60,7 @@ __all__ = [
     "NTEWeaponUPModel",
     "up_5star_weapon",
     "weapon_stationary_rates",
+    "common_4star_weapon",
 ]
 
 
@@ -128,6 +128,14 @@ class NTEMonopolyModel(GachaModel):
             )
         ]
 
+    def moments(self, item_num: int = 1, start_pos: int = 0, item_pity: int = 0) -> tuple[float, float]:
+        """返回从位置 start_pos、垫抽 item_pity 获得 item_num 个 S 的 (期望抽数, 方差)。
+
+        目标数非负，命中后继承棋盘位置。仅传播矩，不构造多件分布。
+        """
+        analysis = self.stationary.hit_analysis
+        return analysis.moments(item_num, analysis.process.boundary_space.delta([start_pos]), item_pity)
+
     def item_num_dist(self, pull: int, start_pos: int = 0, item_pity: int = 0,
                       multi_dist: bool = False, *, method: ConvolutionMethod = "auto"
                       ) -> FiniteDist | list[FiniteDist]:
@@ -171,8 +179,19 @@ class NTEWeaponUPModel(PityBernoulliModel):
 
     def _first_dist(self, item_pity: int = 0, up_pity: int = 0) -> FiniteDist:
         cap = WEAPON_UP_PITY - up_pity
-        dist = super().__call__(item_pity=item_pity).dist
-        return FiniteDist(np.r_[dist[:cap], 1 - dist[:cap].sum()])
+        base = super().__call__(item_pity=item_pity, calc_pull=cap - 1)
+        return _guaranteed_by(base, cap)
+
+    def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0) -> tuple[float, float]:
+        """返回给定 S 和 UP 水位时，获得 item_num 件 UP 的 (平均件数, 方差)。
+
+        首件与重置周期分别应用 UP 硬保底，后续周期独立同分布。
+        """
+        if item_num == 0:
+            return 0., 0.
+        first = self._first_dist(item_pity, up_pity)
+        full = self._first_dist() if item_num > 1 else first
+        return first.exp + (item_num-1)*full.exp, first.var + (item_num-1)*full.var
 
     def __call__(self, item_num: int = 1, multi_dist: bool = False,
                  item_pity: int = 0, up_pity: int = 0) -> FiniteDist | list[FiniteDist]:
@@ -194,14 +213,13 @@ class NTEWeaponUPModel(PityBernoulliModel):
         FiniteDist or list[FiniteDist]
             索引为逐件花费；十连支付需对累计件数整体向上取整到十的倍数。
         """
-        answers = [FiniteDist.delta(0)]
-        if item_num:
-            answers.append(self._first_dist(item_pity, up_pity))
-            if item_num > 1:
-                cycle_dist = self._first_dist()
-                for _ in range(1, item_num):
-                    answers.append(answers[-1] * cycle_dist)
-        return answers if multi_dist else answers[-1]
+        if item_num == 0:
+            zero = FiniteDist.delta(0)
+            return [zero] if multi_dist else zero
+        first = self._first_dist(item_pity, up_pity)
+        if item_num == 1 or not (item_pity or up_pity):
+            return _independent_draws(item_num, multi_dist, first)
+        return _independent_draws(item_num, multi_dist, first, self._first_dist())
 
 up_5star_character = NTEMonopolyModel(
     CHARACTER_MAP_INFO,
@@ -223,9 +241,7 @@ standard_stationary: NTEStationaryAnalysis = standard_5star_character.stationary
 
 
 # 弧盘研募：任意 S 基础概率 3%，60 抽保 S；每次出 S 有 25% 为当期 UP。
-PITY_WEAPON_5STAR = np.zeros(WEAPON_5STAR_PITY + 1)
-PITY_WEAPON_5STAR[1:WEAPON_5STAR_PITY] = WEAPON_5STAR_PROBABILITY
-PITY_WEAPON_5STAR[WEAPON_5STAR_PITY] = 1
+PITY_WEAPON_5STAR = linear_p_increase(WEAPON_5STAR_PROBABILITY, step=0, hard_pity=WEAPON_5STAR_PITY)
 
 up_5star_weapon = NTEWeaponUPModel()
 
@@ -276,3 +292,6 @@ if __name__ == "__main__":
         "平均成功追上一次所需抽数: "
         f"{nacupeda.successful_revisit_period_pulls:.6f} 抽"
     )
+
+
+    print(sum(up_5star_character(7, start_pos=0)[:37+1]))

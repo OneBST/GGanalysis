@@ -9,27 +9,31 @@ __all__ = [
     'model_0_1_1',
 ]
 
-# 按卡池 彩 金 紫 道具数量进行模型命名
-model_1_1_3 = GeneralCouponCollectorModel([0.012, 0.02, 0.025/3, 0.025/3, 0.025/3], ['UR1', 'SSR1', 'SR1', 'SR2', 'SR3'])
-model_0_3_2 = GeneralCouponCollectorModel([0.02/3, 0.02/3, 0.02/3, 0.025/2, 0.025/2], ['SSR1', 'SSR2', 'SSR3', 'SR1', 'SR2'])
-model_0_2_3 = GeneralCouponCollectorModel([0.02/2, 0.02/2, 0.025/3, 0.025/3, 0.025/3], ['SSR1', 'SSR2', 'SR1', 'SR2', 'SR3'])
-model_0_2_2 = GeneralCouponCollectorModel([0.02/2, 0.02/2, 0.025/2, 0.025/2], ['SSR1', 'SSR2', 'SR1', 'SR2'])
-model_0_2_1 = GeneralCouponCollectorModel([0.02/2, 0.02/2, 0.025], ['SSR1', 'SSR2', 'SR1'])
-model_0_1_1 = GeneralCouponCollectorModel([0.02, 0.025], ['SSR1', 'SR1'])
-        
-if __name__ == '__main__':
-    # print(model_1_1_1().exp)
-    import GGanalysis as gg
-    from matplotlib import pyplot as plt
-    # 对于 1_1_1 带200天井的情况，需要单独处理
-    dist_0 = model_1_1_3(target_item=['UR1', 'SSR1'])  # 未触发200天井时
-    dist_1 = model_1_1_3(target_item=['SSR1'])  # 触发200天井时
-    cdf_0 = gg.dist2cdf(dist_0)
-    cdf_1 = gg.dist2cdf(dist_1)
-    cdf_0 = cdf_0[:min(len(cdf_0), len(cdf_1))]
-    cdf_1 = cdf_1[:min(len(cdf_0), len(cdf_1))]
-    cdf_0[200:] = cdf_1[200:]
-    plt.plot(cdf_0)
-    plt.show()    
-    # dist_ans = cdf2dist(cdf_0)
+def _equal_rate_pool(ur: int, ssr: int, sr: int) -> GeneralCouponCollectorModel:
+    """同稀有度的目标船平分该档出率。实际活动可另传公告中的单舰概率。"""
+    names, rates = [], []
+    for rarity, count, share in (("UR", ur, 0.012), ("SSR", ssr, 0.02), ("SR", sr, 0.025)):
+        for i in range(1, count + 1):
+            names.append(f"{rarity}{i}")
+            rates.append(share / count)
+    return GeneralCouponCollectorModel(rates, names)
 
+
+model_1_1_3 = _equal_rate_pool(1, 1, 3)
+model_0_3_2 = _equal_rate_pool(0, 3, 2)
+model_0_2_3 = _equal_rate_pool(0, 2, 3)
+model_0_2_2 = _equal_rate_pool(0, 2, 2)
+model_0_2_1 = _equal_rate_pool(0, 2, 1)
+model_0_1_1 = _equal_rate_pool(0, 1, 1)
+
+
+if __name__ == '__main__':
+    from matplotlib import pyplot as plt
+
+    # 200 造后可领取彩船，只需再检查金船是否到手。
+    both = model_1_1_3(target_item=["UR1", "SSR1"]).cdf.copy()
+    gold = model_1_1_3(target_item=["SSR1"]).cdf
+    both = both[:len(gold)]
+    both[200:] = gold[200:len(both)]
+    plt.plot(both)
+    plt.show()

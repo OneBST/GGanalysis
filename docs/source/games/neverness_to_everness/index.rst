@@ -1,6 +1,8 @@
 异环
 ========================
 
+**理论模型**
+
 本模型使用仓库中保存的测试服棋盘规则与数据，不代表自动同步的最新游戏规则。
 模型标识符统一使用 ``weapon`` 表示武器、``5star`` 表示游戏中的 S 级；
 常量使用大写 ``WEAPON`` / ``5STAR``，综合概率返回键使用 ``5star``。
@@ -23,6 +25,8 @@ A/B 稀有度及棋盘格子编码保持原样。
 
    first = up_5star_character(item_num=1, start_pos=0, item_pity=0)
    second = up_5star_character(item_num=2, start_pos=16, item_pity=25)
+   mean, variance = up_5star_character.moments(2, start_pos=16, item_pity=25)
+   assert abs(second.exp-mean) < 1e-10
    kernel = up_5star_character.kernel
    kernel.validate(atol=1e-11)
    assert kernel.coeff.shape == (91, 73, 73)
@@ -106,7 +110,7 @@ A/B 稀有度及棋盘格子编码保持原样。
 ``NTEMonopolyModel`` 是用户调用入口，负责解释位置、垫抽和目标数量等游戏参数，
 多件递推交给 ``HitProcessAnalysis``，再将联合分布转换为 ``FiniteDist``。
 公共文件职责：``builder.py`` 负责构建；``transition.py`` 负责转移与配套验证；
-``hit_process.py`` 负责命中过程及分析；``analysis.py`` 负责稳态求解、奖励期望和分类汇总。
+``hit_process.py`` 负责命中过程及分析；``stationary.py`` 求平稳分布，``rewards.py`` 计算奖励期望和分类汇总。
 不为奖励统计另建模块。
 
 .. code-block:: python
@@ -242,11 +246,11 @@ J 必须排除原地 S 硬保底；停留在目标格并不等于再次领取格
 弧盘研募：UP S 与综合概率
 --------------------------------------
 
-武器池采用本地分析目录 ``2026-10-24-异环抽卡解析视频/analysis_code/weapon.py``
-及配套规则台账选用的逐件口径，不自动同步服务端机制。每件基础 S 概率 3%，
+每件基础 S 概率 3%，
 其中 UP 占 25%，基础 A 概率 7%；60 件保 S、80 件保 UP、10 件保 A。
 优先级为 UP 保底、S 保底、A 保底。A级保底不挤占 S，剩余概率全部给 A。
 
+计算指定 UP S 的花费时，自然抽取递推到 UP 保底前一件，未命中的概率计入保底当件。
 UP 同时清 S/UP 计数，非 UP S 只清 S。所有 S 均不清 A 计数；实际 A 才清 A，
 未出 A 的计数在 9 饱和，遇到 S 优先时继续等待 A。计数跨期继承。
 综合概率使用抽取前状态 ``(连续未出 S 件数, 连续未出 UP 件数, 连续未出 A 件数)``，
@@ -256,16 +260,21 @@ UP 同时清 S/UP 计数，非 UP S 只清 S。所有 S 均不清 A 计数；实
 .. code-block:: python
 
    from GGanalysis.games.neverness_to_everness import (
-       up_5star_weapon, weapon_stationary_rates,
+       up_5star_weapon, common_4star_weapon, weapon_stationary_rates,
    )
 
    first = up_5star_weapon()
    five = up_5star_weapon(item_num=5)
    conditional = up_5star_weapon(item_pity=20, up_pity=70)
+   a = common_4star_weapon.joint(3, high_pity=(20, 70), item_pity=5)
    rates = weapon_stationary_rates()
    # S 包含 UP；互斥品质为 S/A/B，不能再加一次 UP。
    assert abs(rates["5star"] + rates["A"] + rates["B"] - 1) < 1e-11
    assert abs(rates["UP"] - 1 / first.exp) < 1e-11
+
+``common_4star_weapon`` 按件计算 A 级弧盘，默认卷积长期相邻间隔。
+``.joint()`` 用 ``high_pity=(S 进度, UP 进度)`` 和 ``item_pity`` 的 A 级进度精算，
+见 :ref:`joint_pity_model`。两项高星进度相同时可传一个整数。
 
 长期 S、UP、A、B 综合概率分别约为 4.1981424982%、1.6830092953%、
 13.4752295660%、82.3266279358%。这些是每件长期率，不是指定预算的获得概率。
@@ -395,12 +404,14 @@ API
 偏差约 0.05465 个百分点，略超一位小数的通常舍入界限；原因未明，保留原始
 显示值与计算值的差异，不调整权重或强制归一化来拟合显示表。
 
-从仓库根目录运行以下命令，将沿用 ``DrawDistribution`` 双图模板输出四期主载具
-的环石柱状分布与无填充 CDF，保存 PNG/SVG 到 ``figure/``；期望合并至左上角说明。
+从仓库根目录运行以下命令，在 ``figure/`` 中生成各期主载具的 PNG 和 SVG。
 
 .. code-block:: bash
 
-   python -m GGanalysis.games.neverness_to_everness.figure_plot_blind_box
+   python -m GGanalysis.games.neverness_to_everness.figure_plot
+
+``plot_blind_box(version="1.1", target=0)`` 返回指定奖品的花费双图。
+上图显示各档首次获得奖品的概率，下图显示累计概率。横轴为累计消耗的环石。
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel
    :members: __call__, expectations
@@ -413,7 +424,7 @@ API
 .. autofunction:: GGanalysis.games.neverness_to_everness.gacha_kernel.build_nte_analysis
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel
-   :members: __call__, stationary_probability, cosmetics
+   :members: __call__, moments, stationary_probability, cosmetics
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel
    :members: __call__, stationary_start_dist, stationary_probability, revisit_expectation
@@ -422,6 +433,6 @@ API
    :members:
 
 .. autoclass:: GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel
-   :members: __call__
+   :members: __call__, moments
 
 .. autofunction:: GGanalysis.games.neverness_to_everness.stationary_statistic.weapon_stationary_rates

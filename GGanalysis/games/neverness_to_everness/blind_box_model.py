@@ -121,11 +121,14 @@ class NTEBlindBoxModel(GachaModel):
                 break
         if not np.isclose(pmf.sum(), 1.0, rtol=0, atol=1e-12):
             raise ArithmeticError("盲盒递推概率质量不守恒")
+        dist = FiniteDist(pmf, tail_mass=0.0)
         if unit == "pull":
-            return FiniteDist(pmf, tail_mass=0.0)
-        prices = self.costs[unit][drawn:]
-        cumulative_costs = np.r_[0, np.cumsum(prices)]
-        return FiniteDist(np.bincount(cumulative_costs, weights=pmf), tail_mass=0.0)
+            return dist
+        return dist.map_cost(self._cumulative_costs(unit, drawn))
+
+    def _cumulative_costs(self, unit: str, drawn: int) -> np.ndarray:
+        """从当前进度继续抽取的新增花费，第 0 项为零。"""
+        return np.r_[0, np.cumsum(self.costs[unit][drawn:])]
 
     def expectations(self, target: int, item_num: int = 1,
                      remaining: Sequence[int] | None = None) -> dict[str, float]:
@@ -137,7 +140,7 @@ class NTEBlindBoxModel(GachaModel):
         dist = self(target, item_num, remaining=remaining)
         drawn = 0 if remaining is None else self.total - sum(remaining)
         result = {"pull": dist.exp}
-        for unit, prices in self.costs.items():
-            cumulative = np.r_[0, np.cumsum(prices[drawn:])]
+        for unit in self.costs:
+            cumulative = self._cumulative_costs(unit, drawn)
             result[unit] = float(np.dot(dist.dist, cumulative[:len(dist)]))
         return result

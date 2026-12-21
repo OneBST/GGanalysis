@@ -23,10 +23,12 @@
      - 底层保底，每次底层成功后以固定概率成为目标
    * - ``DualPityBernoulliModel``
      - 两层保底后，再以固定概率筛选目标
+   * - :doc:`joint_pity` 中的 ``JointPityModel``
+     - 高星与低星共用抽次，低星支持长期卷积近似和逐抽联合计算
    * - ``CouponCollectorModel``
-     - 每次等概率获得一种物品，计算集齐指定种类数所需次数
+     - 每抽按固定概率获得组内物品，计算集齐指定种类数所需次数
    * - ``PityCouponCollectorModel``、``DualPityCouponCollectorModel``
-     - 一层或两层保底后等概率获得一种物品，计算集齐所需抽数
+     - 一层或两层保底后按固定概率获得组内物品，计算集齐所需抽数
    * - ``GeneralCouponCollectorModel``
      - 每抽各物品概率可不同，按物品名称指定已拥有和目标集合
 
@@ -47,34 +49,100 @@
    result = collection(init_item=["A"], target_item=["A", "B"])
    assert abs(result.exp - 1 / 0.3) < 1e-8
 
-调用约定与边界
+参数与结果
 --------------------------------------
 
-``GachaModel`` 是空基类，只提供类型层级，不强制子类签名。
-``CommonGachaModel`` 提供抽卡层组合和多目标计算，其典型参数为：
+* ``item_num`` 为目标数。正目标数时，``multi_dist=True`` 返回从零件到目标件数
+  的累计花费分布列表。``CommonGachaModel`` 对零目标直接返回 ``FiniteDist([1])``。
+* ``item_pity`` 为连续未出底层道具的抽数，``up_pity`` 通常按底层道具个数计。
+* 等概率集齐用 ``initial_types`` 和 ``target_types`` 指定已有种数和目标总种数；
+  不等概率集齐用 ``init_item`` 和 ``target_item`` 指定集合。已经达标时花费为零。
+* ``BernoulliGachaModel`` 用 ``calc_pull`` 限定抽数，剩余概率记在 ``tail_mass``。
+  省略上限时，按第 k 次成功所需抽数在表外的期望占比确定长度，再生成一次概率表。
+  保留完整期望和方差，用二项分布直接计算尾质量。
 
-* ``item_num``：需要获得的目标个数。
-* ``multi_dist``：为真且目标数大于零时，返回从索引 0 到 ``item_num`` 的
-  累计花费分布列表；索引 0 是零花费分布。
-* ``item_pity``：当前已经连续未获得底层道具的抽数，不是下一抽的编号。
-* ``up_pity``：上层保底进度，通常以底层道具次数计，不应当作抽数。
+组内等概率集齐
+--------------------------------------
 
-当前 ``CommonGachaModel(item_num=0, multi_dist=True)`` 仍直接返回
-``FiniteDist([1])``，不是单元素列表。调用者应单独处理零目标。
-集齐模型使用 ``initial_types`` / ``target_types`` 或 ``init_item`` / ``target_item``，
-不套用普通多目标参数。等概率集齐的 ``target_types`` 表示累计拥有多少种，包含已拥有种类。
-``BernoulliGachaModel`` 使用 ``calc_pull`` 指定计算上限，不提供 ``multi_dist``。
+``CouponCollectorModel``、``PityCouponCollectorModel`` 和 ``DualPityCouponCollectorModel``
+都可用关键字参数 ``group_p`` 指定组内总概率，默认为 1。无保底时每抽判定一次，
+有保底时在最后一层保底命中后判定。组内共 m 种，已有 j 种时，本次判定获得
+新种类的概率为 :math:`g(m-j)/m`，其中 g 为 ``group_p``。
 
-设首次条件花费分布为 ``c``，完全重置后的花费分布为 ``f``，则
-``CommonGachaModel`` 对正整数 ``n`` 返回 ``c * f ** (n - 1)``。
-这要求首次花费与后续周期独立，后续周期之间独立同分布。
-若获得目标后仍继承影响未来的状态，不能直接套用此组合，见
-:doc:`../start_using/stateful_models`。
+.. code-block:: python
 
-自动截断模型的 ``e_error`` 通常控制期望相对误差，不能当作每个概率点的误差上限。
-``max_dist_len`` 是迭代停止阈值，倍增搜索可能超过该值。
-``BernoulliGachaModel`` 自动长度模式会记录理论期望、方差和尾部质量；显式
-``calc_pull`` 模式不附带这些理论统计量。截断对象的统计解释见 :doc:`basic_tools`。
+   from GGanalysis import PityCouponCollectorModel
+
+   # 每两抽获得一件高星物品。两个目标各占高星的 35%。
+   model = PityCouponCollectorModel([0, 0, 1], 2, group_p=0.7)
+   ds = model(multi_dist=True, calc_pull=4)
+   assert abs(ds[1].cdf[2] - 0.7) < 1e-12
+   assert abs(ds[2].cdf[4] - 0.7 * 0.35) < 1e-12
+
+.. _model_pull_budget:
+
+只计算预算内的概率
+--------------------------------------
+
+``calc_pull=B`` 包含第 B 抽。保底伯努利模型、双重保底伯努利模型和三种等概率集齐模型
+同时支持 ``calc_pull`` 与 ``multi_dist``。预算外未达标的概率保存在 ``tail_mass``，
+``exp``、``var`` 仍为完整花费的期望和方差。底层输入已经截断时只计算共同覆盖的部分。
+
+.. code-block:: python
+
+   from GGanalysis import PityBernoulliModel, PityCouponCollectorModel
+
+   # 每两抽出现一次高星，每次高星有一半概率是目标。
+   model = PityBernoulliModel([0, 0, 1], 0.5)
+   d = model(1, calc_pull=3)
+   assert len(d) == 4 and d.cdf[3] == 0.5 and d.tail_mass == 0.5
+   assert d.exp == 4 and d.var == 8
+
+   # 已有一种，一次求出到达各个总种数的分布。
+   collect = PityCouponCollectorModel([0, 0, 1], 4)
+   ds = collect(initial_types=1, target_types=3, multi_dist=True, calc_pull=6)
+   assert len(ds) == 4 and ds[1].exp == 0
+   assert ds[2].cdf[2] == 0.75
+   assert ds[3].cdf[4] == 0.375
+
+集齐列表下标为总种数，已达到的各档均为零花费。非等概率集合
+``GeneralCouponCollectorModel`` 可用 ``calc_pull`` 查询指定集合，保留完整期望；
+各物品的身份会影响概率，仍按目标集合单独查询。
+
+计算方式
+--------------------------------------
+
+对重置后各周期独立的模型，设首次条件分布为 ``c``，后续重置周期分布为 ``f``，获得 n 件的花费分布为
+``c * f ** (n - 1)``。首次花费与后续周期独立，后续周期独立同分布。
+有跨次状态依赖时，见 :doc:`../start_using/stateful_models`。
+
+通常只需指定目标份数。已知预算时传入 ``calc_pull``，保底伯努利和等概率集齐模型
+会一次递推到指定抽次。省略预算时，单阶段筛选或查询所有阶段使用自动选长的定长递推。
+只求最终集齐分布时，多阶段使用生成函数 FFT。独立重复获取同一目标只求最终分布时使用卷积幂。
+
+``e_error`` 控制期望等收敛检查，``max_dist_len`` 是停止继续扩展的阈值，
+实际长度可能更长。算法细节见 :ref:`geometric_algorithms`，截断说明见 :doc:`basic_tools`。
+
+只求期望与方差
+--------------------------------------
+
+普通保底、双重保底、伯努利筛选和等概率集齐模型支持 ``moments``。
+调用 ``model(...).exp`` 会先生成抽数分布；若只需均值与方差，
+``moments`` 沿层传播矩，省去多件卷积和集齐的 FFT。
+不等概率集齐的期望查询见 :doc:`coupon_collection`。
+
+.. code-block:: python
+
+   from GGanalysis import DualPityModel, PityCouponCollectorModel
+
+   model = DualPityModel([0, 0.5, 1], [0, 0.5, 1])
+   mean, variance = model.moments(2, item_pity=1, up_pity=0)
+   assert mean == 4.0
+   collect = PityCouponCollectorModel([0, 0.5, 1], 2)
+   assert collect.moments(initial_types=0) == (4.5, 5.25)
+   assert collect.moments(initial_types=2) == (0., 0.)
+
+已有分布可直接读取 ``exp``、``var`` 和 ``cdf``。
 
 API
 --------------------------------------
@@ -93,30 +161,37 @@ API
 
 .. autoclass:: GGanalysis.basic_models.PityModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.PityBernoulliModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityBernoulliModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.CouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.PityCouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.DualPityCouponCollectorModel
    :members:
+   :inherited-members: CommonGachaModel
    :special-members: __call__
 
 .. autoclass:: GGanalysis.basic_models.GeneralCouponCollectorModel
