@@ -176,10 +176,13 @@ CDF 的第 t 项为花费不超过 t 的概率。``quantile_point(q)`` 搜索 CD
 --------------------------------------
 
 ``independent_item_num_dist(f_dist, pull, c_dist=None)`` 计算固定抽数内的目标数量。
-每次等待花费须为正整数，首件使用 ``c_dist``，后续周期独立同分布。
+每次等待花费须为正整数。首件使用 ``c_dist``，省略时与 ``f_dist`` 相同。
+后续各次等待独立同分布，并且与首次等待独立。传入 ``multi_dist=True`` 可同时查询
+0 至 pull 抽的数量分布。先抽光锥再抽角色的例子见 :doc:`../start_using/sequential_pools`。
 有状态继承时使用 :doc:`state_distribution` 中的 ``stateful_item_num_dist``。
 
 已有前 k 件的累计花费分布时，可用 ``calc_item_num_dist`` 相邻作差。
+列表第 0 项用 ``FiniteDist.delta(0)``，前置卡池花费只加到第 1 至 k 项。
 最后一项表示至少 k 件。两种方法都需要输入覆盖预算内的全部概率系数。
 
 .. code-block:: python
