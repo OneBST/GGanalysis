@@ -11,7 +11,16 @@
 
 ``common_4star.joint(3, high_pity=50, item_pity=8)`` 从六星进度 50、四星进度 8
 开始，精算三名四星的抽数分布，见 :ref:`joint_pity_model`。
-``both_up_5star`` 计算两名不同 UP 五星的集齐时间，采用固定综合率。
+单抽获得两名 UP 五星中任意一名的概率按五星综合率的一半计算，组内等概率。
+``both_up_5star`` 使用 ``CouponCollectorModel``，``initial_types=1`` 表示已经获得其中一名。
+
+.. code-block:: python
+
+   from GGanalysis.games import reverse_1999 as RV
+
+   ds = RV.both_up_5star(multi_dist=True, calc_pull=300)
+   print(ds[2].cdf[300])  # 300 抽内集齐两个角色的概率约 99.68%
+   print(ds[2].exp)       # 平均约 70.76 抽
 
 六星与常驻图鉴
 ------------------------

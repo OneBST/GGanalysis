@@ -2,16 +2,16 @@
     四星默认卷积长期间隔，joint_4star 保留五星进度和类别状态。
     当期 UP 与非 UP 候选互斥。
 
-    捕获明光采用双计数器猜想，B 计数器触发概率为拟合值，不代表已确认机制。
+    捕获明光的触发概率由小保底前的明光计数决定。
     常驻五星角色/武器类别入口包含平稳机制。
 '''
 import numpy as np
-from typing import Union
+from typing import Sequence, Union
 from GGanalysis.distribution_1d import FiniteDist, _cost_prefix, linear_p_increase
 from functools import cached_property
 from GGanalysis.markov import (
     StateSpace, TransitionBuilder, HitTransitionBuilder, HitProcessAnalysis,
-    ChainAnalysis, PriorityPityChain, StateRewards,
+    PriorityPityChain,
 )
 from GGanalysis.markov.transition import validate_steps
 from .four_star import FOUR_STAR_UP, joint_4star
@@ -28,7 +28,6 @@ __all__ = [
     'PITY_W5STAR',
     'PITY_W4STAR',
     'CR_P',
-    'CR_B_P',
 
     'common_5star',
     'common_4star',
@@ -64,10 +63,10 @@ PITY_4STAR = linear_p_increase(0.051, 9, 0.51, hard_pity=10)
 PITY_W5STAR = linear_p_increase(0.007, 63, 0.07, hard_pity=77)
 # 原神武器池4星保底概率表
 PITY_W4STAR = linear_p_increase(0.06, 8, 0.6, hard_pity=9)
-# 捕获明光计数器模型触发概率，此处定义为触发明光概率P，非等效UP概率。等效UP概率为 P+(1-P)/2=0.5+P/2
-CR_P = [0, 0, 0, 1]
-# 双计数器猜想：B 在 0～5 不触发，6～9 使用拟合值，10 起必触发。
-CR_B_P = [0, 0, 0, 0, 0, 0, 0.01, 0.05, 0.25, 0.99, 1]
+# 小保底直接触发明光的概率。剩余概率平分给普通 UP 和非 UP。
+_CR_RESET = 3
+CR_P = (0., 0., 0., 0., 0., 0., .01, .05, .25, 1.)
+
 
 # 5.0前命定值为2的定轨获取特定UP5星武器
 class ClassicGenshin5starEPWeaponModel(_IIDModel):
@@ -165,113 +164,83 @@ class ClassicGenshinCommon5starInUPpoolModel(_IIDModel):
 
 
 class CapturingRadianceModel(GachaModel):
-    """捕获明光双计数器猜想：五星层上的状态为 (A,B,大保底)。
+    """角色活动祈愿。五星层保留明光计数和大保底标记。
 
-    默认初态 A=1、B=3。小保底的直接明光概率取 cr_p[A] 与 cr_b_p[B]
-    较大者；默认 A 仅在 3 时强制触发，其他情况只由 B 控制。
-    未触发明光的剩余概率均分给普通不歪和歪；不是歪后救回概率。
-    普通不歪令 A-1、B-2（最低零），歪令 A+1、B+3；明光重置至 (1,3)。
-    大保底仅清除保证标记，不更新 A、B。B 参数为用户提供的拟合猜想。
-
-    pity5_p 是五星保底概率表；cr_p 长度为 4，cr_b_p 长度为 11，
-    最后一项均须为 1。B>=10 直接明光；歪后暂存的 B 最大为 12。
+    pity5_p 为五星保底表，cr_p 按明光计数 0～9 给出小保底直接触发明光的概率。
+    计数初始为 3，普通命中减 2，歪加 3，触发明光重置为 3，大保底不改变计数。
     """
-    def __init__(self, pity5_p=PITY_5STAR, cr_p=CR_P, *, cr_b_p=CR_B_P) -> None:
+
+    def __init__(self, pity5_p=PITY_5STAR, *, cr_p: Sequence[float] = CR_P) -> None:
         self.common_5star = PityModel(pity5_p)
-        self.cr_p = np.array(cr_p, dtype=float, copy=True)
-        self.cr_b_p = np.array(cr_b_p, dtype=float, copy=True)
-        for table, length in ((self.cr_p, 4), (self.cr_b_p, 11)):
-            if (table.shape != (length,) or not np.all(np.isfinite(table)) or
-                    np.any(table < 0) or np.any(table > 1) or table[-1] != 1):
-                raise ValueError("明光概率表须为指定长度的概率向量，末项为 1。")
-            table.flags.writeable = False
+        table = np.array(cr_p, dtype=float, copy=True)
+        if table.shape != (len(CR_P),) or not np.all((0 <= table) & (table <= 1)) or table[-1] != 1:
+            raise ValueError("明光概率表须覆盖计数 0～9，末项为 1。")
+        table.flags.writeable = False
+        self.cr_p = table
 
     @cached_property
     def _analysis(self) -> HitProcessAnalysis:
-        full = StateSpace.from_shape([4, 13, 2])
-        boundary = StateSpace.from_shape([4, 13])
-        embed = [full.state_to_id([a, b, 0]) for a in range(4) for b in range(13)]
-        builder = HitTransitionBuilder(full, boundary, embed)
-        for a in range(4):
-            for b in range(13):
-                source = full.state_to_id([a, b, 0])
-                c = max(self.cr_p[a], self.cr_b_p[min(b, 10)])
-                builder.add_hit(source, boundary.state_to_id([1, 3]), c)
-                builder.add_hit(source, boundary.state_to_id([max(a-1, 0), max(b-2, 0)]), (1-c)/2)
-                if c < 1:
-                    builder.add_miss(source, full.state_to_id([a+1, b+3, 1]), (1-c)/2)
-                builder.add_hit(full.state_to_id([a, b, 1]), boundary.state_to_id([a, b]), 1)
+        size = len(self.cr_p)
+        full = StateSpace.from_shape([size, 2])
+        boundary = StateSpace.from_shape([size])
+        # 每次获得 UP 后回到小保底，边界状态的编号即为明光计数。
+        small = [full.state_to_id([counter, 0]) for counter in range(size)]
+        builder = HitTransitionBuilder(full, boundary, small)
+        for counter, prob in enumerate(self.cr_p):
+            ordinary_p = (1 - prob) / 2
+            builder.add_hit(small[counter], _CR_RESET, prob)
+            builder.add_hit(small[counter], max(0, counter - 2), ordinary_p)
+            builder.add_miss(small[counter], full.state_to_id([min(counter + 3, size - 1), 1]), ordinary_p)
+            builder.add_hit(full.state_to_id([counter, 1]), counter, 1.)
         return HitProcessAnalysis(builder.build(check=True), max_steps=2)
 
-    def _initial(self, up_pity: int, cr_counter: int, cr_counter_b: int) -> np.ndarray:
+    def _initial(self, up_pity: int, cr_counter: int) -> np.ndarray:
         validate_steps(cr_counter)
-        validate_steps(cr_counter_b)
-        if up_pity not in (0, 1) or cr_counter > 3 or cr_counter_b > 12:
-            raise ValueError("up_pity 为 0/1，A 为 0～3，B 为 0～12。")
-        if up_pity and cr_counter == 0:
-            raise ValueError("up_pity 数值与 cr_counter 数值矛盾")
-        return self._analysis.process.full_space.delta([cr_counter, cr_counter_b, int(up_pity)])
+        if up_pity not in (0, 1):
+            raise ValueError("up_pity 为 0 或 1。")
+        counter = min(cr_counter, len(self.cr_p) - 1)
+        return self._analysis.process.full_space.delta([counter, int(up_pity)])
 
     def _get_cr_5star_dist(self, item_num: int, up_pity: int = 0,
-                          cr_counter: int = 1, cr_counter_b: int = 3) -> FiniteDist:
+                          cr_counter: int = _CR_RESET) -> FiniteDist:
         return self._analysis.nth_state_dist(
-            item_num, self._initial(up_pity, cr_counter, cr_counter_b), method="direct",
+            item_num, self._initial(up_pity, cr_counter), method="direct",
         ).marginal_cost()
 
     def _to_pulls(self, count_dist: FiniteDist, item_pity: int) -> FiniteDist:
-        # 五星等待周期 IID，只有首个五星使用当前水位的条件分布。
-        f_dist = self.common_5star(1)
-        c_dist = self.common_5star(1, item_pity=item_pity)
-        return _random_sum(count_dist, f_dist, c_dist)
+        # 只有首个五星使用当前水位的条件分布。
+        return _random_sum(count_dist, self.common_5star(), self.common_5star(item_pity=item_pity))
 
-    def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0,
-                cr_counter: int = 1, cr_counter_b: int = 3) -> tuple[float, float]:
-        """返回累计抽数的 (期望, 方差)，初态与目标数同模型调用。
-
-        用状态核传播五星次数的矩，再按首个五星水位和后续独立周期换算抽数。
-        """
+    def moments(self, item_num: int = 1, item_pity: int = 0, up_pity: int = 0, *,
+                cr_counter: int = _CR_RESET) -> tuple[float, float]:
+        """返回累计抽数的期望和方差。初始水位、大小保底和明光计数与模型调用一致。"""
         if item_num == 0:
             return 0., 0.
-        count = self._analysis.moments(item_num, self._initial(up_pity, cr_counter, cr_counter_b))
+        count = self._analysis.moments(item_num, self._initial(up_pity, cr_counter))
         return _sum_moments(count, self.common_5star.moments(),
                             self.common_5star.moments(item_pity=item_pity))
 
-    @cached_property
-    def _small_pity_up_rate(self) -> float:
-        process = self._analysis.process
-        chain = ChainAnalysis(process.transition)
-        stationary = chain.long_run_state(self._initial(0, 1, 3))
-        small = (process.full_space.ids_to_states(np.arange(process.full_space.N))[:, 2] == 0)
-        up = np.asarray(process.hit.sum(axis=0)).ravel()
-        rewards = StateRewards(process.full_space, {"small": small, "small_up": small*up})
-        values = rewards.expectation(stationary)
-        return values["small_up"] / values["small"]
-
     def small_pity_up_rate(self) -> float:
-        """返回长期小保底 UP 胜率，不计大保底；默认拟合参数约为 0.5526916771。
-
-        为初态 (A=1,B=3) 所在长期类的结果，不是指定当前计数器的下一次胜率。
-        若需含大保底的五星 UP 比例，可用 1/(2-p) 转换本返回值 p。
-        """
-        return self._small_pity_up_rate
+        """长期小保底 UP 胜率。两次 UP 间只需一个五星，即本次小保底命中。"""
+        return float(self._analysis.steady_dist[1])
 
     def __call__(self, item_num: int = 1, multi_dist: bool = False, item_pity: int = 0,
-                 up_pity: int = 0, cr_counter: int = 1, cr_counter_b: int = 3) -> Union[FiniteDist, list]:
-        """返回获得 item_num 件 UP 的抽数分布，cr_counter 和 cr_counter_b 分别为 A、B。
+                 up_pity: int = 0, *, cr_counter: int = _CR_RESET) -> FiniteDist | list[FiniteDist]:
+        """返回获得 item_num 名 UP 角色的抽数分布。
 
-        item_pity 为五星水位，up_pity=1 为大保底。multi_dist=True 返回
-        0～item_num 件的分布列表；零件沿用旧接口，直接返回零花费 FiniteDist。
-        首次与后续 UP 之间保留 A、B 状态，不假设 UP 获得周期 IID。
+        item_pity 为五星垫抽数，up_pity=1 表示大保底。cr_counter 为明光计数，
+        默认 3，大于等于 9 时按 9 计算。连续获取多份时保留每次命中后的明光计数。
+        multi_dist=True 返回第 0 至 item_num 份的分布列表，零目标直接返回零花费分布。
         """
         validate_steps(item_num)
         if item_num == 0:
-            return FiniteDist([1])
-        initial = self._initial(up_pity, cr_counter, cr_counter_b)
+            return FiniteDist.delta(0)
         if not multi_dist:
-            joint = self._analysis.nth_state_dist(item_num, initial, method="direct")
-            return self._to_pulls(joint.marginal_cost(), item_pity)
-        return [FiniteDist([1])] + [self._to_pulls(joint.marginal_cost(), item_pity)
-                                   for joint in self._analysis.iter_state_dists(item_num, initial, method="direct")]
+            return self._to_pulls(self._get_cr_5star_dist(item_num, up_pity, cr_counter), item_pity)
+        initial = self._initial(up_pity, cr_counter)
+        stages = self._analysis.iter_state_dists(item_num, initial, method="direct")
+        return [FiniteDist.delta(0)] + [self._to_pulls(s.marginal_cost(), item_pity) for s in stages]
+
 
 class EpitomizedPathModel(GachaModel):
     """5.0 起的神铸定轨。已有武器池大保底只影响首把，满命定值优先。"""
@@ -324,7 +293,7 @@ classic_standard_5star_weapon_in_up = ClassicGenshinCommon5starInUPpoolModel(
     up_rate=0.75, standard_item=10, dp_length=800, need_type=1, pity_p=PITY_W5STAR)
 
 if __name__ == '__main__':
-    # print(up_5star_character(1, cr_counter=3).exp)
+    # print(up_5star_character(1, cr_counter=8).exp)
     # print(classic_up_5star_specific_weapon(1).exp)
     # print(common_5star(1).exp)
     # print(common_5star_weapon(1).exp*(2-0.375))

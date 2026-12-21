@@ -2,8 +2,8 @@ from GGanalysis.distribution_1d import linear_p_increase
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
 from GGanalysis.basic_models import (
-    DualPityBernoulliModel, DualPityCouponCollectorModel, DualPityModel,
-    GeneralCouponCollectorModel, PityBernoulliModel, PityCouponCollectorModel, PityModel,
+    CouponCollectorModel, DualPityBernoulliModel, DualPityCouponCollectorModel, DualPityModel,
+    PityBernoulliModel, PityCouponCollectorModel, PityModel,
 )
 
 __all__ = [
@@ -56,8 +56,8 @@ common_2star = JointPityModel(_chain, 4)
 # 定义获取UP物品模型
 up_6star = DualPityModel(PITY_6STAR, [0, 0.5, 1])
 specific_up_5star = JointPityModel(_chain, 1, target_share=0.5/2)
-# 定义集齐两个UP五星模型
-both_up_5star = GeneralCouponCollectorModel([P_5s/4, P_5s/4], ['up5star1', 'up5star2'])
+# 按固定五星综合率计算，两名 UP 各占五星的 25%。
+both_up_5star = CouponCollectorModel(2, group_p=P_5s / 2)
 # 常驻获取特定6星角色
 specific_standard_6star = PityBernoulliModel(PITY_6STAR, 1/11)
 # 定义集齐常驻

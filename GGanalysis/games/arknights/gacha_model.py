@@ -1,16 +1,17 @@
 """明日方舟国服寻访，规则日期和适用范围见同目录 GACHA_MECHANICS.md。"""
 from functools import cached_property
-from typing import Any, Literal, Union
+from typing import Literal
 
 import numpy as np
 from GGanalysis.distribution_1d import (
     FiniteDist, _cost_prefix, _geometric_recurrence, apply_fixed_rewards, cut_dist,
     linear_p_increase, p2dist, pad_zero,
 )
-from GGanalysis.gacha_layers import CouponCollectorLayer, PityLayer
 from GGanalysis.joint_pity import JointPityModel
 from GGanalysis.markov import PriorityPityChain
-from GGanalysis.basic_models import CommonGachaModel, PityBernoulliModel, PityModel, _independent_draws
+from GGanalysis.basic_models import (
+    CommonGachaModel, PityBernoulliModel, PityCouponCollectorModel, PityModel, _independent_draws,
+)
 from GGanalysis.state_distribution import StateDist, StateKernel
 
 __all__ = [
@@ -52,28 +53,6 @@ _LIMITED_SHARE = 0.35
 _SELECTION_PULLS = (150, 300)
 _GIFT_PULLS = 300
 _EXCHANGE_COST = 300
-
-class AKLimitModel(CommonGachaModel):
-    '''
-    方舟限定池同时获取限定6星及陪跑6星模型
-    
-    - ``total_item_types`` 道具的总类别数
-    - ``collect_item`` 收集道具的目标类别数
-    '''
-    def __init__(self, pity_p, p, total_item_types=2, collect_item=None, e_error=1e-8, max_dist_len=1e5) -> None:
-        super().__init__()
-        if collect_item is None:
-            collect_item = total_item_types
-        self.layers.append(PityLayer(pity_p))
-        # 直接按缺少的种类计算本次六星带来新角色的概率，避免中间等待分布截断。
-        self.layers.append(CouponCollectorLayer(total_item_types, collect_item, e_error, max_dist_len,
-                                               group_p=p))
-
-    def __call__(self, multi_dist: bool = False, item_pity=0, *args: Any, **kwds: Any) -> Union[FiniteDist, list]:
-        return super().__call__(1, multi_dist, item_pity, *args, **kwds)
-
-    def _build_parameter_list(self, item_pity: int = 0) -> list[dict]:
-        return [{'item_pity': item_pity}, {}]
 
 
 class HardTypePityDP:
@@ -498,4 +477,4 @@ new_first_dual_up_specific_6star = new_dual_up_specific_6star
 
 # 限定池自然出货。赠送和兑换由 *_with_rewards 处理。
 limited_up_6star = PityBernoulliModel(PITY_6STAR, _LIMITED_SHARE)
-limited_both_up_6star = AKLimitModel(PITY_6STAR, 2*_LIMITED_SHARE, total_item_types=2, collect_item=2)
+limited_both_up_6star = PityCouponCollectorModel(PITY_6STAR, 2, group_p=2 * _LIMITED_SHARE, e_error=1e-8)

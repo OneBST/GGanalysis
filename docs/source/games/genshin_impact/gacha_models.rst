@@ -19,7 +19,6 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 
    常驻五星角色、武器类别模型已包含“平稳机制”。普通 ``common_5star``
    仍表示任意五星。
-   明光双计数器和类别权重均为机制猜想/拟合模型，不代表官方确认参数。
 
 参数意义
 ------------------------
@@ -34,9 +33,7 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 
     - ``ep_pity`` 当前武器定轨模型的命定值状态；经典武器模型使用 ``fate_point``，二者不可混用
 
-    - ``cr_counter`` 「捕获明光」计数器，按当前模型状态定义取值；不等同于简单连歪次数
-
-    - ``cr_counter_b`` 明光 B 计数器，默认 3；仅知道 A 不能推断 B
+    - ``cr_counter`` 捕获明光计数，默认 3，达到 9 后下次小保底必触发明光
 
 基本模型
 ------------------------
@@ -143,43 +140,56 @@ GGanalysis 使用基本的抽卡模板模型结合 `原神抽卡系统参数 <ht
 .. code:: python
 
     import GGanalysis.games.genshin_impact as GI
-    # 原神角色池的计算
-    print('角色池在垫了20抽，有大保底，捕获明光计数器为2的情况下抽3个UP五星抽数的分布')
-    dist_c = GI.up_5star_character(item_num=3, item_pity=20, up_pity=1, cr_counter=2)
-    print('期望为', dist_c.exp, '方差为', dist_c.var, '分布为', dist_c.dist)
+    # 已垫 20 抽，当前大保底，明光计数为 6。
+    dist_c = GI.up_5star_character(item_num=3, item_pity=20, up_pity=1, cr_counter=6)
+    print(dist_c.exp, dist_c.var)
 
-捕获明光双计数器
+捕获明光
 ------------------------
 
-初始计数器为 A=1、B=3。普通小保底不歪令 A 减 1、B 减 2，最低为零；
-歪令 A 加 1、B 加 3；触发明光后重置为 (1,3)。大保底只清除保证标记，
-不改变两个计数器。A=3 时必定直接触发明光，其余 A 值下概率只由 B 决定：
-B=0～5 为零，6、7、8、9 分别为 1%、5%、25%、99%，B>=10 为 100%。
-B 概率为用户提供的拟合估计，保留在 ``CR_B_P`` 单处定义。
+角色活动祈愿共用明光计数，初始为 3。小保底普通命中 UP 时计数减 2，最低为 0。
+歪时计数加 3。触发明光后计数重置为 3。大保底必得 UP，计数保持不变。
 
-这里“触发概率”是直接明光分支的概率 c，而不是原本会歪时的救回概率。
-普通不歪、歪各占剩余概率 (1-c)/2；A、B 同时由结果更新，因此状态分布
-存在相关性，不能分别求分布后相乘。自定义 ``cr_p``、``cr_b_p`` 时取两者
-较大值；默认 A 表只有强制触发项。
+.. list-table:: 小保底五星的结果
+   :header-rows: 1
 
-模型在五星层使用 ``HitProcessAnalysis``，每件 UP 最多消耗两个五星，
-保留每次命中后的 (A,B) 联合状态。得到五星件数分布后，组合普通五星
-等待分布；只有首个五星使用 ``item_pity`` 条件分布。不会将 UP 周期当作 IID。
+   * - 明光计数
+     - 直接触发明光
+     - 本次五星为 UP
+   * - 0～5
+     - 0%
+     - 50%
+   * - 6
+     - 1%
+     - 50.5%
+   * - 7
+     - 5%
+     - 52.5%
+   * - 8
+     - 25%
+     - 62.5%
+   * - 9 及以上
+     - 100%
+     - 100%
+
+``CR_P`` 按明光计数存放直接触发明光的概率 c。其余概率由普通命中和歪均分，
+小保底 UP 概率为 :math:`(1+c)/2`。自定义 ``cr_p`` 时按计数从 0 到 9 传入十项概率，
+最后一项为 1。
+
+``HitProcessAnalysis`` 在五星层记录明光计数和大保底标记，每次获得 UP 后保留更新后的计数。
+多份 UP 的等待时间相互关联。先计算累计所需的五星数量，再换算成抽数。
+只有首次五星等待使用当前垫抽数。
 
 .. code-block:: python
 
    import GGanalysis.games.genshin_impact as GI
 
-   dist = GI.up_5star_character(
-       item_num=3, item_pity=20, up_pity=0, cr_counter=2, cr_counter_b=8,
-   )
-   print(dist.exp, dist.var)
-   p = GI.up_5star_character.small_pity_up_rate()
-   print(p)  # 默认拟合参数约为 0.5526916771149277
-
-``small_pity_up_rate`` 返回长期小保底 UP 胜率，不计大保底，不是指定当前
-计数器下的下一次胜率。若需要含大保底的五星 UP 比例，可自行转换为 1/(2-p)。
-指定初态的首件期望不能用长期概率倒数代替。
+   model = GI.up_5star_character
+   mean, var = model.moments(3, item_pity=20, cr_counter=8)
+   print(mean, var)
+   p = model.small_pity_up_rate()
+   print(p)          # 长期小保底胜率约 55.2710%
+   print(1 / (2-p))  # 计入大保底后，UP 占全部五星约 69.0947%
 
 .. autoclass:: GGanalysis.games.genshin_impact.CapturingRadianceModel
    :members: small_pity_up_rate

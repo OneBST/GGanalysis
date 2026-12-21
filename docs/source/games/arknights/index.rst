@@ -144,6 +144,8 @@
 
 .. autofunction:: GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards
 
+``limited_both_up_6star`` 使用 ``PityCouponCollectorModel``，组内总概率为 70%。
+``initial_types=1`` 表示已经获得其中一名，``multi_dist=True`` 返回从零种到两种的分布。
 以下入口只计自然抽取，适合对比。绘图时若已经在模型内计入兑换，直接使用返回分布，
 无需再设置 ``direct_exchange``。
 
@@ -182,16 +184,16 @@
 自定义抽卡模型例子
 ------------------------
 
-``AKDirectionalModel``、``AKHardPityModel`` 和 ``AKLimitModel`` 分别用于单次定向、
-旧类型保底和等概率集齐。以下示例均只计算自然抽取。
+单次定向使用 ``AKDirectionalModel``，旧类型保底使用 ``AKHardPityModel``，
+等概率集齐使用公共模型 ``PityCouponCollectorModel``。以下示例均只计算自然抽取。
 
 **假设六星仅有三人且等概率，求集齐三人的抽数**
 
 .. code:: python
 
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AKLimitModel, AKHardPityModel
-    triple_up_specific_6star = AKLimitModel(AK.PITY_6STAR, 1, total_item_types=3, collect_item=3)
+    from GGanalysis import PityCouponCollectorModel
+    triple_up_specific_6star = PityCouponCollectorModel(AK.PITY_6STAR, 3)
     dist = triple_up_specific_6star(item_pity=5) # （默认）期望集齐一轮，此前垫了5抽
     print('期望抽数为：{}'.format(dist.exp)) # 期望抽数为：188.63258247595024
     print('方差为：{}'.format(dist.var)) # 方差为：10416.175324956945
@@ -203,7 +205,6 @@
 
     import GGanalysis as gg
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AKLimitModel, AKHardPityModel
     # 六星100%概率，UP三个，故抽到目标UP六星的概率为1/3
     triple_up_specific_6star = gg.PityBernoulliModel(AK.PITY_6STAR, 1 / 3) # 尚未证实定向寻访是否存在类型硬保底机制，仅使用保底伯努利模型
     dist = triple_up_specific_6star(2) # 在定向寻访池期望抽到目标六星干员两次，此前没有垫抽
@@ -239,8 +240,8 @@
 .. code:: python
 
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AKLimitModel, AKHardPityModel
-    both_up_5star = AKLimitModel(AK.PITY_5STAR, 0.5, total_item_types=2, collect_item=2)
+    from GGanalysis import PityCouponCollectorModel
+    both_up_5star = PityCouponCollectorModel(AK.PITY_5STAR, 2, group_p=0.5)
     dist = both_up_5star()  # 期望在轮换单UP池中抽到两个UP的五星干员，此前没有垫抽
     print('期望抽数为：{}'.format(dist.exp))  # 期望抽数为：63.03402819816313
 
@@ -251,7 +252,7 @@
     # 添加定向选调前已知存在类型硬保底的卡池为标准寻访中的单UP和双UP池，其它卡池暂无证据表明存在此机制，此处仅为演示如何定义此类模型，不能当做机制参考
     import GGanalysis as gg
     import GGanalysis.games.arknights as AK
-    from GGanalysis.games.arknights.gacha_model import AKLimitModel, AKHardPityModel
+    from GGanalysis.games.arknights.gacha_model import AKHardPityModel
     # 假设定向寻访池存在类型硬保底机制
 
     # 六星100%概率，UP三个，故抽到目标UP六星的概率为1/3

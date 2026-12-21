@@ -211,10 +211,11 @@ class BernoulliGachaModel(GachaModel):
 
 
 class CouponCollectorModel(_CollectionModel):
-    '''均等概率集齐道具抽卡类'''
-    def __init__(self, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
+    """每抽以 group_p 的概率获得目标组内物品，item_types 种物品等概率。"""
+    def __init__(self, item_types, e_error=1e-6, max_dist_len=1e5, *,
+                 group_p: float = 1.) -> None:
         super().__init__()
-        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
+        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len, group_p=group_p))
     
     def __call__(self, initial_types: int = 0, target_types: int | None = None,
                  *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
@@ -225,11 +226,12 @@ class CouponCollectorModel(_CollectionModel):
         return [{'initial_types': initial_types, 'target_types': target_types}]
     
 class PityCouponCollectorModel(_CollectionModel):
-    '''道具保底均等概率集齐道具抽卡类'''
-    def __init__(self, pity_p, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
+    """每次底层命中以 group_p 的概率获得目标组内物品，item_types 种物品等概率。"""
+    def __init__(self, pity_p, item_types, e_error=1e-6, max_dist_len=1e5, *,
+                 group_p: float = 1.) -> None:
         super().__init__()
         self.layers.append(PityLayer(pity_p))
-        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
+        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len, group_p=group_p))
     
     def __call__(self, initial_types: int = 0, item_pity = 0, target_types: int | None = None,
                  *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:
@@ -244,12 +246,13 @@ class PityCouponCollectorModel(_CollectionModel):
         ]
     
 class DualPityCouponCollectorModel(_CollectionModel):
-    '''道具保底均等概率集齐道具抽卡类'''
-    def __init__(self, pity_p1, pity_p2, item_types, e_error = 1e-6, max_dist_len = 1e5) -> None:
+    """第二层每次命中以 group_p 的概率获得目标组内物品，item_types 种物品等概率。"""
+    def __init__(self, pity_p1, pity_p2, item_types, e_error=1e-6, max_dist_len=1e5, *,
+                 group_p: float = 1.) -> None:
         super().__init__()
         self.layers.append(PityLayer(pity_p1))
         self.layers.append(PityLayer(pity_p2))
-        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len))
+        self.layers.append(CouponCollectorLayer(item_types, None, e_error, max_dist_len, group_p=group_p))
     
     def __call__(self, initial_types: int = 0, item_pity = 0, up_pity: int = 0, target_types: int | None = None,
                  *, multi_dist: bool = False, calc_pull: int | None = None) -> FiniteDist | list[FiniteDist]:

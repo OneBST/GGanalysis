@@ -242,6 +242,8 @@ class CouponCollectorLayer(GachaLayer):
     def __init__(self, item_types: int, target_types: int | None = None,
                  e_error: float = 1e-6, max_dist_len: int = 100_000, *, group_p: float = 1.) -> None:
         super().__init__()
+        if not 0 < group_p <= 1:
+            raise ValueError("group_p 应在 (0, 1] 内")
         self.group_p = group_p
         self.types = item_types
         self.target_types = target_types

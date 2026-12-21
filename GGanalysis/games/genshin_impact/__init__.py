@@ -1,7 +1,7 @@
 """原神祈愿与圣遗物。"""
 
 from .gacha_model import (
-    __all__ as _gacha_all, PITY_5STAR, PITY_4STAR, PITY_W5STAR, PITY_W4STAR, CR_P, CR_B_P,
+    __all__ as _gacha_all, PITY_5STAR, PITY_4STAR, PITY_W5STAR, PITY_W4STAR, CR_P,
     common_5star, common_4star, joint_4star, standard_5star_character, standard_5star_weapon,
     up_5star_character, up_4star_character, up_4star_specific_character, common_5star_weapon,
     common_4star_weapon, up_5star_weapon, up_5star_ep_weapon, up_4star_weapon,

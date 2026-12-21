@@ -26,9 +26,9 @@
    * - :doc:`joint_pity` 中的 ``JointPityModel``
      - 高星与低星共用抽次，低星支持长期卷积近似和逐抽联合计算
    * - ``CouponCollectorModel``
-     - 每次等概率获得一种物品，计算集齐指定种类数所需次数
+     - 每抽按固定概率获得组内物品，计算集齐指定种类数所需次数
    * - ``PityCouponCollectorModel``、``DualPityCouponCollectorModel``
-     - 一层或两层保底后等概率获得一种物品，计算集齐所需抽数
+     - 一层或两层保底后按固定概率获得组内物品，计算集齐所需抽数
    * - ``GeneralCouponCollectorModel``
      - 每抽各物品概率可不同，按物品名称指定已拥有和目标集合
 
@@ -60,6 +60,24 @@
 * ``BernoulliGachaModel`` 用 ``calc_pull`` 限定抽数，剩余概率记在 ``tail_mass``。
   省略上限时，按第 k 次成功所需抽数在表外的期望占比确定长度，再生成一次概率表。
   保留完整期望和方差，用二项分布直接计算尾质量。
+
+组内等概率集齐
+--------------------------------------
+
+``CouponCollectorModel``、``PityCouponCollectorModel`` 和 ``DualPityCouponCollectorModel``
+都可用关键字参数 ``group_p`` 指定组内总概率，默认为 1。无保底时每抽判定一次，
+有保底时在最后一层保底命中后判定。组内共 m 种，已有 j 种时，本次判定获得
+新种类的概率为 :math:`g(m-j)/m`，其中 g 为 ``group_p``。
+
+.. code-block:: python
+
+   from GGanalysis import PityCouponCollectorModel
+
+   # 每两抽获得一件高星物品。两个目标各占高星的 35%。
+   model = PityCouponCollectorModel([0, 0, 1], 2, group_p=0.7)
+   ds = model(multi_dist=True, calc_pull=4)
+   assert abs(ds[1].cdf[2] - 0.7) < 1e-12
+   assert abs(ds[2].cdf[4] - 0.7 * 0.35) < 1e-12
 
 .. _model_pull_budget:
 
