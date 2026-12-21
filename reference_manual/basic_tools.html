@@ -167,6 +167,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/sequential_pools.html">多个卡池的顺序抽取与剩余预算</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
@@ -434,9 +435,12 @@ CDF 的第 t 项为花费不超过 t 的概率。<code class="docutils literal n
 <section id="id8">
 <h2>数量分布与集齐<a class="headerlink" href="#id8" title="此标题的永久链接">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">independent_item_num_dist(f_dist,</span> <span class="pre">pull,</span> <span class="pre">c_dist=None)</span></code> 计算固定抽数内的目标数量。
-每次等待花费须为正整数，首件使用 <code class="docutils literal notranslate"><span class="pre">c_dist</span></code>，后续周期独立同分布。
+每次等待花费须为正整数。首件使用 <code class="docutils literal notranslate"><span class="pre">c_dist</span></code>，省略时与 <code class="docutils literal notranslate"><span class="pre">f_dist</span></code> 相同。
+后续各次等待独立同分布，并且与首次等待独立。传入 <code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 可同时查询
+0 至 pull 抽的数量分布。先抽光锥再抽角色的例子见 <a class="reference internal" href="../start_using/sequential_pools.html"><span class="doc">多个卡池的顺序抽取与剩余预算</span></a>。
 有状态继承时使用 <a class="reference internal" href="state_distribution.html"><span class="doc">状态分布与状态核</span></a> 中的 <code class="docutils literal notranslate"><span class="pre">stateful_item_num_dist</span></code>。</p>
 <p>已有前 k 件的累计花费分布时，可用 <code class="docutils literal notranslate"><span class="pre">calc_item_num_dist</span></code> 相邻作差。
+列表第 0 项用 <code class="docutils literal notranslate"><span class="pre">FiniteDist.delta(0)</span></code>，前置卡池花费只加到第 1 至 k 项。
 最后一项表示至少 k 件。两种方法都需要输入覆盖预算内的全部概率系数。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.distribution_1d</span> <span class="kn">import</span> <span class="n">independent_item_num_dist</span>
 
