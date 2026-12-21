@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="平稳分布时概率的计算工具" href="stationary_distribution.html" /><link rel="prev" title="自定义抽卡模型" href="custom_gacha_model.html" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="平稳分布时概率的计算工具" href="stationary_distribution.html" /><link rel="prev" title="保留跨次状态的模型" href="stateful_models.html" />
 
     <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>检查抽卡计划可行性 - GGanalysis</title>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -291,8 +312,9 @@
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>给出的计算方法只适合于 <strong>每次获得道具独立同分布</strong> 的情况，对于大部分的抽卡游戏来说这个计算方法是准确的。
-此方法对于原神5.0版本后角色池抽卡不再适用，因为引入的「捕获明光」机制使得每次获得限定五星不再是独立的，采用此方法会低估概率。</p>
+此方法对于原神5.0版本后角色池抽卡不再适用，因为引入的「捕获明光」机制使得每次获得限定五星不再是独立的。误差方向取决于初始状态、预算及具体机制，不能统一断言。</p>
 </div>
+<p>保留状态并逐阶段限制预算的示例见 <a class="reference internal" href="stateful_models.html"><span class="doc">保留跨次状态的模型</span></a>。</p>
 </section>
 
         </article>
@@ -309,14 +331,14 @@
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="custom_gacha_model.html">
+          <a class="prev-page" href="stateful_models.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">自定义抽卡模型</div>
+                <div class="title">保留跨次状态的模型</div>
                 
               </div>
             </a>

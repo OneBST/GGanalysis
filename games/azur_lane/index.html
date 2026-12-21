@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -252,81 +273,85 @@
         <article role="main">
           <section id="id1">
 <h1>碧蓝航线抽卡模型<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p>GGanalysis 提供的预定义模型没有考虑 200 抽天井的情况，如需考虑此情况请参照此 <a class="reference internal" href="#azur-lane-hard-pity-example"><span class="std std-ref">示例代码</span></a> 。
-碧蓝航线的预定义抽卡模型按卡池 <strong>彩 金 紫</strong> 道具数量进行模型命名，例如1彩2金3紫模型命名为 <code class="docutils literal notranslate"><span class="pre">model_1_2_3</span></code>，此例中预定义的彩、金、紫道具名称分别为 <code class="docutils literal notranslate"><span class="pre">UR1</span></code> <code class="docutils literal notranslate"><span class="pre">SSR1</span></code> <code class="docutils literal notranslate"><span class="pre">SSR2</span></code> <code class="docutils literal notranslate"><span class="pre">SR1</span></code> <code class="docutils literal notranslate"><span class="pre">SR2</span></code> <code class="docutils literal notranslate"><span class="pre">SR3</span></code>。
-使用时输入初始道具收集状态和目标道具收集状态，模型以 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型返回所需抽数分布。</p>
-</div>
+<p><strong>理论模型</strong></p>
 <section id="id2">
-<h2>参数意义<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">init_item</span></code> 初始道具收集状态，一个包含了已经拥有哪些道具的字符串列表，由于 sphinx autodoc 的 <a class="reference external" href="https://github.com/sphinx-doc/sphinx/issues/9342">bug</a> 在下面没有显示</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">target_item</span></code> 目标道具收集状态，一个包含了目标要收集哪些道具的字符串列表</p></li>
-</ul>
-</div></blockquote>
+<h2>按单舰概率计算<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>建造一次最多获得一艘船。<code class="docutils literal notranslate"><span class="pre">GeneralCouponCollectorModel</span></code> 接受每艘目标舰船的
+单次建造概率，未列入的概率归入其他结果。所有目标的概率之和可以小于 1。
+<code class="docutils literal notranslate"><span class="pre">init_item</span></code> 为已持有的舰船，<code class="docutils literal notranslate"><span class="pre">target_item</span></code> 为需要集齐的舰船，省略时默认集齐全部。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">GeneralCouponCollectorModel</span>
+
+<span class="n">rates</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;UR1&quot;</span><span class="p">:</span> <span class="mf">0.012</span><span class="p">,</span> <span class="s2">&quot;SSR1&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span> <span class="s2">&quot;SSR2&quot;</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span> <span class="s2">&quot;SR1&quot;</span><span class="p">:</span> <span class="mf">0.025</span><span class="p">}</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="n">GeneralCouponCollectorModel</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="nb">list</span><span class="p">(</span><span class="n">rates</span><span class="p">))</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">pool</span><span class="p">(</span><span class="n">target_item</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;SSR1&quot;</span><span class="p">,</span> <span class="s2">&quot;SSR2&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">both</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">200</span><span class="p">])</span>  <span class="c1"># 平均 210 次，200 次内集齐约 62.18%</span>
+
+<span class="c1"># 已从其他途径获得第二艘金船，计算其余三艘的自然建造次数。</span>
+<span class="n">remaining</span> <span class="o">=</span> <span class="n">pool</span><span class="p">(</span><span class="n">init_item</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;SSR2&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
 </section>
-<section id="id3">
-<h2>预定义模型<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<section id="azur-lane-hard-pity-example">
+<span id="id3"></span><h2>累计 200 次领取一艘彩船<a class="headerlink" href="#azur-lane-hard-pity-example" title="此标题的永久链接">#</a></h2>
+<p>每艘目标只需一份。领取和自然建造可在同一次发生。领取前要求全部目标，
+领取后只要求其余目标。下标为从当前进度起新增的建造次数。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">GeneralCouponCollection</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;UR1&quot;</span><span class="p">,</span> <span class="s2">&quot;SSR1&quot;</span><span class="p">,</span> <span class="s2">&quot;SSR2&quot;</span><span class="p">,</span> <span class="s2">&quot;SR1&quot;</span><span class="p">]</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">GeneralCouponCollection</span><span class="p">([</span><span class="mf">0.012</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">],</span> <span class="n">names</span><span class="p">)</span>
+<span class="n">budget</span><span class="p">,</span> <span class="n">built</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">0</span>
+<span class="n">owned</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode_state_number</span><span class="p">([])</span>
+<span class="n">reward</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode_state_number</span><span class="p">([</span><span class="s2">&quot;UR1&quot;</span><span class="p">])</span>
+<span class="n">cdf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_collection_p</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">init_state</span><span class="o">=</span><span class="n">owned</span><span class="p">)</span>
+<span class="n">with_reward</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_collection_p</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">init_state</span><span class="o">=</span><span class="n">owned</span> <span class="o">|</span> <span class="n">reward</span><span class="p">)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">200</span> <span class="o">-</span> <span class="n">built</span><span class="p">)</span>
+<span class="n">cdf</span><span class="p">[</span><span class="n">start</span><span class="p">:]</span> <span class="o">=</span> <span class="n">with_reward</span><span class="p">[</span><span class="n">start</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cdf</span><span class="p">[</span><span class="mi">200</span><span class="p">])</span>  <span class="c1"># 约 61.78%</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">built</span></code> 表示本期已累计的建造次数。上例从零持有开始，领取后仍可能缺少其他舰船。</p>
+</section>
+<section id="id4">
+<h2>六组等权预设<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>名称中的三个数字依次为彩、金、紫目标数。彩船单艘 1.2%，全部金船均分 2%，
+全部紫船均分 2.5%。同一预设内只改变收集目标不会重新分配单舰概率。
+六组预设只计算自然建造，累计领取、活动兑换和海域打捞单独处理。</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_1_1_3">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_1_1_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_1_1_3" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_1_1_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_1_1_3" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_0_3_2">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_3_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_3_2" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_3_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_3_2" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_0_2_3">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_3" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_3" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_0_2_2">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_2" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_2" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_0_2_1">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_1" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_2_1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_1" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.azur_lane.gacha_model.model_0_1_1">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_1_1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_1_1" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">model_0_1_1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.azur_lane.gacha_model.model_0_1_1" title="永久链接至目标">#</a></dt>
 <dd><p>不均等概率集齐道具抽卡类</p>
 </dd></dl>
 
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.azur_lane</span> <span class="k">as</span> <span class="nn">AL</span>
-<span class="c1"># 碧蓝航线2金3紫卡池在已有1金0紫的情况下集齐剩余1金及特定2紫的情况</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AL</span><span class="o">.</span><span class="n">model_0_2_3</span><span class="p">(</span><span class="n">init_item</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;SSR1&#39;</span><span class="p">],</span> <span class="n">target_item</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;SSR1&#39;</span><span class="p">,</span> <span class="s1">&#39;SSR2&#39;</span><span class="p">,</span> <span class="s1">&#39;SR1&#39;</span><span class="p">,</span> <span class="s1">&#39;SR2&#39;</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望为&#39;</span><span class="p">,</span> <span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="s1">&#39;方差为&#39;</span><span class="p">,</span> <span class="n">dist</span><span class="o">.</span><span class="n">var</span><span class="p">,</span> <span class="s1">&#39;分布为&#39;</span><span class="p">,</span> <span class="n">dist</span><span class="o">.</span><span class="n">dist</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="azur-lane-hard-pity-example">
-<span id="id4"></span><h2>处理天井示例代码<a class="headerlink" href="#azur-lane-hard-pity-example" title="此标题的永久链接">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis</span> <span class="k">as</span> <span class="nn">gg</span>
-<span class="kn">import</span> <span class="nn">GGanalysis.games.azur_lane</span> <span class="k">as</span> <span class="nn">AL</span>
-<span class="c1"># 对于 1_1_3 带200天井的情况，需要单独处理</span>
-<span class="n">dist_0</span> <span class="o">=</span> <span class="n">AL</span><span class="o">.</span><span class="n">model_1_1_3</span><span class="p">(</span><span class="n">target_item</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;UR1&#39;</span><span class="p">,</span> <span class="s1">&#39;SSR1&#39;</span><span class="p">])</span>  <span class="c1"># 未触发200天井时</span>
-<span class="n">dist_1</span> <span class="o">=</span> <span class="n">AL</span><span class="o">.</span><span class="n">model_1_1_3</span><span class="p">(</span><span class="n">target_item</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;SSR1&#39;</span><span class="p">])</span>  <span class="c1"># 触发200天井时</span>
-<span class="n">cdf_0</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">dist2cdf</span><span class="p">(</span><span class="n">dist_0</span><span class="p">)</span>
-<span class="n">cdf_1</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">dist2cdf</span><span class="p">(</span><span class="n">dist_1</span><span class="p">)</span>
-<span class="n">cdf_0</span> <span class="o">=</span> <span class="n">cdf_0</span><span class="p">[:</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cdf_0</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">cdf_1</span><span class="p">))]</span>
-<span class="n">cdf_1</span> <span class="o">=</span> <span class="n">cdf_1</span><span class="p">[:</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cdf_0</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">cdf_1</span><span class="p">))]</span>
-<span class="n">cdf_0</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span> <span class="o">=</span> <span class="n">cdf_1</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span>
-<span class="c1"># 此时 cdf_0 就是含天井的累积概率密度函数</span>
-</pre></div>
-</div>
 </section>
 </section>
 
@@ -393,8 +418,9 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">碧蓝航线抽卡模型</a><ul>
-<li><a class="reference internal" href="#id2">参数意义</a></li>
-<li><a class="reference internal" href="#id3">预定义模型</a><ul>
+<li><a class="reference internal" href="#id2">按单舰概率计算</a></li>
+<li><a class="reference internal" href="#azur-lane-hard-pity-example">累计 200 次领取一艘彩船</a></li>
+<li><a class="reference internal" href="#id4">六组等权预设</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.azur_lane.gacha_model.model_1_1_3"><code class="docutils literal notranslate"><span class="pre">gacha_model.model_1_1_3()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.azur_lane.gacha_model.model_0_3_2"><code class="docutils literal notranslate"><span class="pre">gacha_model.model_0_3_2()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.azur_lane.gacha_model.model_0_2_3"><code class="docutils literal notranslate"><span class="pre">gacha_model.model_0_2_3()</span></code></a></li>
@@ -403,7 +429,6 @@
 <li><a class="reference internal" href="#GGanalysis.games.azur_lane.gacha_model.model_0_1_1"><code class="docutils literal notranslate"><span class="pre">gacha_model.model_0_1_1()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#azur-lane-hard-pity-example">处理天井示例代码</a></li>
 </ul>
 </li>
 </ul>

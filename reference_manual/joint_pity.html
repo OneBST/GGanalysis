@@ -1,0 +1,489 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="抽卡层" href="gacha_layers.html" /><link rel="prev" title="基础抽卡模型" href="basic_models.html" />
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>高低星联合保底 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../games/index.html">支持的游戏</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/reference_manual/joint_pity.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="joint-pity-model">
+<span id="id1"></span><h1>高低星联合保底<a class="headerlink" href="#joint-pity-model" title="此标题的永久链接">#</a></h1>
+<p>同一个低星目标有两个入口。默认调用按长期相邻两次获得目标的间隔做独立同分布
+（IID）近似，适合快速计算多份分布。已知垫抽、需要精确分位点或高星会重置
+低星保底时，用 <code class="docutils literal notranslate"><span class="pre">joint</span></code> 保留每次出货后的进度。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.wuthering_waves</span> <span class="kn">import</span> <span class="n">up_4star_specific_character</span> <span class="k">as</span> <span class="n">target</span>
+
+<span class="n">fast</span> <span class="o">=</span> <span class="n">target</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>                         <span class="c1"># 长期相邻间隔的三次自卷积</span>
+<span class="n">fresh</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">joint</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>                  <span class="c1"># 高低星进度均为零</span>
+<span class="n">current</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">joint</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">high_pity</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">up_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">mean</span><span class="p">,</span> <span class="n">var</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">joint_moments</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">high_pity</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">up_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">current</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+</pre></div>
+</div>
+<section id="id2">
+<h2>起点与精度<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target()</span></code> 从长期刚获得目标后开始。高星进度按实际命中目标后的状态混合。
+<code class="docutils literal notranslate"><span class="pre">target(n)</span></code> 把这份间隔分布卷积 n 次。传入低星进度或 UP 保底时只调整首件。
+只知道非零低星进度时，按观察到该进度的平稳分布混合高星进度。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target.joint(n)</span></code> 从零进度或给定进度开始。高星抢占、重置或顺延低星，
+同星级其他物品消耗保底，均按卡池规则逐抽处理。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target.joint(n,</span> <span class="pre">start=&quot;after_target&quot;)</span></code> 与默认调用使用相同的长期起点。
+单件分布一致，多件期望也一致。相邻间隔可能相关，方差和分位点可以不同。</p></li>
+</ul>
+<p>例如《鸣潮》从长期刚获得四星后再抽 7 件任意四星，均值均为 57.35 抽。
+73 抽内达成的概率，默认卷积为 94.04%，联合计算为 95.18%，
+对应的 95% 分位点分别是 74 和 73 抽。</p>
+<p>只求期望和方差时，<code class="docutils literal notranslate"><span class="pre">moments</span></code> 按独立间隔累加，<code class="docutils literal notranslate"><span class="pre">joint_moments</span></code> 按剩余件数
+递推联合状态的矩。二者都不生成抽数分布。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.wuthering_waves</span> <span class="kn">import</span> <span class="n">common_4star</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">common_4star</span><span class="o">.</span><span class="n">joint</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;after_target&quot;</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">73</span><span class="p">,</span> <span class="n">tail_tol</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">p_sum</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">tail_mass</span><span class="p">)</span>  <span class="c1"># 73 抽内已达标和未达标的概率</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">var</span><span class="p">)</span>          <span class="c1"># 完整等待时间的期望和方差</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>构造模型<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">JointPityModel</span><span class="p">,</span> <span class="n">PriorityPityChain</span>
+
+<span class="c1"># 高星优先，出高星同时重置低星进度</span>
+<span class="n">chain</span> <span class="o">=</span> <span class="n">PriorityPityChain</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="mf">.4</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">extra_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">remove_pity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">low</span> <span class="o">=</span> <span class="n">JointPityModel</span><span class="p">(</span><span class="n">chain</span><span class="p">)</span>
+<span class="n">any_up</span><span class="p">,</span> <span class="n">specific_up</span> <span class="o">=</span> <span class="n">low</span><span class="o">.</span><span class="n">featured</span><span class="p">(</span><span class="mf">.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># 歪后下一件低星必为三件 UP 之一</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specific_up</span><span class="o">.</span><span class="n">joint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">high_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>未设 UP 组保底时可用 <code class="docutils literal notranslate"><span class="pre">low.featured(.5,</span> <span class="pre">3,</span> <span class="pre">guarantee=False)</span></code>。
+星级判定顺序、条件概率和固定周期由 <a class="reference internal" href="markov.html"><span class="doc">马尔可夫状态工具</span></a> 中的 <code class="docutils literal notranslate"><span class="pre">PriorityPityChain</span></code> 配置。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.joint_pity.</span></span><span class="sig-name descname"><span class="pre">JointPityModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.priority_pity.PriorityPityChain" title="GGanalysis.markov.priority_pity.PriorityPityChain"><span class="pre">PriorityPityChain</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_share</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel" title="永久链接至目标">#</a></dt>
+<dd><p>固定卡池的低星物品等待时间，支持长期 IID 近似与联合精算。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chain</strong> (<a class="reference internal" href="markov.html#GGanalysis.markov.priority_pity.PriorityPityChain" title="GGanalysis.markov.priority_pity.PriorityPityChain"><em>PriorityPityChain</em></a>) – 星级优先级、保底表以及高星是否重置低星。建议用 extra_state=0。</p></li>
+<li><p><strong>item_type</strong> (<em>int</em>) – 目标星级在保底表列表中的下标，默认 1 表示第二档。</p></li>
+<li><p><strong>target_share</strong> (<em>float</em>) – 目标占该星级的比例。有 UP 组保底时，表示目标在 UP 组内的比例。</p></li>
+<li><p><strong>up_rate</strong> (<em>float</em><em> or </em><em>None</em>) – 该星级小保底进入 UP 组的概率。歪后下一件同星级必为 UP。
+无此机制时省略，所有同星级结果按 target_share 独立选取。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">备注</p>
+<p>各初始进度下均须能最终抽到目标。组别抽签独立于星级进度。
+同星级非目标也重置该星级进度，其他 UP 同样清除组保底。
+高星是否重置低星进度由 chain 决定，高星不会清除低星 UP 组保底。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel.__call__" title="永久链接至目标">#</a></dt>
+<dd><p>默认将长期相邻目标间隔视作 IID，返回第 item_num 件的总抽数分布。</p>
+<p>item_pity、up_pity 只影响首件。非零低星进度按该进度下的平稳状态起算。
+multi_dist=True 返回第 0 至 item_num 件的 FiniteDist 列表。
+单个间隔计算至未完成质量不超过 1e-15 或 100000 抽。
+calc_pull 限制输出抽数，未收录概率保存在 tail_mass。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel.featured">
+<span class="sig-name descname"><span class="pre">featured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guarantee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel" title="GGanalysis.joint_pity.JointPityModel"><span class="pre">GGanalysis.joint_pity.JointPityModel</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel" title="GGanalysis.joint_pity.JointPityModel"><span class="pre">GGanalysis.joint_pity.JointPityModel</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel.featured" title="永久链接至目标">#</a></dt>
+<dd><p>返回任意 UP、指定 UP 两个模型。rate 为组占比，组内 count 件等权。</p>
+<p>guarantee=True 表示歪后下一件同星级物品必为 UP，否则每次独立抽签。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel.joint">
+<span class="sig-name descname"><span class="pre">joint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'zero'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'after_target'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'zero'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-15</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel.joint" title="永久链接至目标">#</a></dt>
+<dd><p>逐抽精算第 item_num 件目标的累计抽数，跨次保留联合状态。</p>
+<p>默认从零进度开始。item_pity、high_pity 分别为当前低星、最高星进度。
+有多档高星时，high_pity 也可按优先级传入所有更高档进度。
+有 UP 组保底时，up_pity=1 表示下一件该星级物品必在 UP 组内。
+<code class="docutils literal notranslate"><span class="pre">start=&quot;after_target&quot;</span></code> 从长期刚得到目标后的状态出发。</p>
+<p>返回 FiniteDist，multi_dist=True 返回第 0 至 item_num 件的分布列表。
+到总抽数 max_steps 或未完成质量不超过 tail_tol 时停止，tail_tol=0
+计算至指定步数。tail_mass 保留各自未达标质量，期望和方差不受截断影响。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel.joint_moments">
+<span class="sig-name descname"><span class="pre">joint_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'zero'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'after_target'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'zero'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel.joint_moments" title="永久链接至目标">#</a></dt>
+<dd><p>返回联合模型第 item_num 件的完整期望和方差，起点参数同 joint。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.joint_pity.JointPityModel.moments">
+<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.joint_pity.JointPityModel.moments" title="永久链接至目标">#</a></dt>
+<dd><p>IID 近似下的总抽数期望和方差，条件只作用于首件。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="gacha_layers.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">抽卡层</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="basic_models.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">基础抽卡模型</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">高低星联合保底</a><ul>
+<li><a class="reference internal" href="#id2">起点与精度</a></li>
+<li><a class="reference internal" href="#id3">构造模型</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel"><code class="docutils literal notranslate"><span class="pre">JointPityModel</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel.__call__"><code class="docutils literal notranslate"><span class="pre">JointPityModel.__call__()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel.featured"><code class="docutils literal notranslate"><span class="pre">JointPityModel.featured()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel.joint"><code class="docutils literal notranslate"><span class="pre">JointPityModel.joint()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel.joint_moments"><code class="docutils literal notranslate"><span class="pre">JointPityModel.joint_moments()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.joint_pity.JointPityModel.moments"><code class="docutils literal notranslate"><span class="pre">JointPityModel.moments()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/scripts/furo.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/translations.js"></script>
+    </body>
+</html>

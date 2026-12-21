@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="碧蓝航线抽卡模型" href="../azur_lane/index.html" /><link rel="prev" title="明日方舟抽卡模型" href="../arknights/index.html" />
+<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="碧蓝航线抽卡模型" href="../azur_lane/index.html" /><link rel="prev" title="明日方舟：终末地" href="../arknights_endfield/index.html" />
 
     <link rel="shortcut icon" href="../../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>绝区零抽卡模型 - GGanalysis</title>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -252,29 +273,23 @@
         <article role="main">
           <section id="id1">
 <h1>绝区零抽卡模型<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
-<p>GGanalysis 使用基本的抽卡模板模型结合 <a class="reference external" href="https://www.bilibili.com/video/BV1oW42197RR/">基于700万抽数据统计的绝区零抽卡系统</a> 定义了一系列可以直接取用的抽卡模型。</p>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p>绝区零的 <strong>A级保底会被S级重置</strong>，与S级耦合时会对A级在综合概率上产生明显的影响。
-单独的A级分布模型没有考虑A级和S级的耦合，计算得到A级概率是偏高的。计算S级和A级耦合后情况的代码位于 <a class="reference external" href="https://github.com/OneBST/GGanalysis/blob/main/GGanalysis/games/zenless_zone_zero/stationary_p.py">此处</a> 。</p>
-<p>绝区零的常驻卡池中具有和原神与崩坏：星穹铁道都不一样的“平稳机制”，虽然也保证能在有限抽数内必定角色和武器两种类型的道具，
-但绝区零根据抽到的道具数而不是已经投入的抽数进行判断。
-若当前已有连续2个同类别S级物品，下个S级物品是另一类别的概率会大幅提高，观测到至多连续出3个同类别S级物品。
-对于A级物品则为当已有连续4个同类别A级物品，下个A级物品是另一类别的概率会大幅提高，观测到至多连续出5个同类别A级物品。</p>
-</div>
-<section id="id4">
-<h2>参数意义<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p><strong>统计模型</strong></p>
+<p>S 级会重置 A 级保底。代理人、音擎和邦布的 A 级模型默认卷积长期目标间隔。
+<code class="docutils literal notranslate"><span class="pre">.joint()</span></code> 逐抽保留 S、A 两项进度，见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。</p>
+<p>常驻池连续两个 S 级或四个 A 级都是同一类别时，下一个同级信号更偏向另一类别。</p>
+<section id="id2">
+<h2>参数意义<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">item_num</span></code> 需求物品个数，由于 sphinx autodoc 的 <a class="reference external" href="https://github.com/sphinx-doc/sphinx/issues/9342">bug</a> 在下面没有显示</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist</span></code> 是否以列表返回获取 1-item_num 个物品的所有分布列</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">item_num</span></code> 为目标件数，默认 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 返回从零件到目标件数的分布列表</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 道具保底状态，通俗的叫法为水位、垫抽</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">up_pity</span></code> UP道具保底状态，设为 1 即为玩家所说的大保底</p></li>
 </ul>
 </div></blockquote>
 </section>
-<section id="id5">
-<h2>基本模型<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<section id="id3">
+<h2>基本模型<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
 <p><strong>角色池及常驻池获得S级道具的模型</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.common_5star">
@@ -282,35 +297,60 @@
 <dd><p>带保底抽卡类</p>
 </dd></dl>
 
-<p><strong>角色池及常驻池获得A级道具的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.common_4star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_4star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star" title="永久链接至目标">#</a></dt>
-<dd><p>带保底抽卡类</p>
-</dd></dl>
-
+<div class="table-wrapper colwidths-given docutils container" id="id8">
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">A 级目标</span><a class="headerlink" href="#id8" title="此表格的永久链接">#</a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>卡池</p></th>
+<th class="head"><p>目标</p></th>
+<th class="head"><p>入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>独家频段与常驻</p></td>
+<td><p>任意 A 级</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common_4star</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>独家频段</p></td>
+<td><p>任意 UP A 级代理人</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_character</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>独家频段</p></td>
+<td><p>指定 UP A 级代理人</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_specific_character</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>音擎频段</p></td>
+<td><p>任意 A 级</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common_4star_weapon</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>音擎频段</p></td>
+<td><p>任意 UP A 级音擎</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_weapon</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>音擎频段</p></td>
+<td><p>指定 UP A 级音擎</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_specific_weapon</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>邦布频段</p></td>
+<td><p>任意 A 级邦布</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bangboo_4star</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="id6">
-<h2>角色池模型<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<section id="id4">
+<h2>角色池模型<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
 <p><strong>角色池获得UPS级角色的模型</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_character">
 <span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_5star_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_character" title="永久链接至目标">#</a></dt>
 <dd><p>双重保底抽卡类</p>
-</dd></dl>
-
-<p><strong>角色池获得任意UPA级角色的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_character">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_character" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底抽卡类</p>
-</dd></dl>
-
-<p><strong>角色池获得特定UPA级角色的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_character">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_specific_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_character" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底伯努利类</p>
 </dd></dl>
 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.zenless_zone_zero</span> <span class="k">as</span> <span class="nn">SR</span>
@@ -321,8 +361,8 @@
 </pre></div>
 </div>
 </section>
-<section id="id7">
-<h2>武器池模型<a class="headerlink" href="#id7" title="此标题的永久链接">#</a></h2>
+<section id="id5">
+<h2>武器池模型<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
 <p><strong>武器池获得S级武器的模型</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.common_5star_weapon">
@@ -337,25 +377,30 @@
 <dd><p>双重保底抽卡类</p>
 </dd></dl>
 
-<p><strong>武器池获得A级武器的模型</strong></p>
+</section>
+<section id="id6">
+<h2>自选复刻<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pick_up_5star_character</span></code> 和 <code class="docutils literal notranslate"><span class="pre">pick_up_5star_weapon</span></code> 的首个 S 必出自选目标，
+第二个 S 才使用原有的大保底。<code class="docutils literal notranslate"><span class="pre">first_ten_discount=True</span></code> 按首十连花 8 盘、
+后续单抽计费。一次十连内获得多个目标只支付一次首十连费用。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.zenless_zone_zero</span> <span class="kn">import</span> <span class="n">common_4star</span><span class="p">,</span> <span class="n">pick_up_5star_weapon</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.games.zenless_zone_zero.case_pull_expectation</span> <span class="kn">import</span> <span class="n">calc_pickup_pool_cycle_exp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">common_4star</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">item_num_dist</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># 长期十连没有 A 级的概率约 3.95%</span>
+<span class="n">pulls</span><span class="p">,</span> <span class="n">items</span> <span class="o">=</span> <span class="n">calc_pickup_pool_cycle_exp</span><span class="p">(</span><span class="n">pick_up_5star_weapon</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>每期先十连、未出 S 就单抽到出 S，保留下期垫抽和大保底。
+长期每期角色池平均实抽 62.40 次，音擎池 50.11 次，折扣后的母带消耗再减 2。</p>
+</section>
+<section id="id7">
+<h2>邦布频段<a class="headerlink" href="#id7" title="此标题的永久链接">#</a></h2>
+<p>邦布与音擎使用相同的星级概率表，分别累计保底。S 级基础率 1%，
+第 65 抽起每抽增加 6 个百分点，最多 80 抽获得所选邦布。A 级基础率 15%。</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.common_4star_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_4star_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star_weapon" title="永久链接至目标">#</a></dt>
+<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.bangboo_5star">
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">bangboo_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.bangboo_5star" title="永久链接至目标">#</a></dt>
 <dd><p>带保底抽卡类</p>
-</dd></dl>
-
-<p><strong>武器池获得UPA级武器的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_weapon" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底抽卡类</p>
-</dd></dl>
-
-<p><strong>武器池获得特定UPA级武器的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_specific_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_weapon" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底伯努利类</p>
 </dd></dl>
 
 </section>
@@ -375,14 +420,14 @@
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../arknights/index.html">
+          <a class="prev-page" href="../arknights_endfield/index.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">明日方舟抽卡模型</div>
+                <div class="title">明日方舟：终末地</div>
                 
               </div>
             </a>
@@ -424,24 +469,23 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">绝区零抽卡模型</a><ul>
-<li><a class="reference internal" href="#id4">参数意义</a></li>
-<li><a class="reference internal" href="#id5">基本模型</a><ul>
+<li><a class="reference internal" href="#id2">参数意义</a></li>
+<li><a class="reference internal" href="#id3">基本模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_5star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_4star()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id6">角色池模型</a><ul>
+<li><a class="reference internal" href="#id4">角色池模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_5star_character()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_character()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_specific_character()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id7">武器池模型</a><ul>
+<li><a class="reference internal" href="#id5">武器池模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_5star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_5star_weapon()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_5star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_4star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_specific_weapon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">自选复刻</a></li>
+<li><a class="reference internal" href="#id7">邦布频段</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.zenless_zone_zero.gacha_model.bangboo_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.bangboo_5star()</span></code></a></li>
 </ul>
 </li>
 </ul>

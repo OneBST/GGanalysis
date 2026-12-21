@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="重返未来：1999" href="../reverse_1999/index.html" /><link rel="prev" title="鸣潮" href="../wuthering_waves/index.html" />
+<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="幻塔" href="../tower_of_fantasy/index.html" /><link rel="prev" title="鸣潮" href="../wuthering_waves/index.html" />
 
     <link rel="shortcut icon" href="../../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>蔚蓝档案 - GGanalysis</title>
@@ -136,7 +136,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <div class="visually-hidden">Toggle table of contents sidebar</div>
         <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
       </label>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -244,7 +265,7 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <div class="visually-hidden">Toggle table of contents sidebar</div>
             <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
           </label>
@@ -252,7 +273,286 @@
         <article role="main">
           <section id="id1">
 <h1>蔚蓝档案<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
-<p>文档施工中… 模型定义文件 <a class="reference external" href="https://github.com/OneBST/GGanalysis/blob/main/GGanalysis/games/blue_archive/gacha_model.py">在这个位置</a></p>
+<p><strong>理论模型</strong></p>
+<p>从 <code class="docutils literal notranslate"><span class="pre">GGanalysis.games.blue_archive</span></code> 导入。按当期招募说明选择规则。
+国服点数可兑换；日服与国际服的新制在指定积分的当抽改变 UP 率。
+两套模型的抽数都包含消耗招募券的次数。</p>
+<section id="id2">
+<h2>日服与国际服，招募积分<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>依据 <a class="reference external" href="https://bluearchive.jp/news/newsJump/679">日服 2026 年 7 月公告</a>
+和 <a class="reference external" href="https://forum.nexon.com/bluearchivetw/board_view?board=3359&amp;thread=3560300">国际服 2026 年 11 月改版说明</a>。
+普通与限定类积分分开，同类共享并可跨期继承。档案招募另计。</p>
+<p>指定三星 UP 在普通位的概率为 0.7%。达到 100 分的当抽必出三星，50% 为 UP；
+达到 200 分的当抽必出 UP。抽到本池 UP 后立即清零。其他三星（含同期另一池的 UP）
+照常累积积分。十连内部也逐抽处理，例如第 3 抽命中且之后没有再中，最终剩 7 分。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.blue_archive</span> <span class="k">as</span> <span class="nn">BA</span>
+
+<span class="n">first</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">up_3star_charge</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">100</span><span class="p">])</span>  <span class="c1"># 约 90.07 抽、75.06%</span>
+<span class="k">assert</span> <span class="n">BA</span><span class="o">.</span><span class="n">up_3star_charge</span><span class="p">(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">199</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="n">dists</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">up_3star_charge</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">multi_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">99</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dists</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+<span class="n">joint</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">charge_state_dist</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">58</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">coeff</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>  <span class="c1"># 只在第 3 位命中，剩 7 分</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">up_3star_charge</span></code> 使用 <a class="reference internal" href="../../reference_manual/basic_models.html#GGanalysis.basic_models.PityModel" title="GGanalysis.basic_models.PityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">PityModel</span></code></a>。
+<code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 是进入本池时同类已有的积分。只抽同一学生时，每次命中都重置，
+后续等待周期独立同分布。集齐两个角色时还要记录已持有谁，以及能否在这一抽后切池。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.blue_archive</span> <span class="k">as</span> <span class="nn">BA</span>
+
+<span class="c1"># 两人都未持有。A 池不能歪到 B，只在十连结束时换池和停手。</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">charge_dual_collection</span><span class="p">(</span><span class="n">ten_pull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">paid</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">charge_ten_pull_cost</span><span class="p">(</span><span class="n">both</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">paid</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>  <span class="c1"># 实抽约 185.89，自付约 155.89</span>
+<span class="c1"># 进入不同积分组的 B 池时，按该组原有的 90 分开始。</span>
+<span class="n">separate</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">charge_dual_collection</span><span class="p">(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">second_pity</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="c1"># 假设 A 池的其余 100 名三星等权，包含 B。</span>
+<span class="n">shared</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">charge_dual_collection</span><span class="p">(</span><span class="n">cross_p</span><span class="o">=</span><span class="mf">0.023</span><span class="o">/</span><span class="mi">100</span><span class="p">,</span> <span class="n">cross_p_100</span><span class="o">=</span><span class="mf">0.5</span><span class="o">/</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cross_p</span></code> 和 <code class="docutils literal notranslate"><span class="pre">cross_p_100</span></code> 分别为普通位和 100 分位直接抽到 B 的概率，
+需按具体卡池填写。换池分布和自付分布的下标均为抽数。
+同一期的招募里程独立于保底积分，普通与特别招募共享，换期清零。
+里程达到 70、130、150、170、270、330、350、370 时各得一张十连券。
+只扣除完成前实际能用掉的券。例如零进度抽满 200 次，实际自付 160 抽。</p>
+</section>
+<section id="id3">
+<h2>单抽、返券和跨期决策<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p>只追本期一人时，自付单抽，十连券到账后优先整张使用。零进度平均自付 79.01 抽。
+招募里程在本期结束时清零。十连券按各自的
+<a class="reference external" href="https://bluearchive.wikiru.jp/index.php?%E5%8B%9F%E9%9B%86=">使用期限</a>
+结算。跨期只计下期仍能使用的券。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games</span> <span class="kn">import</span> <span class="n">blue_archive</span> <span class="k">as</span> <span class="n">ba</span>
+
+<span class="n">paid</span> <span class="o">=</span> <span class="n">ba</span><span class="o">.</span><span class="n">charge_mixed_cost</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">paid</span><span class="o">.</span><span class="n">exp</span> <span class="o">-</span> <span class="mf">79.00826</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-5</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">ba</span><span class="o">.</span><span class="n">optimal_charge_strategy</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">first_action</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">both_probability</span><span class="p">)</span>  <span class="c1"># single，约 76.66%</span>
+<span class="c1"># 本期单抽 119 次仍未获得 A，第 70 抽领到的券还在</span>
+<span class="k">assert</span> <span class="n">plan</span><span class="o">.</span><span class="n">action</span><span class="p">(</span><span class="mi">119</span><span class="p">,</span> <span class="n">pulls</span><span class="o">=</span><span class="mi">119</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;ticket&quot;</span>
+<span class="c1"># 用券后还未获得 A，当前积分 129，再单抽一次到 130</span>
+<span class="k">assert</span> <span class="n">plan</span><span class="o">.</span><span class="n">action</span><span class="p">(</span><span class="mi">129</span><span class="p">,</span> <span class="n">pulls</span><span class="o">=</span><span class="mi">129</span><span class="p">,</span> <span class="n">tickets_used</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;single&quot;</span>
+<span class="n">priority</span> <span class="o">=</span> <span class="n">ba</span><span class="o">.</span><span class="n">optimal_charge_strategy</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">priority</span><span class="o">.</span><span class="n">current_probability</span><span class="p">,</span> <span class="n">priority</span><span class="o">.</span><span class="n">next_probability</span><span class="p">)</span>  <span class="c1"># 约 82.44%、89.25%</span>
+</pre></div>
+</div>
+<p>两期各有一名目标，两池互不出对方。默认同类池继承积分，未过期的券能留到下期。
+只看三星 UP 时，自付单抽允许逐次停手，十连券内的十抽必须全部结算。
+本期按新增实抽数和已用券数计算预算及余券，再根据当前积分和持有状态比较单抽、
+用券与换期。获得 A 后仍可为下一档返券继续抽，重复获得 A 也会清空积分。</p>
+<p>自付 200 抽、初始进度为零且无后续收入时，纯十连的最优集齐率为 76.46%，
+混抽为 76.66%。若返券下期前到期，设 <code class="docutils literal notranslate"><span class="pre">carry_tickets=False</span></code>，对应为 75.26% 和 75.49%。</p>
+</section>
+<section id="id4">
+<h2>国服，招募点数兑换<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>以 <a class="reference external" href="https://www.bluearchive-cn.com/news/2045">国服限时招募公告</a> 为例，
+每抽 1 点，200 点可兑换一名指定三星，期末清零。自然抽到 UP 仍保留点数。
+<code class="docutils literal notranslate"><span class="pre">up_3star(1)</span></code> 只计算指定三星自然出货，<code class="docutils literal notranslate"><span class="pre">up_2star(1)</span></code> 采用固定 3% 的近似。
+<code class="docutils literal notranslate"><span class="pre">pull_exchange_dp_1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">pull_exchange_dp_10</span></code> 返回两名同期 UP 集齐的累计概率，
+前者下标为抽数，后者下标为十连次数。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.blue_archive</span> <span class="k">as</span> <span class="nn">BA</span>
+<span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">cdf2dist</span>
+
+<span class="c1"># 旧专栏假设另有 20 名等权三星，其中包括同期另一位目标。</span>
+<span class="n">cdf</span> <span class="o">=</span> <span class="n">BA</span><span class="o">.</span><span class="n">pull_exchange_dp_10</span><span class="p">(</span><span class="n">other_characters</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cdf</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">cdf2dist</span><span class="p">(</span><span class="n">cdf</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 约 80.54%，185.85 抽</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h2>验证与绘图<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<p>单目标用分段几何等待校验，双目标用逐抽枚举核对普通、跨池命中、独立积分和整批切换。
+在项目根目录运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">GGanalysis.games.blue_archive.figure_plot</span></code> 生成对比图。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.charge_state_dist">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">charge_state_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.charge_state_dist" title="永久链接至目标">#</a></dt>
+<dd><p>计算固定抽数后的 UP 份数和剩余招募积分。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulls</strong> (<em>int</em>) – 实际招募次数，包含票券支付的抽数。每抽只追踪当前池 UP。</p></li>
+<li><p><strong>item_pity</strong> (<em>int</em>) – 进入本池前同类招募已有的积分，范围 0～199。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>coeff[k, c] 为新获得 k 份 UP 且剩余 c 分的概率，适合查询十连结束状态。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist">StateDist</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.charge_dual_collection">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">charge_dual_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ten_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_p_100</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.charge_dual_collection" title="永久链接至目标">#</a></dt>
+<dd><p>积分制下从两人都未拥有开始，先抽 A 池，获得 A 后换 B 池。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item_pity</strong> (<em>int</em>) – A 池初始积分，范围 0～199。</p></li>
+<li><p><strong>ten_pull</strong> (<em>bool</em>) – 为真时只能整十连换池和停手。十连内部仍逐位重置、累积积分。</p></li>
+<li><p><strong>second_pity</strong> (<em>int</em><em> or </em><em>None</em>) – 同类池传 None，换池时沿用当前积分。不同类池传 B 的独立初始积分，可为 0。</p></li>
+<li><p><strong>cross_p</strong> (<em>float</em>) – A 池普通位、100 分位直接出 B 的每抽概率，均为无条件概率。
+默认 B 不在 A 池。提前获得 B 计入集齐，但不清零 A 的计数。</p></li>
+<li><p><strong>cross_p_100</strong> (<em>float</em>) – A 池普通位、100 分位直接出 B 的每抽概率，均为无条件概率。
+默认 B 不在 A 池。提前获得 B 计入集齐，但不清零 A 的计数。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>集齐两个角色的实际抽数分布，十连模式的下标仍为抽数。未扣里程赠券。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.charge_ten_pull_cost">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">charge_ten_pull_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mileage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.charge_ten_pull_cost" title="永久链接至目标">#</a></dt>
+<dd><p>将全程十连的完成抽数换算成需自行支付的抽数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dist</strong> (<a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><em>FiniteDist</em></a>) – 同一期内达成目标的实际抽数分布。多目标换池时须先按十连决策。</p></li>
+<li><p><strong>mileage</strong> (<em>int</em>) – 本期已累计里程。假设此前赠券已用完，新增十连券到账后优先用于下一轮。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>下标为自行支付的抽数（10 的倍数）。最后一轮才获得的券不抵扣本轮。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.charge_mixed_cost">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">charge_mixed_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mileage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tickets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.charge_mixed_cost" title="永久链接至目标">#</a></dt>
+<dd><p>只追本期一名三星 UP，优先用十连券，自付部分单抽，获得即停。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item_pity</strong> (<em>int</em>) – 同类招募现有积分，0～199。</p></li>
+<li><p><strong>mileage</strong> (<em>int</em>) – 本期已有里程。此前里程所发的券不重复发放。</p></li>
+<li><p><strong>tickets</strong> (<em>int</em>) – 手上仍可使用的十连券张数，包含此前已领未用的里程券。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>下标为新增自付抽数。券内命中按整张券结算，可在零自付时达成。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.optimal_charge_strategy">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">optimal_charge_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">budget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mileage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tickets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expiring_tickets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">carry_tickets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_income</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ten_only</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.games.blue_archive.ChargePlan" title="GGanalysis.games.blue_archive.strategy.ChargePlan"><span class="pre">ChargePlan</span></a></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.optimal_charge_strategy" title="永久链接至目标">#</a></dt>
+<dd><p>优化两期各一名三星 UP 的停手和用券时机。两池互不出对方，只计首份。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>budget</strong> (<em>int</em>) – 当前可自付的抽数，未用部分留到下期。</p></li>
+<li><p><strong>item_pity</strong> (<em>int</em>) – 本池已有积分、当期里程。积分范围 0～199。下期里程从零开始。</p></li>
+<li><p><strong>mileage</strong> (<em>int</em>) – 本池已有积分、当期里程。积分范围 0～199。下期里程从零开始。</p></li>
+<li><p><strong>tickets</strong> (<em>int</em>) – 当前十连券总张数及其中下期前到期的张数，优先使用先到期的券。</p></li>
+<li><p><strong>expiring_tickets</strong> (<em>int</em>) – 当前十连券总张数及其中下期前到期的张数，优先使用先到期的券。</p></li>
+<li><p><strong>carry_tickets</strong> (<em>bool</em>) – 默认本期新发及其余已有券下期仍能用。下期开始时券已全部失效则设为 False。</p></li>
+<li><p><strong>next_income</strong> (<em>int</em>) – 下期额外得到的自付抽数。</p></li>
+<li><p><strong>second_pity</strong> (<em>int</em><em> or </em><em>None</em>) – 默认同类池继承积分。不同类池填下期那一类已有的积分。</p></li>
+<li><p><strong>owned</strong> (<em>bool</em>) – 是否已持有本期目标。下期目标尚未持有。</p></li>
+<li><p><strong>weights</strong> (<em>tuple</em><em> of </em><em>float</em><em> or </em><em>None</em>) – 默认最大化两人集齐概率，同概率优先平均获得更多人。传入本期、下期的
+正权重时，改为最大化加权获得概率，同分优先集齐。再持平则优先节省
+自付抽数，最后优先提高下期获得率。</p></li>
+<li><p><strong>ten_only</strong> (<em>bool</em>) – 默认自付用单抽，十连券整张使用。True 限制两期均只十连。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>起点的获得概率、期望自付和本期逐步决策。下期有券先用，无券按设定
+自付，取得下期目标即停。只优化三星目标，不计二星、重复和期末余券价值。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#GGanalysis.games.blue_archive.ChargePlan" title="GGanalysis.games.blue_archive.ChargePlan">ChargePlan</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.ChargePlan">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">ChargePlan</span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.ChargePlan" title="永久链接至目标">#</a></dt>
+<dd><p>两期最优策略及给定起点的结果。</p>
+<p>first_action 为本期下一步。current_probability、next_probability、
+both_probability 分别为最终拥有本期、下期、两人同时拥有的概率。
+mean_current_paid、mean_next_paid 为各期平均新增自付抽数，不含十连券。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.ChargePlan.action">
+<span class="sig-name descname"><span class="pre">action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tickets_used</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'switch'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'single'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'ticket'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'ten'</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.ChargePlan.action" title="永久链接至目标">#</a></dt>
+<dd><p>按本期最新状态查询下一步。十连抽完再查，含十连内重置后重新累计的积分。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item_pity</strong> (<em>int</em>) – 当前积分，0～199。</p></li>
+<li><p><strong>owned</strong> (<em>bool</em>) – 是否已经持有本期目标。</p></li>
+<li><p><strong>pulls</strong> (<em>int</em>) – 从创建策略起，本期累计新增实抽数、已使用十连券张数。用券一张计 10 抽。</p></li>
+<li><p><strong>tickets_used</strong> (<em>int</em>) – 从创建策略起，本期累计新增实抽数、已使用十连券张数。用券一张计 10 抽。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>single 自付单抽，ticket 用券十连，ten 自付十连，switch 结束本期。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.ChargePlan.mean_paid">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mean_paid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.games.blue_archive.ChargePlan.mean_paid" title="永久链接至目标">#</a></dt>
+<dd><p>两期合计平均自付抽数。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.SimpleDualCollection">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">SimpleDualCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.007</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other_characters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.games.blue_archive.SimpleDualCollection" title="永久链接至目标">#</a></dt>
+<dd><p>始终抽 A 池，计算自然抽到同期两位 UP 的情况，不计兑换。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.SimpleDualCollection.get_dist">
+<span class="sig-name descname"><span class="pre">get_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.SimpleDualCollection.get_dist" title="永久链接至目标">#</a></dt>
+<dd><p>依次返回 0 至 calc_pull 抽时集齐、仅 A、仅 B、均无的概率数组。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.pull_exchange_dp_1">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">pull_exchange_dp_1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.007</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other_characters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.pull_exchange_dp_1" title="永久链接至目标">#</a></dt>
+<dd><p>国服点数制，出 A 即换 B 池，返回按单抽索引的双目标集齐 CDF。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.pull_exchange_dp_10">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">pull_exchange_dp_10</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.007</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other_characters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.pull_exchange_dp_10" title="永久链接至目标">#</a></dt>
+<dd><p>国服点数制，每个十连结束可换池，返回按十连索引的双目标集齐 CDF。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.blue_archive.get_common_refund">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.blue_archive.</span></span><span class="sig-name descname"><span class="pre">get_common_refund</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rc3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rc2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rc1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_up</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.games.blue_archive.get_common_refund" title="永久链接至目标">#</a></dt>
+<dd><p>国服每期抽满 200 抽并兑换一次时，按各星级持有率估算每抽神名精髓。</p>
+</dd></dl>
+
+</section>
 </section>
 
         </article>
@@ -260,12 +560,12 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../reverse_1999/index.html">
+          <a class="next-page" href="../tower_of_fantasy/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">重返未来：1999</div>
+                <div class="title">幻塔</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -305,8 +605,50 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">蔚蓝档案</a><ul>
+<li><a class="reference internal" href="#id2">日服与国际服，招募积分</a></li>
+<li><a class="reference internal" href="#id3">单抽、返券和跨期决策</a></li>
+<li><a class="reference internal" href="#id4">国服，招募点数兑换</a></li>
+<li><a class="reference internal" href="#id5">验证与绘图</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.charge_state_dist"><code class="docutils literal notranslate"><span class="pre">charge_state_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.charge_dual_collection"><code class="docutils literal notranslate"><span class="pre">charge_dual_collection()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.charge_ten_pull_cost"><code class="docutils literal notranslate"><span class="pre">charge_ten_pull_cost()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.charge_mixed_cost"><code class="docutils literal notranslate"><span class="pre">charge_mixed_cost()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.optimal_charge_strategy"><code class="docutils literal notranslate"><span class="pre">optimal_charge_strategy()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.ChargePlan"><code class="docutils literal notranslate"><span class="pre">ChargePlan</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.ChargePlan.action"><code class="docutils literal notranslate"><span class="pre">ChargePlan.action()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.ChargePlan.mean_paid"><code class="docutils literal notranslate"><span class="pre">ChargePlan.mean_paid</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.SimpleDualCollection"><code class="docutils literal notranslate"><span class="pre">SimpleDualCollection</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.SimpleDualCollection.get_dist"><code class="docutils literal notranslate"><span class="pre">SimpleDualCollection.get_dist()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.pull_exchange_dp_1"><code class="docutils literal notranslate"><span class="pre">pull_exchange_dp_1()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.pull_exchange_dp_10"><code class="docutils literal notranslate"><span class="pre">pull_exchange_dp_10()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.blue_archive.get_common_refund"><code class="docutils literal notranslate"><span class="pre">get_common_refund()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>

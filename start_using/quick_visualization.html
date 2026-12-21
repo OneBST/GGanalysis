@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -253,16 +274,90 @@
           <section id="id1">
 <h1>快速可视化<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
 <section id="id2">
-<h2>绘制简略的概率质量函数图及累积质量函数图<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.genshin_impact</span> <span class="k">as</span> <span class="nn">GI</span>
-<span class="c1"># 获得原神抽一个UP五星角色+定轨抽特定UP五星武器的分布</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">GI</span><span class="o">.</span><span class="n">up_5star_character</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">GI</span><span class="o">.</span><span class="n">up_5star_ep_weapon</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="c1"># 导入绘图模块</span>
-<span class="kn">from</span> <span class="nn">GGanalysis.gacha_plot</span> <span class="kn">import</span> <span class="n">DrawDistribution</span>
-<span class="n">fig</span> <span class="o">=</span> <span class="n">DrawDistribution</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="n">show_description</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">show_two_graph</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>
+<h2>花费分布与累计概率<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plot_distribution</span></code> 返回一张双图。上图表示恰好在第几抽达成目标，下图表示给定抽数内达成的概率。
+只需要其中一张时，用 <code class="docutils literal notranslate"><span class="pre">plot_pmf</span></code> 或 <code class="docutils literal notranslate"><span class="pre">plot_cdf</span></code>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">import</span> <span class="nn">GGanalysis.games.genshin_impact</span> <span class="k">as</span> <span class="nn">GI</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.gacha_plot</span> <span class="kn">import</span> <span class="n">plot_distribution</span><span class="p">,</span> <span class="n">save_figure</span>
+
+<span class="c1"># 两个卡池分别从零进度开始，花费独立。</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">GI</span><span class="o">.</span><span class="n">up_5star_character</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">GI</span><span class="o">.</span><span class="n">up_5star_ep_weapon</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plot_distribution</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;原神获取指定 UP 角色与定轨武器&quot;</span><span class="p">,</span> <span class="n">item_name</span><span class="o">=</span><span class="s2">&quot;角色与武器&quot;</span><span class="p">)</span>
+<span class="n">save_figure</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="s2">&quot;figure&quot;</span><span class="p">,</span> <span class="s2">&quot;角色与武器.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </pre></div>
 </div>
+</section>
+<section id="id3">
+<h2>多目标分位图<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plot_quantiles</span></code> 接收从第 0 份开始的一组分布。横轴为达成概率，纵轴为所需抽数。
+用 <code class="docutils literal notranslate"><span class="pre">mark_func</span></code> 将份数换成命座、精炼等游戏内名称。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.gacha_plot</span> <span class="kn">import</span> <span class="n">plot_cdf</span><span class="p">,</span> <span class="n">plot_quantiles</span>
+
+<span class="n">curves</span> <span class="o">=</span> <span class="n">GI</span><span class="o">.</span><span class="n">up_5star_character</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">multi_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot_cdf</span><span class="p">(</span><span class="n">curves</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;首次获得 UP 角色&quot;</span><span class="p">)</span>
+<span class="n">plot_quantiles</span><span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">right</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;不同命座所需抽数&quot;</span><span class="p">,</span>
+               <span class="n">item_name</span><span class="o">=</span><span class="s2">&quot;UP 角色&quot;</span><span class="p">,</span> <span class="n">mark_func</span><span class="o">=</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">命&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>支持 <a class="reference internal" href="../reference_manual/basic_models.html#model-pull-budget"><span class="std std-ref">只计算预算内的概率</span></a> 的模型可直接传入 <code class="docutils literal notranslate"><span class="pre">calc_pull</span></code>，绘图时默认显示到计算末项。
+联合模型用 <code class="docutils literal notranslate"><span class="pre">joint(max_steps=600,</span> <span class="pre">tail_tol=0)</span></code> 精算前 600 抽，保留完整期望。
+绘图参数 <code class="docutils literal notranslate"><span class="pre">max_pull</span></code> 只限制显示范围，包含指定的最后一抽。无固定上限时传 <code class="docutils literal notranslate"><span class="pre">is_finite=False</span></code>。
+仅首份有硬保底的多目标图传 <code class="docutils literal notranslate"><span class="pre">finite_count=1</span></code>。圆点表示已到上限，三角表示曲线仍有后续。</p>
+</section>
+<section id="id4">
+<h2>保存与批量出图<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>单图函数返回 <code class="docutils literal notranslate"><span class="pre">Figure</span></code>，可以继续添加标注。传 <code class="docutils literal notranslate"><span class="pre">ax</span></code> 复用一个坐标轴，双图传 <code class="docutils literal notranslate"><span class="pre">axes</span></code> 复用两个。
+<code class="docutils literal notranslate"><span class="pre">save_figure</span></code> 按文件名保存 PNG、SVG 或 PDF，并返回路径。批量绘图见 <a class="reference internal" href="../games/index.html"><span class="doc">支持的游戏</span></a>。</p>
+<span class="target" id="module-GGanalysis.gacha_plot"></span><p>抽卡分位图、花费分布与累计概率图。单图入口返回 Figure，批量导出见 plot_tools。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.gacha_plot.plot_cdf">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_plot.</span></span><span class="sig-name descname"><span class="pre">plot_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(9,</span> <span class="pre">5)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C0'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Figure</span></span></span><a class="headerlink" href="#GGanalysis.gacha_plot.plot_cdf" title="永久链接至目标">#</a></dt>
+<dd><p>绘制单目标累计概率。其余选项传给 DrawDistribution，返回图对象。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.gacha_plot.plot_cost_distribution">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_plot.</span></span><span class="sig-name descname"><span class="pre">plot_cost_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Axes</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">digits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Figure</span></span></span><a class="headerlink" href="#GGanalysis.gacha_plot.plot_cost_distribution" title="永久链接至目标">#</a></dt>
+<dd><p>绘制离散花费档位的命中概率和累计概率，返回双图。</p>
+<p>costs 为递增的累计花费，可从免费档开始。probabilities 为各档首次命中的概率，
+pulls 为对应抽次，默认从第 1 抽起。digits 为单档概率的百分数小数位数。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.gacha_plot.plot_distribution">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_plot.</span></span><span class="sig-name descname"><span class="pre">plot_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Axes</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(9,</span> <span class="pre">8)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C0'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Figure</span></span></span><a class="headerlink" href="#GGanalysis.gacha_plot.plot_distribution" title="永久链接至目标">#</a></dt>
+<dd><p>绘制花费与累计概率双图。其余选项传给 DrawDistribution，返回图对象。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.gacha_plot.plot_pmf">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_plot.</span></span><span class="sig-name descname"><span class="pre">plot_pmf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(9,</span> <span class="pre">5)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C0'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Figure</span></span></span><a class="headerlink" href="#GGanalysis.gacha_plot.plot_pmf" title="永久链接至目标">#</a></dt>
+<dd><p>绘制单目标花费概率。其余选项传给 DrawDistribution，返回图对象。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.gacha_plot.plot_quantiles">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_plot.</span></span><span class="sig-name descname"><span class="pre">plot_quantiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">curves</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Figure</span></span></span><a class="headerlink" href="#GGanalysis.gacha_plot.plot_quantiles" title="永久链接至目标">#</a></dt>
+<dd><p>绘制多目标分位图。curves 从零份开始，其余选项传给 QuantileFunction。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.plot_tools.save_figure">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.plot_tools.</span></span><span class="sig-name descname"><span class="pre">save_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Figure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#GGanalysis.plot_tools.save_figure" title="永久链接至目标">#</a></dt>
+<dd><p>保存指定 Figure 并返回路径。支持 PNG、SVG、PDF，省略扩展名时输出 PNG。</p>
+<p>folder 不存在时自动创建。其余选项交给 Figure.savefig。保留图对象供后续编辑。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.plot_tools.export_figure">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.plot_tools.</span></span><span class="sig-name descname"><span class="pre">export_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Figure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filenames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.plot_tools.export_figure" title="永久链接至目标">#</a></dt>
+<dd><p>批量脚本的导出入口。写完所有指定文件后只关闭传入的图，写入失败时也释放。</p>
+</dd></dl>
+
 </section>
 </section>
 
@@ -329,7 +424,18 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">快速可视化</a><ul>
-<li><a class="reference internal" href="#id2">绘制简略的概率质量函数图及累积质量函数图</a></li>
+<li><a class="reference internal" href="#id2">花费分布与累计概率</a></li>
+<li><a class="reference internal" href="#id3">多目标分位图</a></li>
+<li><a class="reference internal" href="#id4">保存与批量出图</a><ul>
+<li><a class="reference internal" href="#GGanalysis.gacha_plot.plot_cdf"><code class="docutils literal notranslate"><span class="pre">plot_cdf()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_plot.plot_cost_distribution"><code class="docutils literal notranslate"><span class="pre">plot_cost_distribution()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_plot.plot_distribution"><code class="docutils literal notranslate"><span class="pre">plot_distribution()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_plot.plot_pmf"><code class="docutils literal notranslate"><span class="pre">plot_pmf()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_plot.plot_quantiles"><code class="docutils literal notranslate"><span class="pre">plot_quantiles()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.plot_tools.save_figure"><code class="docutils literal notranslate"><span class="pre">save_figure()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.plot_tools.export_figure"><code class="docutils literal notranslate"><span class="pre">export_figure()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

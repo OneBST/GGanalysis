@@ -1,0 +1,506 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="绝区零抽卡模型" href="../zenless_zone_zero/index.html" /><link rel="prev" title="明日方舟抽卡模型" href="../arknights/index.html" />
+
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>明日方舟：终末地 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">支持的游戏</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/games/arknights_endfield/index.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="id1">
+<h1>明日方舟：终末地<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p><strong>统计模型</strong></p>
+<section id="id2">
+<h2>五星干员与武器<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>六星优先且重置五星进度。干员与武器的常规五星分别用 <code class="docutils literal notranslate"><span class="pre">common_5star</span></code>、
+<code class="docutils literal notranslate"><span class="pre">weapon_5star</span></code>，按单件计数。默认卷积长期目标间隔，<code class="docutils literal notranslate"><span class="pre">.joint()</span></code> 从当前进度
+逐抽计算，见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.arknights_endfield</span> <span class="kn">import</span> <span class="n">common_5star</span><span class="p">,</span> <span class="n">weapon_5star</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">common_5star</span><span class="p">()</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>        <span class="c1"># 长期间隔 7.46 抽</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">common_5star</span><span class="o">.</span><span class="n">joint</span><span class="p">()</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>  <span class="c1"># 零进度首名五星 7.24 抽</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">weapon_5star</span><span class="o">.</span><span class="n">joint</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">high_pity</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>五星入口按常规十抽保五星或以上的连续计数模型计算，不含加急十连、
+首份 UP 的一次性保障和累计奖励。武器整批支付可对总件数用 <code class="docutils literal notranslate"><span class="pre">dist_squeeze(d,</span> <span class="pre">10)</span></code>。</p>
+</section>
+<section id="up">
+<h2>六星 UP<a class="headerlink" href="#up" title="此标题的永久链接">#</a></h2>
+<p>首发特许、重构和武库申领的六星 UP 分别用 <code class="docutils literal notranslate"><span class="pre">up_6star_character_reward</span></code>、
+<code class="docutils literal notranslate"><span class="pre">up_6star_character_reward_rerun</span></code> 和 <code class="docutils literal notranslate"><span class="pre">up_6star_weapon_reward</span></code>。
+干员按消耗的常规抽数计费，武器按申领件数计费。</p>
+<p><code class="docutils literal notranslate"><span class="pre">single_up_pity</span></code> 是首个 UP 保底已累计的抽数，保底已用时填 -1。
+<code class="docutils literal notranslate"><span class="pre">reward_counter</span></code> 是本池累计抽数，已领取的奖励跳过。
+干员池的 <code class="docutils literal notranslate"><span class="pre">pull_reward_counter</span></code> 单独记录加急十连进度，填 -1 表示不再发放。
+加急出货、累抽赠送与当抽自然出货可以同时计入。
+首份自然出货只算到保障前一抽，剩余概率计入保障当抽。后续各份按常规水位重置，
+递推到累计赠送足以达标的位置。模型用 <code class="docutils literal notranslate"><span class="pre">apply_fixed_rewards</span></code> 计入累抽赠送，再用 <code class="docutils literal notranslate"><span class="pre">apply_random_rewards</span></code>
+计入加急十连。每次加急十连独立结算，不推进常规水位，见 <a class="reference internal" href="../../reference_manual/basic_tools.html#draw-rewards"><span class="std std-ref">累抽赠送与兑换</span></a>。
+从零进度起，前两份指定 UP 干员最晚分别在第 120 和 240 抽获得，
+前两份指定 UP 武器最晚分别在第 80 和 180 件获得。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.arknights_endfield</span> <span class="kn">import</span> <span class="n">up_6star_character_reward</span>
+
+<span class="c1"># 已拿到本期 UP，累计 239 抽。再抽一次必领到第 240 抽的信物。</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">up_6star_character_reward</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">single_up_pity</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">reward_counter</span><span class="o">=</span><span class="mi">239</span><span class="p">,</span> <span class="n">pull_reward_counter</span><span class="o">=</span><span class="mi">239</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pity_padding_loss.padding_loss()</span></code> 返回首发池刚出常规 UP 后再补抽对两期总消耗的影响。
+默认计入下期加急十连，未扣下期返券。传 <code class="docutils literal notranslate"><span class="pre">include_urgent=False</span></code> 时只看常规寻访。</p>
+</section>
+<section id="id3">
+<h2>特许寻访的跨期策略<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p>每期都要当期 UP 时，按当前累计抽数和六星保底进度判断是否继续。
+<code class="docutils literal notranslate"><span class="pre">periods=2</span></code> 表示本期和下期，省略则按长期每期抽取计算。
+到 30 抽先使用加急十连，使用后以实际结果重新查询。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games</span> <span class="kn">import</span> <span class="n">arknights_endfield</span> <span class="k">as</span> <span class="n">ef</span>
+
+<span class="n">short</span> <span class="o">=</span> <span class="n">ef</span><span class="o">.</span><span class="n">optimal_endfield_strategy</span><span class="p">(</span><span class="n">pulls</span><span class="o">=</span><span class="mi">46</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">long</span> <span class="o">=</span> <span class="n">ef</span><span class="o">.</span><span class="n">optimal_endfield_strategy</span><span class="p">(</span><span class="n">pulls</span><span class="o">=</span><span class="mi">46</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">short</span><span class="o">.</span><span class="n">action</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">action</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">&quot;pull&quot;</span><span class="p">,</span> <span class="s2">&quot;stop&quot;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">ef</span><span class="o">.</span><span class="n">current_pull_limit</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span> <span class="o">==</span> <span class="mi">50</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ef</span><span class="o">.</span><span class="n">evaluate_collection_strategy</span><span class="p">(</span><span class="s2">&quot;免免追追&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">mean_paid</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">collection_rate</span><span class="p">)</span>  <span class="c1"># 约 30.71 抽和 59.78%</span>
+</pre></div>
+</div>
+<p>预算有限时，<code class="docutils literal notranslate"><span class="pre">collection_action</span></code> 给出约每期 31 通用抽的图鉴规则。
+固定循环和图鉴规则的评估均计入加急十连、寻访情报书和后两期获得往期限定的机会。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.optimal_endfield_strategy">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">optimal_endfield_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urgent_used</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.games.arknights_endfield.EndfieldPlan" title="GGanalysis.games.arknights_endfield.strategy.EndfieldPlan"><span class="pre">EndfieldPlan</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.optimal_endfield_strategy" title="永久链接至目标">#</a></dt>
+<dd><p>每期都要获得首发 UP 时，比较停手和继续单抽的成本。先用完限时券。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulls</strong> (<em>int</em>) – 本期已累计的常规抽数（含已用券）和当前六星保底进度。加急十连不计入。</p></li>
+<li><p><strong>item_pity</strong> (<em>int</em>) – 本期已累计的常规抽数（含已用券）和当前六星保底进度。加急十连不计入。</p></li>
+<li><p><strong>owned</strong> (<em>bool</em>) – 是否已获得本期 UP，含加急获得。</p></li>
+<li><p><strong>periods</strong> (<em>int</em><em> or </em><em>None</em>) – 包含本期的剩余期数。2 表示只追到下期，None 表示长期每期都追。</p></li>
+<li><p><strong>free_pulls</strong> (<em>int</em><em>, </em><em>bool</em>) – 每期额外限时券总数和本期开局是否有上期情报书。情报书另加 10 抽。</p></li>
+<li><p><strong>has_report</strong> (<em>int</em><em>, </em><em>bool</em>) – 每期额外限时券总数和本期开局是否有上期情报书。情报书另加 10 抽。</p></li>
+<li><p><strong>urgent_used</strong> (<em>bool</em>) – 在第 30 抽后查询时，加急十连如果已经用过就填 True。超过 30 抽视为已用。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>假设通用抽足以完成目标，不计重复干员和装备收益。仅适用于首发特许池。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#GGanalysis.games.arknights_endfield.EndfieldPlan" title="GGanalysis.games.arknights_endfield.EndfieldPlan">EndfieldPlan</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.EndfieldPlan">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">EndfieldPlan</span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.EndfieldPlan" title="永久链接至目标">#</a></dt>
+<dd><p>首发池下一步决策，花费单位为通用抽。</p>
+<p>action 取 urgent（使用加急十连）、ticket（使用限时券）、pull（继续单抽）或 stop。
+mean_current_paid 是本期还要花的平均通用抽数。有限期返回 mean_total_paid，
+长期返回 long_run_paid（平均每期）。top_up_difference 是已获得 UP 后强制补到
+60 抽相对现在停手的净成本差，负值表示更省，无需比较时为 None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.current_pull_limit">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">current_pull_limit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">budget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_income</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.current_pull_limit" title="永久链接至目标">#</a></dt>
+<dd><p>必须保证下期 UP 时，本期开局最多可花的通用抽数。</p>
+<p>budget 为当前通用抽余额，next_income 为下期新增通用抽。限时券参数同
+optimal_endfield_strategy。需要返券的方案必须实际抽到 60 抽。
+返回 None 表示即使本期不花通用抽也无法保证下期。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.collection_action">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">collection_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous_owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">older_owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'pull'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'stop'</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.collection_action" title="永久链接至目标">#</a></dt>
+<dd><p>约每期 31 通用抽的图鉴策略。每期 10 张限时券，另计返券，用完券后只判断一次。</p>
+<p>previous_owned、older_owned 表示上期和上上期的 UP 是否已拥有。
+返回 pull 时追到本期 UP，途中获得旧限定不改决定。该规则为近似策略。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.evaluate_collection_strategy">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">evaluate_collection_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">schedule</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'图鉴'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.games.arknights_endfield.CollectionResult" title="GGanalysis.games.arknights_endfield.strategy.CollectionResult"><span class="pre">CollectionResult</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.evaluate_collection_strategy" title="永久链接至目标">#</a></dt>
+<dd><p>评估首发特许寻访的固定循环或图鉴规则，按每期另有 10 张限时券计算。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>schedule</strong> (<em>str</em>) – 用“免”和“追”组成循环，如“免免追追”。免只用限时券，追按长期补抽策略执行。
+“图鉴”使用 collection_action 的判断。假定非 UP 六星在五名常驻与前两期限定
+中等概率产生，重复不计入收集率。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>从零进度出发迭代到周期平稳状态后，每期的平均结果。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#GGanalysis.games.arknights_endfield.CollectionResult" title="GGanalysis.games.arknights_endfield.CollectionResult">CollectionResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights_endfield.CollectionResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights_endfield.</span></span><span class="sig-name descname"><span class="pre">CollectionResult</span></span><a class="headerlink" href="#GGanalysis.games.arknights_endfield.CollectionResult" title="永久链接至目标">#</a></dt>
+<dd><p>长期每期平均通用抽、首发获得率和三期内收集率。</p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../zenless_zone_zero/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">绝区零抽卡模型</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../arknights/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">明日方舟抽卡模型</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">明日方舟：终末地</a><ul>
+<li><a class="reference internal" href="#id2">五星干员与武器</a></li>
+<li><a class="reference internal" href="#up">六星 UP</a></li>
+<li><a class="reference internal" href="#id3">特许寻访的跨期策略</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.optimal_endfield_strategy"><code class="docutils literal notranslate"><span class="pre">optimal_endfield_strategy()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.EndfieldPlan"><code class="docutils literal notranslate"><span class="pre">EndfieldPlan</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.current_pull_limit"><code class="docutils literal notranslate"><span class="pre">current_pull_limit()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.collection_action"><code class="docutils literal notranslate"><span class="pre">collection_action()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.evaluate_collection_strategy"><code class="docutils literal notranslate"><span class="pre">evaluate_collection_strategy()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights_endfield.CollectionResult"><code class="docutils literal notranslate"><span class="pre">CollectionResult</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/translations.js"></script>
+    </body>
+</html>

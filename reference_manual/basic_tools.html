@@ -3,10 +3,10 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="支持的游戏" href="../games/index.html" /><link rel="prev" title="参考手册" href="index.html" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="基础抽卡模型" href="basic_models.html" /><link rel="prev" title="参考手册" href="index.html" />
 
     <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
-        <title>基础工具 - GGanalysis</title>
+        <title>一维分布与基础工具 - GGanalysis</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">基础工具</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -251,45 +272,225 @@
         </div>
         <article role="main">
           <section id="id1">
-<h1>基础工具<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<h1>一维分布与基础工具<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p>定义位置：<code class="docutils literal notranslate"><span class="pre">GGanalysis/distribution_1d.py</span></code>。<code class="docutils literal notranslate"><span class="pre">FiniteDist.dist[t]</span></code> 表示非负整数
+花费恰为 t 的概率质量，不是第 t 抽的条件成功率。保底概率表用 <code class="docutils literal notranslate"><span class="pre">p2dist</span></code>
+或 <code class="docutils literal notranslate"><span class="pre">FiniteDist.from_pity_p</span></code> 转成花费分布。</p>
+<p>可直接使用 <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">GGanalysis</span> <span class="pre">import</span> <span class="pre">FiniteDist</span></code>。基础分布运算只依赖 NumPy，
+较大卷积和 FFT 按需加载 SciPy。</p>
 <section id="id2">
-<h2>随机变量分布处理工具<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">FiniteDist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[1]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist" title="永久链接至目标">#</a></dt>
-<dd><p><strong>有限长一维分布</strong></p>
-<p>用于快速进行有限长一维离散分布的相关计算，创建时通过传入分布数组进行初始化，可以代表一个随机变量。
-本质上是对一个 <code class="docutils literal notranslate"><span class="pre">numpy</span></code> 数组的封装，通过利用 FFT、快速幂思想、局部缓存等方法使得各类分布相关的运算能方便高效的进行，有良好的算法复杂度。</p>
-<ul class="simple">
-<li><p><strong>* 运算</strong> 定义 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型和数值之间的 <code class="docutils literal notranslate"><span class="pre">*</span></code> 运算为数值乘，将返回 <code class="docutils literal notranslate"><span class="pre">FiniteDist.dist</span></code> 和数值进行数乘后的结果；定义两个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型之间的 <code class="docutils literal notranslate"><span class="pre">*</span></code> 运算为卷积，即计算两个随机变量相加的分布。</p></li>
-<li><p><strong>/ 运算</strong> 定义 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型和数值之间的 <code class="docutils literal notranslate"><span class="pre">/</span></code> 运算为数值乘，将返回 <code class="docutils literal notranslate"><span class="pre">FiniteDist.dist</span></code> 和数值进行数乘后的结果； 定义两个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型之间的 <code class="docutils literal notranslate"><span class="pre">+</span></code> 运算为分布叠加，将返回将两个 <code class="docutils literal notranslate"><span class="pre">FiniteDist.dist</span></code> 加和后的结果。</p></li>
-<li><p><strong>** 运算</strong> 定义 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型与整数的 <code class="docutils literal notranslate"><span class="pre">**</span></code> 运算为自卷积，将返回卷积自身数值次后的结果；<code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 变量A与另一个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 变量B的 <code class="docutils literal notranslate"><span class="pre">**</span></code> 运算为 <span class="math notranslate nohighlight">\(\sum_{i=0}^{len(B)}{A^B[i]}\)</span>。</p></li>
-</ul>
-<p><strong>类属性</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">dist</span></code> : 用列表、numpy数组、FiniteDist表示在自然数位置的分布。若不传入初始化分布默认为全部概率集中在0位置，即离散卷积运算的幺元。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">exp</span></code> ：这个一维分布的期望</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">var</span></code> ：这个一维分布的方差</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">p_sum</span></code> ：这个一维分布所有位置的概率的和</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">entropy_rate</span></code> ：这个一维分布的熵率，即分布的熵除其期望，意义为平均每次尝试的信息量</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">randomness_rate</span></code> ：此处定义的随机度为此分布熵率和概率为 <span class="math notranslate nohighlight">\(\frac{1}{exp}\)</span>. 的伯努利信源的熵率的比值，越低则说明信息量越低</p></li>
-</ul>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p><code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型默认是不可变的对象，不能在外部直接修改 dist 变量，<code class="docutils literal notranslate"><span class="pre">FiniteDist.dist</span></code> 获得的是一个不可编辑的副本。
-这样设计是为了保证对象内容始终一致，进而能利用缓存信息加速计算。</p>
-</div>
-<p><strong>用例</strong></p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 定义随机变量 dist_a</span>
-<span class="n">dist_a</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
-<span class="c1"># 定义随机变量 dist_b</span>
-<span class="n">dist_b</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="c1"># 通过卷积计算两个随机变量叠加 dist_a + dist_b 的分布</span>
-<span class="n">dist_a</span> <span class="o">*</span> <span class="n">dist_b</span>
-<span class="c1"># 计算独立同分布的随机变量 dist_b 累加 10 次后的分布</span>
-<span class="n">dist_b</span> <span class="o">**</span> <span class="mi">10</span>
+<h2>线性升率与硬保底<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">max_pull</span></code> 决定列出多少抽，<code class="docutils literal notranslate"><span class="pre">hard_pity</span></code> 决定从哪一抽起必出。
+仅设置表长时，按升率曲线计算到末项，超过 100% 的概率封顶。
+未出货的剩余概率保留在 <code class="docutils literal notranslate"><span class="pre">p2dist</span></code> 的 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 中。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">linear_p_increase</span><span class="p">,</span> <span class="n">p2dist</span>
+
+<span class="n">curve</span> <span class="o">=</span> <span class="n">linear_p_increase</span><span class="p">(</span><span class="mf">.1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">max_pull</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>   <span class="c1"># 第 5 抽概率 40%</span>
+<span class="n">capped</span> <span class="o">=</span> <span class="n">linear_p_increase</span><span class="p">(</span><span class="mf">.1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">hard_pity</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="c1"># 第 5 抽必出</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">p2dist</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="o">.</span><span class="n">tail_mass</span> <span class="o">-</span> <span class="mf">.27216</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+<span class="k">assert</span> <span class="n">p2dist</span><span class="p">(</span><span class="n">capped</span><span class="p">)</span><span class="o">.</span><span class="n">tail_mass</span> <span class="o">==</span> <span class="mi">0</span>
 </pre></div>
 </div>
+</section>
+<section id="id3">
+<h2>构造与运算<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 接受列表、数组或另一个分布。<code class="docutils literal notranslate"><span class="pre">delta(t)</span></code> 表示确定花费，
+<code class="docutils literal notranslate"><span class="pre">from_cdf</span></code> 从累计概率构造，<code class="docutils literal notranslate"><span class="pre">mixture</span></code> 按权重混合多个分布。
+构造器不自动归一化，概率用途应调用 <code class="docutils literal notranslate"><span class="pre">validate()</span></code> 检查。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.distribution_1d</span> <span class="kn">import</span> <span class="n">FiniteDist</span>
+
+<span class="n">dist</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="o">.</span><span class="n">from_pity_p</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">dist</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">dist</span><span class="o">.</span><span class="n">exp</span> <span class="o">==</span> <span class="mf">1.5</span>
+<span class="k">assert</span> <span class="n">dist</span><span class="o">.</span><span class="n">var</span> <span class="o">==</span> <span class="mf">0.25</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">((</span><span class="n">dist</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">])</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="o">.</span><span class="n">mixture</span><span class="p">([</span><span class="n">FiniteDist</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">FiniteDist</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">mixed</span><span class="o">.</span><span class="n">exp</span> <span class="o">==</span> <span class="mf">2.5</span>
+</pre></div>
+</div>
+<div class="table-wrapper docutils container" id="id10">
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-text">运算含义</span><a class="headerlink" href="#id10" title="此表格的永久链接">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表达式</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span> <span class="pre">b</span></code></p></td>
+<td><p>两个独立花费之和的分布；不要求同分布</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">**</span> <span class="pre">n</span></code></p></td>
+<td><p>n 个 IID 花费之和；n 为非负整数，0 次为零花费分布</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code></p></td>
+<td><p>概率系数逐项相加，不是随机变量相加</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">*</span> <span class="pre">a</span></code></p></td>
+<td><p>概率质量乘权重，不是将花费乘 w</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">**</span> <span class="pre">count_dist</span></code></p></td>
+<td><p>按次数分布混合卷积幂；概率解释要求次数独立于各次 IID 花费</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mixture</span></code> 不强制权重非负或和为 1，由调用者保证概率解释。
+CDF 的第 t 项为花费不超过 t 的概率。<code class="docutils literal notranslate"><span class="pre">quantile_point(q)</span></code> 搜索 CDF 首次达到 q
+的位置；若截断数组未达到 q，返回的是数组长度，不能视为已求得的分位点。</p>
+</section>
+<section id="id4">
+<h2>按实际花费换算<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>若已知抽到第 t 抽时的累计花费，<code class="docutils literal notranslate"><span class="pre">dist.map_cost(costs)</span></code> 会合并花费相同的抽次。
+例如首抽免费，第二抽支付 3 张券，第三抽再赠一次。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">FiniteDist</span>
+
+<span class="n">pulls</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">paid</span> <span class="o">=</span> <span class="n">pulls</span><span class="o">.</span><span class="n">map_cost</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">paid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.25</span> <span class="ow">and</span> <span class="n">paid</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.75</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dist_squeeze(dist,</span> <span class="pre">10)</span></code> 按十连次数计费。两种换算都保留已知的 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code>。
+若同一抽数下的花费还取决于出货顺序或持有状态，用 <a class="reference internal" href="state_distribution.html"><span class="doc">状态分布与状态核</span></a> 联合记录。</p>
+</section>
+<section id="id5">
+<h2>只读视图与修改<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">dist.dist</span></code> 与 <code class="docutils literal notranslate"><span class="pre">dist.cdf</span></code> 为只读视图，避免绕过缓存失效机制。
+通过对象下标赋值或 <code class="docutils literal notranslate"><span class="pre">set_dist</span></code> 修改分布；修改会使旧的统计量、卷积幂缓存、
+尾质量及附加信息失效。<code class="docutils literal notranslate"><span class="pre">set_dist</span></code> 可同时提供与新数组匹配的统计信息。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.distribution_1d</span> <span class="kn">import</span> <span class="n">FiniteDist</span>
+
+<span class="n">dist</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">old_mean</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">exp</span>
+<span class="n">dist</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">dist</span><span class="o">.</span><span class="n">exp</span> <span class="o">==</span> <span class="mf">1.75</span>
+<span class="n">dist</span><span class="o">.</span><span class="n">set_dist</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">tail_mass</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">dist</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">dist</span><span class="o">.</span><span class="n">exp</span> <span class="o">==</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>截断、统计量与条件化<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">p_sum</span></code> 为已存储的概率和，<code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 为未存储的质量，未知时为 <code class="docutils literal notranslate"><span class="pre">None</span></code>。
+已知尾质量时，<code class="docutils literal notranslate"><span class="pre">validate()</span></code> 检查两者之和是否为 1。若模型提供完整的理论矩，
+<code class="docutils literal notranslate"><span class="pre">exp</span></code>、<code class="docutils literal notranslate"><span class="pre">var</span></code> 直接采用该值；否则明显缺失质量时返回 <code class="docutils literal notranslate"><span class="pre">nan</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">dist2p</span></code> 和垫抽条件化将已知尾质量计入尚未命中的概率。
+例如保底表 <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.5,</span> <span class="pre">0.5]</span></code> 在首抽未命中后，第二抽成功率仍为 0.5，
+剩余 0.5 在表外。<code class="docutils literal notranslate"><span class="pre">normalized()</span></code> 则给出条件于落在表内的分布。</p>
+<p>卷积的未表示质量对应至少一个输入落在表外，可能影响结果数组内的系数。
+仅有零花费一项且概率不足 1 时，直接传入 <code class="docutils literal notranslate"><span class="pre">FiniteDist([mass],</span> <span class="pre">tail_mass=...)</span></code>；
+<code class="docutils literal notranslate"><span class="pre">from_cdf</span></code> 对单元素输入返回零花费必然分布。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.distribution_1d</span> <span class="kn">import</span> <span class="n">FiniteDist</span>
+
+<span class="n">partial</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span> <span class="n">tail_mass</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">partial</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">partial</span><span class="o">.</span><span class="n">p_sum</span> <span class="o">==</span> <span class="mf">0.75</span>
+<span class="n">conditional</span> <span class="o">=</span> <span class="n">partial</span><span class="o">.</span><span class="n">normalized</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">conditional</span><span class="o">.</span><span class="n">exp</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</pre></div>
+</div>
+</section>
+<section id="draw-rewards">
+<span id="id7"></span><h2>累抽赠送与兑换<a class="headerlink" href="#draw-rewards" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">apply_fixed_rewards</span></code> 和 <code class="docutils literal notranslate"><span class="pre">apply_random_rewards</span></code> 都接收并返回 <code class="docutils literal notranslate"><span class="pre">list[FiniteDist]</span></code>。
+第 k 项表示累计获得至少 k 份时的花费分布，第 0 项为 <code class="docutils literal notranslate"><span class="pre">FiniteDist.delta(0)</span></code>。
+直接传入模型的 <code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 结果即可。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">FiniteDist</span><span class="p">,</span> <span class="n">PityModel</span><span class="p">,</span> <span class="n">apply_fixed_rewards</span><span class="p">,</span> <span class="n">apply_random_rewards</span>
+
+<span class="c1"># 自然抽取每 3 抽获得一份。第 4 抽送一份，第 8 抽送两份。</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">PityModel</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">multi_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fixed</span> <span class="o">=</span> <span class="n">apply_fixed_rewards</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+<span class="k">assert</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">exp</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+
+<span class="c1"># 第 2 抽有一半概率额外获得一份，第 5 抽再独立结算一次。</span>
+<span class="n">bonus</span> <span class="o">=</span> <span class="n">FiniteDist</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">apply_random_rewards</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="n">bonus</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">bonus</span><span class="p">)])</span>
+<span class="k">assert</span> <span class="n">total</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.5</span>
+<span class="k">assert</span> <span class="n">total</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">exp</span> <span class="o">==</span> <span class="mf">2.5</span>
+<span class="k">assert</span> <span class="n">total</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>发放位置按新增抽数排列，0 表示立即领取。同一抽的自然出货和所有奖励一起结算。
+每档赠送数量独立时，可以把固定和随机奖励放进同一张表。固定送两份写成
+<code class="docutils literal notranslate"><span class="pre">(8,</span> <span class="pre">FiniteDist.delta(2))</span></code>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mixed</span> <span class="o">=</span> <span class="n">apply_random_rewards</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">bonus</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">FiniteDist</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">bonus</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">FiniteDist</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span>
+<span class="p">])</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dist</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">dist</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">mixed</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>如果第 t 抽时已获赠 j 份，累计达到 k 份只需自然获得至少 k−j 份。
+随机赠送按各个 j 的概率加权。原有各份等待时间可以相关。
+赠送数量须独立于自然出货，且领取后不改变抽取规则。兑换行为会改变保底或取决于
+已持有哪些物品时，用 <a class="reference internal" href="state_distribution.html"><span class="doc">状态分布与状态核</span></a> 记录状态。</p>
+<p>自然出货分布有截断时，连续可计算的部分保留到最后一个已知抽次，
+其余概率记入 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code>。仅首份有硬上限时可传 <code class="docutils literal notranslate"><span class="pre">finite_count=1</span></code>。
+终末地的应用见 <a class="reference internal" href="../games/arknights_endfield/index.html"><span class="doc">明日方舟：终末地</span></a>。</p>
+</section>
+<section id="id8">
+<h2>数量分布与集齐<a class="headerlink" href="#id8" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">independent_item_num_dist(f_dist,</span> <span class="pre">pull,</span> <span class="pre">c_dist=None)</span></code> 计算固定抽数内的目标数量。
+每次等待花费须为正整数，首件使用 <code class="docutils literal notranslate"><span class="pre">c_dist</span></code>，后续周期独立同分布。
+有状态继承时使用 <a class="reference internal" href="state_distribution.html"><span class="doc">状态分布与状态核</span></a> 中的 <code class="docutils literal notranslate"><span class="pre">stateful_item_num_dist</span></code>。</p>
+<p>已有前 k 件的累计花费分布时，可用 <code class="docutils literal notranslate"><span class="pre">calc_item_num_dist</span></code> 相邻作差。
+最后一项表示至少 k 件。两种方法都需要输入覆盖预算内的全部概率系数。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.distribution_1d</span> <span class="kn">import</span> <span class="n">independent_item_num_dist</span>
+
+<span class="c1"># 每五抽必得一个目标，三抽内必定尚未获得。</span>
+<span class="n">count</span> <span class="o">=</span> <span class="n">independent_item_num_dist</span><span class="p">(</span><span class="n">FiniteDist</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">count</span><span class="o">.</span><span class="n">dist</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>不等概率集齐的低层工具定义于 <code class="docutils literal notranslate"><span class="pre">GGanalysis/markov/coupon_collection.py</span></code>；
+常规用户优先使用 <a class="reference internal" href="basic_models.html"><span class="doc">基础抽卡模型</span></a> 中的集齐模型。
+固定概率的适用条件、位掩码状态和完整示例见 <a class="reference internal" href="coupon_collection.html"><span class="doc">固定概率的集齐问题</span></a>。</p>
+</section>
+<section id="id9">
+<h2>数值计算与边界<a class="headerlink" href="#id9" title="此标题的永久链接">#</a></h2>
+<p>方差采用中心化公式。熵计算忽略零概率项，熵率要求正期望，
+相对同均值伯努利过程的随机度要求期望大于 1。</p>
+<p>短序列用 NumPy 直接卷积，较长序列由 SciPy 选择直接卷积或 FFT。
+两侧系数都非负时，FFT 产生的微小负值按零处理，超出容差则报错。
+由输入首尾的零可确定不可能取到的抽数，区间外的系数也置零。
+这些处理只保证非负和取值边界，累计概率、总质量和矩的误差仍可能增大。
+带符号的序列保留负系数。
+整数幂按二进制拆分并缓存中间幂，0 次幂表示零花费。
+FFT 的舍入噪声会影响极小尾概率。需要保留这类概率时，用
+<code class="docutils literal notranslate"><span class="pre">accurate_pow</span></code> 或 <code class="docutils literal notranslate"><span class="pre">accurate_conv</span></code> 全程直接卷积，仍受浮点下溢限制。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">FiniteDist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_tail_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cdf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_mass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist" title="永久链接至目标">#</a></dt>
+<dd><p>非负整数上的一维离散分布，<code class="docutils literal notranslate"><span class="pre">dist[t]</span></code> 为花费恰好为 t 的概率。</p>
+<p>两个分布相乘表示独立花费的卷积，相加表示系数逐项相加。
+与标量相乘或相除作用于概率系数。整数幂表示 IID 花费的自卷积；
+若次数也服从独立分布 B，则 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">**</span> <span class="pre">B</span></code> 表示 <span class="math notranslate nohighlight">\(\sum_i B[i] A^{*i}\)</span>。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dist</strong> (<em>list</em><em>, </em><em>ndarray</em><em> or </em><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><em>FiniteDist</em></a><em>, </em><em>optional</em>) – 初始系数，默认为零花费分布 <code class="docutils literal notranslate"><span class="pre">[1]</span></code>。</p></li>
+<li><p><strong>trim_tail_zeros</strong> (<em>bool</em>) – 是否删除数组末尾的零，默认删除。</p></li>
+<li><p><strong>exp</strong> (<em>float</em><em>, </em><em>optional</em>) – 已知的期望和方差。省略时按需从系数计算。</p></li>
+<li><p><strong>var</strong> (<em>float</em><em>, </em><em>optional</em>) – 已知的期望和方差。省略时按需从系数计算。</p></li>
+<li><p><strong>cdf</strong> (<em>array_like</em><em>, </em><em>optional</em>) – 已知的累计概率。</p></li>
+<li><p><strong>tail_mass</strong> (<em>float</em><em>, </em><em>optional</em>) – 已知但未存入数组的概率质量，未知时为 None。</p></li>
+<li><p><strong>metadata</strong> (<em>dict</em><em>, </em><em>optional</em>) – 计算方法、截断位置等附加信息。</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.accurate_pow">
+<span class="sig-name descname"><span class="pre">accurate_pow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.accurate_pow" title="永久链接至目标">#</a></dt>
+<dd><p>使用直接卷积计算非负整数次幂；0 次返回零花费必然分布。</p>
+<p>避免 FFT 的绝对误差底噪，适用于低于 1e-18 的尾概率；仍受浮点下溢限制。</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.calc_cdf">
 <span class="sig-name descname"><span class="pre">calc_cdf</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.calc_cdf" title="永久链接至目标">#</a></dt>
@@ -312,6 +513,73 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">p_error</span></code> ： 容许 <code class="docutils literal notranslate"><span class="pre">p_sum</span></code> 和 1 之间的差距，默认为 1e-6</p></li>
 </ul>
+<p>零概率项对熵贡献为零。期望非正或分布无效时熵率为 nan；
+随机度仅在期望大于 1、参考伯努利熵为正时有定义，否则为 nan。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.cdf">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cdf</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.cdf" title="永久链接至目标">#</a></dt>
+<dd><p>累积分布函数的不可写视图；第一次访问时计算并缓存。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.delta">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.delta" title="永久链接至目标">#</a></dt>
+<dd><p>构造概率全部集中在指定非负整数位置的分布。</p>
+<p>例如 <code class="docutils literal notranslate"><span class="pre">FiniteDist.delta(0)</span></code> 是卷积运算的单位元，
+<code class="docutils literal notranslate"><span class="pre">FiniteDist.delta(10)</span></code> 表示随机变量必定取值 10。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.entropy_rate">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">entropy_rate</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.entropy_rate" title="永久链接至目标">#</a></dt>
+<dd><p>分布的熵率；第一次访问时计算并缓存。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.exp">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">exp</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.exp" title="永久链接至目标">#</a></dt>
+<dd><p>分布的期望；第一次访问时计算并缓存。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.from_cdf">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cdf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.from_cdf" title="永久链接至目标">#</a></dt>
+<dd><p>根据累积分布函数构造有限分布。</p>
+<p>输入第 <code class="docutils literal notranslate"><span class="pre">i</span></code> 项表示随机变量不大于 <code class="docutils literal notranslate"><span class="pre">i</span></code> 的概率。此方法保留原
+<code class="docutils literal notranslate"><span class="pre">cdf2dist</span></code> 的行为：长度为 1 时返回概率集中在 0 位置的必然分布。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.from_pity_p">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_pity_p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.from_pity_p" title="永久链接至目标">#</a></dt>
+<dd><p>根据逐次条件成功概率表构造首次成功位置分布。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pity_p[i]</span></code> 表示此前均未成功时，在第 <code class="docutils literal notranslate"><span class="pre">i</span></code> 次成功的条件概率。
+按 GGanalysis 的保底表约定，位置 0 通常应为 0，计算从位置 1 开始。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.map_cost">
+<span class="sig-name descname"><span class="pre">map_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.map_cost" title="永久链接至目标">#</a></dt>
+<dd><p>按累计花费表换算分布，返回以新花费为下标的 FiniteDist。</p>
+<p>costs[t] 是原花费为 t 时实际支付的非负整数，须覆盖从 0 到分布末项。
+多个位置对应同一花费时合并概率。只换算已计算的部分，未计算的质量
+仍记入 tail_mass。适用于给定 t 即可确定花费的情况。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.metadata">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">metadata</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.metadata" title="永久链接至目标">#</a></dt>
+<dd><p>返回近似算法和来源等附加信息的浅拷贝。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.mixture">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dists</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.mixture" title="永久链接至目标">#</a></dt>
+<dd><p>返回多个有限分布的加权线性组合。</p>
+<p>本方法不强制权重非负或权重和为 1，与 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 的加法和数乘
+语义一致。若权重非负且和为 1，结果就是通常意义下的概率混合分布。</p>
 </dd></dl>
 
 <dl class="py method">
@@ -320,241 +588,228 @@
 <dd><p>返回分布进行归一化后的结果</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.p_sum">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">p_sum</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.p_sum" title="永久链接至目标">#</a></dt>
+<dd><p>分布的总概率质量；第一次访问时计算并缓存。</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.quantile_point">
 <span class="sig-name descname"><span class="pre">quantile_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantile_p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.quantile_point" title="永久链接至目标">#</a></dt>
 <dd><p>返回分位点位置</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.randomness_rate">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">randomness_rate</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.randomness_rate" title="永久链接至目标">#</a></dt>
+<dd><p>分布相对于同期望伯努利信源的随机度；第一次访问时计算并缓存。</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.pad_zero">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">pad_zero</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_len</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.pad_zero" title="永久链接至目标">#</a></dt>
-<dd><p>给 numpy 数组末尾补零至指定长度</p>
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.set_dist">
+<span class="sig-name descname"><span class="pre">set_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_tail_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cdf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_mass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.set_dist" title="永久链接至目标">#</a></dt>
+<dd><p>整体替换系数，并原子设置与新系数匹配的可选信息。</p>
+<p>新数组会先完成复制和形状检查；检查失败时对象保持原状。替换成功
+后，旧的卷积幂、统计量、CDF、尾质量和 metadata 全部失效，再写入
+本次显式提供的新信息。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.tail_mass">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tail_mass</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.tail_mass" title="永久链接至目标">#</a></dt>
+<dd><p>已知但没有存入 <code class="docutils literal notranslate"><span class="pre">dist</span></code> 数组的概率质量；未知时为 <code class="docutils literal notranslate"><span class="pre">None</span></code>。</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.cut_dist">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">cut_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cut_pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.cut_dist" title="永久链接至目标">#</a></dt>
-<dd><p>切除分布并重新进行概率归一化，默认切除头部</p>
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.trim_tail_zeros">
+<span class="sig-name descname"><span class="pre">trim_tail_zeros</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.trim_tail_zeros" title="永久链接至目标">#</a></dt>
+<dd><p>去除分布末尾的0</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-12</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_normalized</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.validate" title="永久链接至目标">#</a></dt>
+<dd><p>验证有限值、非负性、概率质量及已缓存 CDF 的一致性。</p>
+<p>若 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 已知，归一化检查使用 <code class="docutils literal notranslate"><span class="pre">p_sum</span> <span class="pre">+</span> <span class="pre">tail_mass</span></code>；否则只
+检查数组内的质量。对于有意表示一般线性序列的对象，可设置
+<code class="docutils literal notranslate"><span class="pre">require_normalized=False</span></code>，但有限值和非负性仍会检查。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.FiniteDist.var">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">var</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.distribution_1d.FiniteDist.var" title="永久链接至目标">#</a></dt>
+<dd><p>分布的方差；第一次访问时计算并缓存。</p>
+</dd></dl>
+
+</dd></dl>
+
+<span class="target" id="module-GGanalysis.distribution_1d"></span><dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.accurate_conv">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">accurate_conv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.accurate_conv" title="永久链接至目标">#</a></dt>
+<dd><p>有更高数值精确性的卷积，适用于计算分布概率低于1e-18的情况</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.apply_fixed_rewards">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">apply_fixed_rewards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dists</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finite_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.apply_fixed_rewards" title="永久链接至目标">#</a></dt>
+<dd><p>在指定抽次各赠送一份目标，返回计入赠送后的逐份花费分布。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dists</strong> – 从第 0 份开始的自然获取分布，通常由模型的 multi_dist=True 得到。
+第 0 份为 FiniteDist.delta(0)。各份等待时间可以相关。</p></li>
+<li><p><strong>positions</strong> – 从当前进度起的新增抽数，按非递减顺序排列。0 表示立即领取，
+相同位置重复出现表示同抽赠送多份。允许只赠送一次或不赠送。</p></li>
+<li><p><strong>finite_count</strong> – 前几份具有已知自然上限。默认根据各分布的概率质量和 tail_mass 判断。
+无自然上限且没有记录尾质量时传 0。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>第 k 项为累计得到至少 k 份时的花费分布。奖励在发放当抽计入，
+不改变后续抽取。遇到截断时只返回连续可计算的部分，保留尾质量。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.apply_random_rewards">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">apply_random_rewards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dists</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rewards</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finite_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.apply_random_rewards" title="永久链接至目标">#</a></dt>
+<dd><p>叠加在固定抽次发放、数量随机的独立奖励。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dists</strong> – 与 apply_fixed_rewards 相同。输入也可以是已计入固定赠送的逐份分布。</p></li>
+<li><p><strong>finite_count</strong> – 与 apply_fixed_rewards 相同。输入也可以是已计入固定赠送的逐份分布。</p></li>
+<li><p><strong>rewards</strong> – 按抽数非递减排列的 (发放抽数, 赠送数量分布)。第 r 项概率表示送 r 份，
+各档数量分布须完整、相互独立且独立于原抽取过程。允许同抽发放多档。
+赠送不推进保底，也不改变后续抽取规则。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>下标为目标份数，索引 0 对应零花费。奖励从发放当抽起生效。
+部分分布截断时，以各非零概率分支共同覆盖的范围为准。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.calc_bernoulli_obtain">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_bernoulli_obtain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_bernoulli_obtain" title="永久链接至目标">#</a></dt>
+<dd><p>输入基本道具所需抽数分布，计算在每次获得基本道具时以固定概率p成功获得另一种道具的情况下，获得另一种道具所需抽数的概率分布
+和 gacha_layers 中定义的 BernoulliLayer 功能类似</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dist</span></code> : 输入道具分布</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> : 获取另一种道具概率</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">e_error</span></code> : 容许期望误差比例</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_dist_len</span></code> : 自动选长的倍增停止阈值，超出时保留尾质量</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.calc_expectation">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_expectation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_expectation" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_expectation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_expectation" title="永久链接至目标">#</a></dt>
 <dd><p>计算离散分布列的期望</p>
 </dd></dl>
 
-<dl class="py method">
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.calc_item_num_dist">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_item_num_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pull</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_item_num_dist" title="永久链接至目标">#</a></dt>
+<dd><p>根据的获得 0-k 个道具所需抽数分布列表计算使用 pull 抽时获得道具数量分布（第k个位置表达的是≥k的概率）
+超过 k 个的数量合并到 k 位置。输入必须覆盖截至 pull 的概率系数；
+数组外的质量视为尚未获得，不能恢复已被截掉的 pull 以内概率。</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.calc_variance">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_variance" title="永久链接至目标">#</a></dt>
-<dd><p>计算离散分布列的方差</p>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">calc_variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.calc_variance" title="永久链接至目标">#</a></dt>
+<dd><p>计算归一化离散分布的方差，使用中心化公式避免大均值下的相消误差。</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.dist2cdf">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">dist2cdf</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.dist2cdf" title="永久链接至目标">#</a></dt>
-<dd><p>将分布转为cdf</p>
-</dd></dl>
-
-<dl class="py method">
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.cdf2dist">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">cdf2dist</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.cdf2dist" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">cdf2dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cdf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.cdf2dist" title="永久链接至目标">#</a></dt>
 <dd><p>将cdf转化为分布</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.linear_p_increase">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">linear_p_increase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_begin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.linear_p_increase" title="永久链接至目标">#</a></dt>
-<dd><p>计算线性递增模型的保底参数</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">base_p</span></code> : 基础概率</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pity_begin</span></code> ：概率开始上升位置</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">step</span></code> ：每次上升概率</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">hard_pity</span></code> ：硬保底位置</p></li>
-</ul>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.cut_dist">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">cut_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut_pos</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.cut_dist" title="永久链接至目标">#</a></dt>
+<dd><p>给定前 cut_pos 次未命中，返回此后等待时间的数组。
+FiniteDist 已知的表外质量参与条件化，不分摊到表内。</p>
 </dd></dl>
 
-<dl class="py method">
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.dist2cdf">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">dist2cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.dist2cdf" title="永久链接至目标">#</a></dt>
+<dd><p>将分布转为cdf</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.dist2p">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">dist2p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.dist2p" title="永久链接至目标">#</a></dt>
+<dd><p>将分布转换为条件概率表。已知的截断尾质量也计入尚未成功的概率。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.independent_item_num_dist">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">independent_item_num_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.independent_item_num_dist" title="永久链接至目标">#</a></dt>
+<dd><p><strong>获得道具数量快速计算</strong></p>
+<p>输入抽取道具所需抽数分布，返回当投入 pull 抽时获得道具数量的分布
+注意，本函数要求输入道具满足每次获取时消耗抽数独立同分布，同时每抽最多获得一个道具</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f_dist</span></code> : 获取道具所需抽数的完整分布</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pull</span></code> : 投入抽数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c_dist</span></code> : 获取第一个道具所需抽数的条件分布（可选）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist</span></code> : 是否以列表形式返回从投入0抽到pull抽的所有分布</p></li>
+</ul>
+<p>首次和后续花费均须为正整数。输入应包含截至 pull 的全部概率系数，
+数组外的质量视为等待尚未结束；不会强制归一化截断分布。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.linear_p_increase">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">linear_p_increase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pity_begin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.linear_p_increase" title="永久链接至目标">#</a></dt>
+<dd><p>生成线性升率表，第 0 项占位。表长和硬保底可分别设置。</p>
+<p>从第 <code class="docutils literal notranslate"><span class="pre">pity_begin</span></code> 抽起，在 <code class="docutils literal notranslate"><span class="pre">base_p</span></code> 上每抽增加 <code class="docutils literal notranslate"><span class="pre">step</span></code>，最高 100%。
+<code class="docutils literal notranslate"><span class="pre">max_pull</span></code> 只指定最后列出的抽次，省略时取硬保底位置或 100。
+仅显式设置 <code class="docutils literal notranslate"><span class="pre">hard_pity</span></code> 时，从该抽起强制命中。返回长度为
+<code class="docutils literal notranslate"><span class="pre">max_pull</span> <span class="pre">+</span> <span class="pre">1</span></code> 的条件概率表。</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.p2dist">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2dist</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.p2dist" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.p2dist" title="永久链接至目标">#</a></dt>
 <dd><p>将保底概率参数转化为分布列</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.distribution_1d.dist2p">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">dist2p</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.dist2p" title="永久链接至目标">#</a></dt>
-<dd><p>将分布转换为条件概率表</p>
-</dd></dl>
-
-<dl class="py method">
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.p2exp">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2exp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.p2exp" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2exp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.p2exp" title="永久链接至目标">#</a></dt>
 <dd><p>对于列表，认为是概率提升表，返回对应分布期望</p>
 </dd></dl>
 
-<dl class="py method">
+<dl class="py function">
 <dt class="sig sig-object py" id="GGanalysis.distribution_1d.p2var">
-<span class="sig-prename descclassname"><span class="pre">distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2var</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.distribution_1d.p2var" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">p2var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.p2var" title="永久链接至目标">#</a></dt>
 <dd><p>对于列表，认为是概率提升表，返回对应分布方差</p>
 </dd></dl>
 
-</section>
-<section id="id3">
-<h2>马尔可夫链处理工具<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.table2matrix">
-<span class="sig-prename descclassname"><span class="pre">markov_method.</span></span><span class="sig-name descname"><span class="pre">table2matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_trans</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov_method.table2matrix" title="永久链接至目标">#</a></dt>
-<dd><p>将邻接表变为邻接矩阵</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">state_num</span></code> : 状态数量</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">state_trans</span></code> ：邻接表</p></li>
-</ul>
-<p>根据 state_num 和 state_trans 构造矩阵示例</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Epitomized Path &amp; Fate Points</span>
-<span class="n">state_num</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;get&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;fate1UP&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;fate1&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;fate2&#39;</span><span class="p">:</span><span class="mi">3</span><span class="p">}</span>
-<span class="n">state_trans</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">[</span><span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="s1">&#39;fate1UP&#39;</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="s1">&#39;fate1&#39;</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;fate1UP&#39;</span><span class="p">,</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;fate1UP&#39;</span><span class="p">,</span> <span class="s1">&#39;fate2&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="mf">0.375</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;fate1&#39;</span><span class="p">,</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;fate1&#39;</span><span class="p">,</span> <span class="s1">&#39;fate2&#39;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">&#39;fate2&#39;</span><span class="p">,</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
-<span class="p">]</span>
-<span class="n">matrix</span> <span class="o">=</span> <span class="n">table2matrix</span><span class="p">(</span><span class="n">state_num</span><span class="p">,</span> <span class="n">state_trans</span><span class="p">)</span>
-</pre></div>
-</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.distribution_1d.pad_zero">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.distribution_1d.</span></span><span class="sig-name descname"><span class="pre">pad_zero</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_len</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.distribution_1d.pad_zero" title="永久链接至目标">#</a></dt>
+<dd><p>给 numpy 数组末尾补零至指定长度</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.calc_stationary_distribution">
-<span class="sig-prename descclassname"><span class="pre">markov_method.</span></span><span class="sig-name descname"><span class="pre">calc_stationary_distribution</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov_method.calc_stationary_distribution" title="永久链接至目标">#</a></dt>
-<dd><p>计算转移矩阵对应平稳分布</p>
-<p>转移矩阵如下，平稳分布为列向量</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>|1 0.5|   |x|
-|0 0.5|   |y|
-</pre></div>
-</div>
-<p>x = x + 0.5y
-y = 0.5y
-所得平稳分布为转移矩阵特征值1对应的特征向量</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.multi_item_rarity">
-<span class="sig-prename descclassname"><span class="pre">markov_method.</span></span><span class="sig-name descname"><span class="pre">multi_item_rarity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">once_pull_times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_complete</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov_method.multi_item_rarity" title="永久链接至目标">#</a></dt>
-<dd><p>计算连抽情况下获得多个道具的概率
-仅仅适用于保底抽卡模型</p>
-<p>采用三阶段计算，主要是因为直接计算数值收敛性不好，此方法兼顾速度和准确
-先得出一直连抽后的保底情况平稳分布，再在平稳分布的基础上计算连抽时首个道具的分布位置
-最后根据第一个分布位置，使用组合数算出概率</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.markov_method.</span></span><span class="sig-name descname"><span class="pre">PriorityPitySystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_p_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem" title="永久链接至目标">#</a></dt>
-<dd><p>不同道具按照优先级排序的保底系统
-若道具为固定概率p，则传入列表填为 [0, p]</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_next_state">
-<span class="sig-name descname"><span class="pre">get_next_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_next_state" title="永久链接至目标">#</a></dt>
-<dd><p>返回下一个状态</p>
-<p>pity_state 为当前状态 get_item 为当前获取的道具，若为 None 则表示没有获得数据</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_number">
-<span class="sig-name descname"><span class="pre">get_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_state</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_number" title="永久链接至目标">#</a></dt>
-<dd><p>根据保底情况获得状态编号</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_state">
-<span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_num</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_state" title="永久链接至目标">#</a></dt>
-<dd><p>根据状态编号获得保底情况</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_stationary_p">
-<span class="sig-name descname"><span class="pre">get_stationary_p</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_stationary_p" title="永久链接至目标">#</a></dt>
-<dd><p>以列表形式返回每种道具的综合概率</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_transfer_matrix">
-<span class="sig-name descname"><span class="pre">get_transfer_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_transfer_matrix" title="永久链接至目标">#</a></dt>
-<dd><p>根据当前的设置生成转移矩阵</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.markov_method.PriorityPitySystem.get_type_distribution">
-<span class="sig-name descname"><span class="pre">get_type_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.markov_method.PriorityPitySystem.get_type_distribution" title="永久链接至目标">#</a></dt>
-<dd><p>获取对于某一类道具花费抽数的分布（平稳分布的情况）</p>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="id4">
-<h2>集齐问题处理工具<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.coupon_collection.</span></span><span class="sig-name descname"><span class="pre">GeneralCouponCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection" title="永久链接至目标">#</a></dt>
-<dd><p>不同奖券概率不均等的奖券集齐问题类
-默认以集齐为吸收态，状态按照从低到高位对应输入列表的从前往后</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.collection_dp">
-<span class="sig-name descname"><span class="pre">collection_dp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.collection_dp" title="永久链接至目标">#</a></dt>
-<dd><p>通过DP计算抽n次后的状态分布，返回DP数组</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.decode_state_number">
-<span class="sig-name descname"><span class="pre">decode_state_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_num</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.decode_state_number" title="永久链接至目标">#</a></dt>
-<dd><p>根据对应状态返回状态道具列表</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.encode_state_number">
-<span class="sig-name descname"><span class="pre">encode_state_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.encode_state_number" title="永久链接至目标">#</a></dt>
-<dd><p>根据道具列表生成对应状态</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.get_collection_p">
-<span class="sig-name descname"><span class="pre">get_collection_p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DP_array</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_collection_p" title="永久链接至目标">#</a></dt>
-<dd><p>返回抽n抽后达到目标状态的概率数组</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.get_expectation">
-<span class="sig-name descname"><span class="pre">get_expectation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_expectation" title="永久链接至目标">#</a></dt>
-<dd><p>带缓存递归计算抽取奖券到目标态时抽取数量期望</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.get_satisfying_state">
-<span class="sig-name descname"><span class="pre">get_satisfying_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_satisfying_state" title="永久链接至目标">#</a></dt>
-<dd><p>返回一个标记了满足目标状态要求的01numpy数组</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.GeneralCouponCollection.sim_collection">
-<span class="sig-name descname"><span class="pre">sim_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.GeneralCouponCollection.sim_collection" title="永久链接至目标">#</a></dt>
-<dd><p>蒙特卡洛模拟抽取次数，用于验证</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.coupon_collection.get_equal_coupon_collection_exp">
-<span class="sig-prename descclassname"><span class="pre">coupon_collection.</span></span><span class="sig-name descname"><span class="pre">get_equal_coupon_collection_exp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.coupon_collection.get_equal_coupon_collection_exp" title="永久链接至目标">#</a></dt>
-<dd><p>获得每样道具均等情况下的集齐期望</p>
-</dd></dl>
-
+<p>集齐工具的 API 统一维护在 <a class="reference internal" href="coupon_collection.html"><span class="doc">固定概率的集齐问题</span></a>：
+<a class="reference internal" href="coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection" title="GGanalysis.markov.coupon_collection.GeneralCouponCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralCouponCollection</span></code></a> 与
+<a class="reference internal" href="coupon_collection.html#GGanalysis.markov.coupon_collection.get_equal_coupon_collection_exp" title="GGanalysis.markov.coupon_collection.get_equal_coupon_collection_exp"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_equal_coupon_collection_exp()</span></code></a>。</p>
 </section>
 </section>
 
@@ -563,12 +818,12 @@ y = 0.5y
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../games/index.html">
+          <a class="next-page" href="basic_models.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">支持的游戏</div>
+                <div class="title">基础抽卡模型</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -620,56 +875,58 @@ y = 0.5y
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">基础工具</a><ul>
-<li><a class="reference internal" href="#id2">随机变量分布处理工具</a><ul>
+<li><a class="reference internal" href="#">一维分布与基础工具</a><ul>
+<li><a class="reference internal" href="#id2">线性升率与硬保底</a></li>
+<li><a class="reference internal" href="#id3">构造与运算</a></li>
+<li><a class="reference internal" href="#id4">按实际花费换算</a></li>
+<li><a class="reference internal" href="#id5">只读视图与修改</a></li>
+<li><a class="reference internal" href="#id6">截断、统计量与条件化</a></li>
+<li><a class="reference internal" href="#draw-rewards">累抽赠送与兑换</a></li>
+<li><a class="reference internal" href="#id8">数量分布与集齐</a></li>
+<li><a class="reference internal" href="#id9">数值计算与边界</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist"><code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.accurate_pow"><code class="docutils literal notranslate"><span class="pre">FiniteDist.accurate_pow()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.calc_cdf"><code class="docutils literal notranslate"><span class="pre">FiniteDist.calc_cdf()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.calc_dist_attribution"><code class="docutils literal notranslate"><span class="pre">FiniteDist.calc_dist_attribution()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.calc_entropy_attribution"><code class="docutils literal notranslate"><span class="pre">FiniteDist.calc_entropy_attribution()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.cdf"><code class="docutils literal notranslate"><span class="pre">FiniteDist.cdf</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.delta"><code class="docutils literal notranslate"><span class="pre">FiniteDist.delta()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.entropy_rate"><code class="docutils literal notranslate"><span class="pre">FiniteDist.entropy_rate</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.exp"><code class="docutils literal notranslate"><span class="pre">FiniteDist.exp</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.from_cdf"><code class="docutils literal notranslate"><span class="pre">FiniteDist.from_cdf()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.from_pity_p"><code class="docutils literal notranslate"><span class="pre">FiniteDist.from_pity_p()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.map_cost"><code class="docutils literal notranslate"><span class="pre">FiniteDist.map_cost()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.metadata"><code class="docutils literal notranslate"><span class="pre">FiniteDist.metadata</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.mixture"><code class="docutils literal notranslate"><span class="pre">FiniteDist.mixture()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.normalized"><code class="docutils literal notranslate"><span class="pre">FiniteDist.normalized()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.p_sum"><code class="docutils literal notranslate"><span class="pre">FiniteDist.p_sum</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.quantile_point"><code class="docutils literal notranslate"><span class="pre">FiniteDist.quantile_point()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.randomness_rate"><code class="docutils literal notranslate"><span class="pre">FiniteDist.randomness_rate</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.set_dist"><code class="docutils literal notranslate"><span class="pre">FiniteDist.set_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.tail_mass"><code class="docutils literal notranslate"><span class="pre">FiniteDist.tail_mass</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.trim_tail_zeros"><code class="docutils literal notranslate"><span class="pre">FiniteDist.trim_tail_zeros()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.validate"><code class="docutils literal notranslate"><span class="pre">FiniteDist.validate()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.FiniteDist.var"><code class="docutils literal notranslate"><span class="pre">FiniteDist.var</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.pad_zero"><code class="docutils literal notranslate"><span class="pre">distribution_1d.pad_zero()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.cut_dist"><code class="docutils literal notranslate"><span class="pre">distribution_1d.cut_dist()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_expectation"><code class="docutils literal notranslate"><span class="pre">distribution_1d.calc_expectation()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_variance"><code class="docutils literal notranslate"><span class="pre">distribution_1d.calc_variance()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.dist2cdf"><code class="docutils literal notranslate"><span class="pre">distribution_1d.dist2cdf()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.cdf2dist"><code class="docutils literal notranslate"><span class="pre">distribution_1d.cdf2dist()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.linear_p_increase"><code class="docutils literal notranslate"><span class="pre">distribution_1d.linear_p_increase()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2dist"><code class="docutils literal notranslate"><span class="pre">distribution_1d.p2dist()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.dist2p"><code class="docutils literal notranslate"><span class="pre">distribution_1d.dist2p()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2exp"><code class="docutils literal notranslate"><span class="pre">distribution_1d.p2exp()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2var"><code class="docutils literal notranslate"><span class="pre">distribution_1d.p2var()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id3">马尔可夫链处理工具</a><ul>
-<li><a class="reference internal" href="#GGanalysis.markov_method.table2matrix"><code class="docutils literal notranslate"><span class="pre">markov_method.table2matrix()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.calc_stationary_distribution"><code class="docutils literal notranslate"><span class="pre">markov_method.calc_stationary_distribution()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.multi_item_rarity"><code class="docutils literal notranslate"><span class="pre">markov_method.multi_item_rarity()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem</span></code></a><ul>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_next_state"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_next_state()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_number"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_number()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_state"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_state()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_stationary_p"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_stationary_p()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_transfer_matrix"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_transfer_matrix()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.markov_method.PriorityPitySystem.get_type_distribution"><code class="docutils literal notranslate"><span class="pre">PriorityPitySystem.get_type_distribution()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id4">集齐问题处理工具</a><ul>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection</span></code></a><ul>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.collection_dp"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.collection_dp()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.decode_state_number"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.decode_state_number()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.encode_state_number"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.encode_state_number()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_collection_p"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.get_collection_p()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_expectation"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.get_expectation()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.get_satisfying_state"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.get_satisfying_state()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.GeneralCouponCollection.sim_collection"><code class="docutils literal notranslate"><span class="pre">GeneralCouponCollection.sim_collection()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#GGanalysis.coupon_collection.get_equal_coupon_collection_exp"><code class="docutils literal notranslate"><span class="pre">coupon_collection.get_equal_coupon_collection_exp()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.accurate_conv"><code class="docutils literal notranslate"><span class="pre">accurate_conv()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.apply_fixed_rewards"><code class="docutils literal notranslate"><span class="pre">apply_fixed_rewards()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.apply_random_rewards"><code class="docutils literal notranslate"><span class="pre">apply_random_rewards()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_bernoulli_obtain"><code class="docutils literal notranslate"><span class="pre">calc_bernoulli_obtain()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_expectation"><code class="docutils literal notranslate"><span class="pre">calc_expectation()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_item_num_dist"><code class="docutils literal notranslate"><span class="pre">calc_item_num_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.calc_variance"><code class="docutils literal notranslate"><span class="pre">calc_variance()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.cdf2dist"><code class="docutils literal notranslate"><span class="pre">cdf2dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.cut_dist"><code class="docutils literal notranslate"><span class="pre">cut_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.dist2cdf"><code class="docutils literal notranslate"><span class="pre">dist2cdf()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.dist2p"><code class="docutils literal notranslate"><span class="pre">dist2p()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.independent_item_num_dist"><code class="docutils literal notranslate"><span class="pre">independent_item_num_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.linear_p_increase"><code class="docutils literal notranslate"><span class="pre">linear_p_increase()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2dist"><code class="docutils literal notranslate"><span class="pre">p2dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2exp"><code class="docutils literal notranslate"><span class="pre">p2exp()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.p2var"><code class="docutils literal notranslate"><span class="pre">p2var()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.distribution_1d.pad_zero"><code class="docutils literal notranslate"><span class="pre">pad_zero()</span></code></a></li>
 </ul>
 </li>
 </ul>

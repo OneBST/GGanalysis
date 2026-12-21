@@ -1,0 +1,533 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="状态分布与状态核" href="state_distribution.html" /><link rel="prev" title="高低星联合保底" href="joint_pity.html" />
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>抽卡层 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../games/index.html">支持的游戏</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/reference_manual/gacha_layers.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="id1">
+<h1>抽卡层<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p>定义位置：<code class="docutils literal notranslate"><span class="pre">GGanalysis/gacha_layers.py</span></code>。抽卡层将“获得若干底层道具”转换为
+“获得上层目标”的花费分布。常见组合已封装在 <a class="reference internal" href="basic_models.html"><span class="doc">基础抽卡模型</span></a>，无需重复实现。</p>
+<section id="id2">
+<h2>数据约定与组合顺序<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GachaLayer.__call__</span></code> 接收上一层的 <code class="docutils literal notranslate"><span class="pre">(f,</span> <span class="pre">c)</span></code>，返回新一层的同类二元组：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> 是从完整重置状态开始的一次目标花费分布。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> 是从当前条件开始，获得首次目标的花费分布。</p></li>
+<li><p>第一层输入 <code class="docutils literal notranslate"><span class="pre">None</span></code>，直接生成抽数分布；后续层以底层成功次数作为自身计数单位。</p></li>
+</ul>
+<p>当上层需要 <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code> 个底层道具时，条件花费使用 <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">f</span> <span class="pre">**</span> <span class="pre">(k</span> <span class="pre">-</span> <span class="pre">1)</span></code>。
+因此层组合要求底层后续周期可独立重复，且上层规则能按这些成功次数建模。
+完整分布通过层的默认条件计算，条件分布通过本次调用参数计算；
+新增层应实现 <code class="docutils literal notranslate"><span class="pre">_forward</span></code> 并保留这两个分支的语义。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.gacha_layers</span> <span class="kn">import</span> <span class="n">PityLayer</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.basic_models</span> <span class="kn">import</span> <span class="n">DualPityModel</span>
+
+<span class="c1"># 第一层数抽数，第二层数第一层产出的道具数。</span>
+<span class="n">bottom</span> <span class="o">=</span> <span class="n">PityLayer</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])(</span><span class="kc">None</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">full</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="n">PityLayer</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])(</span><span class="n">bottom</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="n">DualPityModel</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="n">expected</span><span class="o">.</span><span class="n">dist</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>可用组件<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PityLayer</span></code>：接受条件成功概率表，或直接接受 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 形式的成功次数分布。
+概率表与概率质量数组不能混淆：传入列表/数组时按概率表解释。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BernoulliLayer</span></code>：每次底层成功以概率 <code class="docutils literal notranslate"><span class="pre">p</span></code> 成为目标，重复尝试直至成功。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MarkovLayer</span></code>：通过列向量转移矩阵计算到达状态 0 的步数；默认从状态 0
+开始，至少执行一步，因此对应返回时间。<code class="docutils literal notranslate"><span class="pre">begin_pos</span></code> 指定条件起点。
+命中后需要继承状态时使用 <a class="reference internal" href="hit_process.html"><span class="doc">带命中标记的过程</span></a>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CouponCollectorLayer</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">initial_types</span></code> 和 <code class="docutils literal notranslate"><span class="pre">target_types</span></code> 表示已有和目标种数。
+<code class="docutils literal notranslate"><span class="pre">group_p</span></code> 是底层命中后获得组内物品的概率，默认 1，组内等概率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DynamicProgrammingLayer</span></code>：由函数生成成功次数分布，默认参数给出完整周期，
+调用参数给出首次条件分布。允许零次成功就已达标。</p></li>
+</ul>
+<p>在 <code class="docutils literal notranslate"><span class="pre">CommonGachaModel</span></code> 中，<code class="docutils literal notranslate"><span class="pre">_build_parameter_list</span></code> 按层返回字典列表。
+例如 <code class="docutils literal notranslate"><span class="pre">[{'item_pity':</span> <span class="pre">10},</span> <span class="pre">{}]</span></code> 表示第一层垫 10 抽，第二层使用默认参数。
+单目标只计算末层的条件分布。完整示例见 <a class="reference internal" href="../start_using/custom_gacha_model.html"><span class="doc">自定义抽卡模型</span></a>。</p>
+</section>
+<section id="id4">
+<h2>随机和与等概率集齐<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>保底、Markov 和 DP 层共用同一随机和计算。若底层命中次数 N 至少为 1，
+独立于底层等待花费，且首次花费 C 与后续 IID 花费 F 相互独立，则总花费 T 满足</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}E[T] &amp;= E[C] + (E[N]-1) E[F], \\
+\mathrm{Var}(T) &amp;= \mathrm{Var}(C) + (E[N]-1)\mathrm{Var}(F)
+                       + \mathrm{Var}(N) E[F]^2 .\end{split}\]</div>
+</div>
+<p>若 N 可取零，先条件于 N 为正，再与零花费分支混合。
+组内有 m 种等概率物品，已有 a 种，目标 k 种，且 a &lt; k。
+设组内总概率为 g。已有 j 种时，底层命中后获得新种类的概率为 <span class="math notranslate nohighlight">\(p_j=g(1-j/m)\)</span>。
+用 C(z)、F(z) 表示首次和重置花费的概率生成函数，得到</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[H(z) = C(z) F(z)^{k-a-1}
+       \prod_{j=a}^{k-1} \frac{p_j}{1-(1-p_j)F(z)} .\]</div>
+</div>
+<p>该乘积避免交替组合数相消，也无需除以可能为零的 F(z)。伯努利筛选是单阶段情形。
+指定 <a class="reference internal" href="basic_models.html#model-pull-budget"><span class="std std-ref">只计算预算内的概率</span></a> 中的预算时，按阶段展开生成函数。
+第 j 阶段的成功概率为 p，首轮等待为 C，此后重置等待为 F，累计花费分布满足</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[D_j(z) = p C(z) D_{j-1}(z) + (1-p) F(z) D_j(z).\]</div>
+</div>
+<p>只有第一阶段使用带初始进度的 C，后续各阶段取 C = F。
+每一步只依赖当前及更早的系数，递推到预算即停。失败可能反复发生，因此底层保底长度
+只限制每一步需要回看的范围。直接把 FFT 长度缩到预算大小会导致尾部绕回前面。</p>
+<p><code class="docutils literal notranslate"><span class="pre">MarkovLayer</span></code> 用 <code class="docutils literal notranslate"><span class="pre">first_hitting_time</span></code> 计算首次返回分布，剩余概率记录在
+<code class="docutils literal notranslate"><span class="pre">tail_mass</span></code>。存在截断时，在可达子链上解方程求完整矩；若有正概率永不命中，
+期望为正无穷，方差未定义。</p>
+<section id="fft">
+<span id="geometric-algorithms"></span><h3>定长递推与 FFT<a class="headerlink" href="#fft" title="此标题的永久链接">#</a></h3>
+<ul class="simple">
+<li><p>指定预算时一次递推到该抽。底层输入有截断时，仅计算共同覆盖的前缀。</p></li>
+<li><p>省略预算时，单阶段筛选和需要各阶段结果的查询使用定长递推。
+先按均值、方差和尾概率要求估算长度。实际尾质量超标时，长度翻倍后重新计算。</p></li>
+<li><p>多阶段集齐只求最终分布时，用 FFT 计算生成函数乘积。倍增时检查期望、总质量
+和相邻长度的共同前缀。达到搜索阈值仍未收敛时，改用定长递推。</p></li>
+</ul>
+<p>设总花费为 <span class="math notranslate nohighlight">\(T\)</span>，当前算到第 <span class="math notranslate nohighlight">\(B\)</span> 抽。对于完整输入，递推从滤波器终态
+计算尾质量 <span class="math notranslate nohighlight">\(q=P(T&gt;B)\)</span>。由柯西不等式，表外的期望贡献满足</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[E[T\,\mathbf{1}_{T&gt;B}] \le \sqrt{q\,E[T^2]}.\]</div>
+</div>
+<p>自动选长将期望误差要求换算为尾质量上限，并将上限控制在双精度机器精度以内。
+超过 <code class="docutils literal notranslate"><span class="pre">max_dist_len</span></code> 后停止扩大，未达标的概率保留在 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 中。
+完整期望和方差由各阶段的矩直接计算。</p>
+</section>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.GachaLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">GachaLayer</span></span><a class="headerlink" href="#GGanalysis.gacha_layers.GachaLayer" title="永久链接至目标">#</a></dt>
+<dd><p>抽卡层的输出依次为完整重置分布和当前条件分布。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.GachaLayer.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.gacha_layers.GachaLayer.__call__" title="永久链接至目标">#</a></dt>
+<dd><p>Call self as a function.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.PityLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">PityLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pity_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.gacha_layers.PityLayer" title="永久链接至目标">#</a></dt>
+<dd><p>以保底表或等待分布定义底层命中次数。</p>
+<p>给定保底表时，从指定垫抽之后的下一次判定起算。
+给定等待分布时，按前若干次未命中计算条件分布。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.BernoulliLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">BernoulliLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e_error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.gacha_layers.BernoulliLayer" title="永久链接至目标">#</a></dt>
+<dd><p>每次底层命中独立地以概率 p 成功。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.MarkovLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">MarkovLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="markov.html#GGanalysis.markov.transition.MarkovTransition" title="GGanalysis.markov.transition.MarkovTransition"><span class="pre">MarkovTransition</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.gacha_layers.MarkovLayer" title="永久链接至目标">#</a></dt>
+<dd><p>由马尔可夫首次返回分布构造抽卡层。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>M</strong> (<em>ndarray</em><em> or </em><a class="reference internal" href="markov.html#GGanalysis.markov.transition.MarkovTransition" title="GGanalysis.markov.transition.MarkovTransition"><em>MarkovTransition</em></a>) – 守恒的一步矩阵，编号 0 为目标及完整周期起点。一步可以代表一次
+高稀有度获得，实际抽数由前层组合；多轮组合仍要求周期独立。</p></li>
+<li><p><strong>p_error</strong> (<em>float</em><em> or </em><em>None</em>) – 首次命中剩余质量停止阈值；None 计算满 max_steps。</p></li>
+<li><p><strong>max_steps</strong> (<em>int</em>) – 最大转移步数；剩余质量保留为 FiniteDist.tail_mass，不归一化。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.CouponCollectorLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">CouponCollectorLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e_error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.gacha_layers.CouponCollectorLayer" title="永久链接至目标">#</a></dt>
+<dd><p>等概率集齐。每次底层命中以 group_p 的概率获得组内物品，组内各类等概率。</p>
+<p>group_p 默认为 1。目标总种数含已有种类，组外结果不增加种数。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.gacha_layers.DynamicProgrammingLayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.gacha_layers.</span></span><span class="sig-name descname"><span class="pre">DynamicProgrammingLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dp_function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.gacha_layers.DynamicProgrammingLayer" title="永久链接至目标">#</a></dt>
+<dd><p>由可带默认参数的 DP 函数给出次数分布，允许零次命中。</p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="state_distribution.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">状态分布与状态核</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="joint_pity.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">高低星联合保底</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">抽卡层</a><ul>
+<li><a class="reference internal" href="#id2">数据约定与组合顺序</a></li>
+<li><a class="reference internal" href="#id3">可用组件</a></li>
+<li><a class="reference internal" href="#id4">随机和与等概率集齐</a><ul>
+<li><a class="reference internal" href="#fft">定长递推与 FFT</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.GachaLayer"><code class="docutils literal notranslate"><span class="pre">GachaLayer</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.GachaLayer.__call__"><code class="docutils literal notranslate"><span class="pre">GachaLayer.__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.PityLayer"><code class="docutils literal notranslate"><span class="pre">PityLayer</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.BernoulliLayer"><code class="docutils literal notranslate"><span class="pre">BernoulliLayer</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.MarkovLayer"><code class="docutils literal notranslate"><span class="pre">MarkovLayer</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.CouponCollectorLayer"><code class="docutils literal notranslate"><span class="pre">CouponCollectorLayer</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.gacha_layers.DynamicProgrammingLayer"><code class="docutils literal notranslate"><span class="pre">DynamicProgrammingLayer</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/scripts/furo.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/translations.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

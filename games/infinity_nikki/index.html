@@ -1,0 +1,547 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="抽卡导论" href="../../introduction_to_gacha/index.html" /><link rel="prev" title="蓝色星原：旅谣" href="../azur_promilia/index.html" />
+
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>无限暖暖 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">支持的游戏</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/games/infinity_nikki/index.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="id1">
+<h1>无限暖暖<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p><strong>统计模型</strong></p>
+<p>本模块按共鸣次数计费，适用于只有一套最高星服装且每轮保新的常规限定阁。
+依据 <a class="reference external" href="https://infinitynikki.nuanpaper.com/news/10">共鸣概率公示</a> （2024-12-30）
+的基础概率、硬保底与保新规则，结合抽卡录屏选取以下候选曲线。
+官方未公布逐抽软保底参数，特殊活动请另核规则。</p>
+<ul class="simple">
+<li><p>五星阁的五星部件：前 17 抽每抽 1.5%，从第 18 抽起每抽增加 35 个百分点，依次为 36.5%、71.5%，
+第 20 抽必出。零垫抽平均约 16.509785 抽，长期综合概率约 6.057014%。</p></li>
+<li><p>四星阁的四星部件：前 3 抽每抽 10%，第 4 抽 20%，第 5 抽必出。
+零垫抽平均 4.0222 抽，长期综合概率约 24.862016%。这比公示的 24.8% 略高，
+现有录屏还不足以区分第 4 抽 19% 和 20% 两种假设。</p></li>
+</ul>
+<section id="id2">
+<h2>使用示例<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.infinity_nikki</span> <span class="kn">import</span> <span class="n">common_5star</span><span class="p">,</span> <span class="n">common_4star</span><span class="p">,</span> <span class="n">complete_outfit</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">common_5star</span><span class="p">(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">17</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># 下一抽出五星的概率为 0.365</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">common_4star</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>  <span class="c1"># 四星阁获得两件四星的平均抽数</span>
+<span class="c1"># 十件套已有六件，当前已垫十二抽</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">complete_outfit</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">dist</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">60</span><span class="p">])</span>  <span class="c1"># 还需的平均抽数、再抽六十次以内集齐的概率</span>
+<span class="c1"># 八件套已集齐一套，第二套又有三件</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">complete_outfit</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">copies</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>部件与套装<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">common_5star</span></code> 和 <code class="docutils literal notranslate"><span class="pre">common_4star</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">PityModel</span></code> 实例。
+调用参数为 <code class="docutils literal notranslate"><span class="pre">item_num=1,</span> <span class="pre">multi_dist=False,</span> <span class="pre">item_pity=0</span></code>。
+<code class="docutils literal notranslate"><span class="pre">item_num</span></code> 为要再获得的部件数。默认返回新增抽数的 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code>。
+正目标数且 <code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 时返回从零件到目标件数的累计花费分布列表；
+零目标始终返回零花费分布。<code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 仅影响第一件，沿用该池实际继承的垫抽，
+五星阁取 0～19，四星阁取 0～4。<code class="docutils literal notranslate"><span class="pre">PITY_5STAR</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PITY_4STAR</span></code> 为只读条件概率表，
+索引从 1 开始。</p>
+<p>每次最高星都补齐一个缺件，因此只需按剩余件数调用部件模型。
+假设重复收集时每轮仍保新，集齐本轮后才进入下一轮。定向仅改变取得顺序时，
+不影响整套抽数。未计算指定单件、进化材料、额外奖励、赠送折算、常驻选套。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.complete_outfit">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">complete_outfit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rarity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pieces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.complete_outfit" title="永久链接至目标">#</a></dt>
+<dd><p>计算集齐指定套数的最高星套装还需要多少抽。</p>
+<p>假设同一限定阁的最高星部件都来自目标套装，每轮集齐前保新。
+每次获得最高星后保底清零，后续周期独立同分布。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rarity</strong> – 限定阁最高星级，4 或 5。</p></li>
+<li><p><strong>pieces</strong> – 每套所需的共鸣部件总数，正整数，不计累计奖励。</p></li>
+<li><p><strong>owned</strong> – 已获得的有效部件总数，含已集齐的整套，非负整数。</p></li>
+<li><p><strong>copies</strong> – 目标总套数，非负整数。例如已有一套并想再收集一套时传 2。</p></li>
+<li><p><strong>item_pity</strong> – 当前已连续未出最高星的抽数，四星阁 0～4，五星阁 0～19。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>新增抽数的分布。已达目标时概率全部落在零抽。</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – 星级、部件数、套数或垫抽不合法。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="id4">
+<h2>两套与进化<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.outfit_5star">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">outfit_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pieces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.outfit_5star" title="永久链接至目标">#</a></dt>
+<dd><p>五星限定阁集齐最高星套装的新增抽数分布。</p>
+<p>参数与 <a class="reference internal" href="#GGanalysis.games.infinity_nikki.complete_outfit" title="GGanalysis.games.infinity_nikki.complete_outfit"><code class="xref py py-func docutils literal notranslate"><span class="pre">complete_outfit()</span></code></a> 相同，星级固定为 5。垫抽为 0～19。
+例如十件套从零收集两套用 <code class="docutils literal notranslate"><span class="pre">outfit_5star(10,</span> <span class="pre">copies=2)</span></code>。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.outfit_4star">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">outfit_4star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pieces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.outfit_4star" title="永久链接至目标">#</a></dt>
+<dd><p>四星限定阁集齐最高星套装的新增抽数分布。</p>
+<p>参数与 <a class="reference internal" href="#GGanalysis.games.infinity_nikki.complete_outfit" title="GGanalysis.games.infinity_nikki.complete_outfit"><code class="xref py py-func docutils literal notranslate"><span class="pre">complete_outfit()</span></code></a> 相同，星级固定为 4。垫抽为 0～4。
+仅适用于四星阁，不适用于五星阁的副四星。</p>
+</dd></dl>
+
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.infinity_nikki</span> <span class="kn">import</span> <span class="n">outfit_5star</span><span class="p">,</span> <span class="n">outfit_4star</span>
+
+<span class="n">one</span> <span class="o">=</span> <span class="n">outfit_5star</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">two</span> <span class="o">=</span> <span class="n">outfit_5star</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">copies</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># 等价于 one * one</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">two</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">two</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">330</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outfit_4star</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">copies</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>  <span class="c1"># 还差五件</span>
+</pre></div>
+</div>
+<p>集齐时恰好出最高星，保底归零。在同一规则下从零垫抽、零持有开始，
+两套的抽数分布等于一套分布的自卷积。若第一套已有进度，先计算其剩余分布，
+再与从零开始的第二套分布卷积。例如已有六件、垫十二抽时，
+<code class="docutils literal notranslate"><span class="pre">outfit_5star(10,</span> <span class="pre">owned=6,</span> <span class="pre">item_pity=12,</span> <span class="pre">copies=2)</span></code> 等价于
+<code class="docutils literal notranslate"><span class="pre">outfit_5star(10,</span> <span class="pre">owned=6,</span> <span class="pre">item_pity=12)</span> <span class="pre">*</span> <span class="pre">outfit_5star(10)</span></code>。
+这里在集齐的那一抽分界，不把十连内剩余的抽数舍去。若只做十连，
+应对最终总抽数向上取整到十的倍数。模型仅计算部件，不保证其他进化材料已经齐备。</p>
+</section>
+<section id="id5">
+<h2>五星阁中的副四星<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<p>先判定五星，未出五星才判定副四星。
+<code class="docutils literal notranslate"><span class="pre">PITY_SUB_4STAR</span></code> 表示未出五星时的条件概率，前九抽为 3.5%，从第十抽起为 100%。
+五星正常推进四星计数；若与四星保底冲突，四星保底顺延到下一次非五星。
+只有获得四星才清零四星计数。<code class="docutils literal notranslate"><span class="pre">common_4star</span></code> 和 <code class="docutils literal notranslate"><span class="pre">outfit_4star</span></code> 仍只用于四星阁。</p>
+<p><code class="docutils literal notranslate"><span class="pre">sub_4star</span></code> 计算五星阁的副四星，默认卷积长期相邻间隔。
+<code class="docutils literal notranslate"><span class="pre">sub_4star.joint(3,</span> <span class="pre">high_pity=12,</span> <span class="pre">item_pity=7)</span></code> 从给定进度精算三件副四星，
+见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。同时要求五星和副四星达到指定件数时用 <code class="docutils literal notranslate"><span class="pre">joint_cdf</span></code>。</p>
+<p>该模型在两个星级都处于基础阶段时，单抽四星绝对概率为
+0.985 × 0.035 = 3.4475%。模型长期五星、四星、三星概率依次约为
+6.0570%、11.5110%、82.4320%。公示四星基础率为 3.29%，综合率为 11.50%；
+公示未说明完整判定顺序，不能把条件率当作官方原值。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.infinity_nikki</span> <span class="kn">import</span> <span class="n">next_pull</span><span class="p">,</span> <span class="n">stationary_rates</span><span class="p">,</span> <span class="n">joint_cdf</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">next_pull</span><span class="p">(</span><span class="n">pity5</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">pity4</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># 五星 71.5%，四星 28.5%，三星 0%</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stationary_rates</span><span class="p">())</span>
+<span class="c1"># 还缺四件五星、六件副四星，已有十二抽五星垫抽和七抽四星垫抽</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">joint_cdf</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">pity5</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">pity4</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>  <span class="c1"># 再抽 60 次以内两项目标都达成的概率</span>
+</pre></div>
+</div>
+<p>使用 20 × 10 个保底状态和两种已获件数递推。副四星出现后仍保留五星进度，
+因此不能把副四星单件分布简单自卷积。预算越大、目标件数越多，计算开销越大。
+目标件数的范围按两项的乘积扩展。副四星可能连续顺延，有限预算外仍可能有未完成概率。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.next_pull">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">next_pull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pity5</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pity4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.next_pull" title="永久链接至目标">#</a></dt>
+<dd><p>返回五星阁下一抽的五星、四星、三星绝对概率，按此顺序排列。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pity5</strong> – 已连续未出五星的抽数，0～19。</p></li>
+<li><p><strong>pity4</strong> – 已连续未出四星的抽数，含期间的五星，9 及以上等待补发。</p></li>
+</ul>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – 垫抽不是非负整数或五星垫抽越界。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.stationary_rates">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">stationary_rates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.stationary_rates" title="永久链接至目标">#</a></dt>
+<dd><p>返回五星阁长期每抽获得五星、四星、三星的综合概率，按此顺序排列。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.infinity_nikki.joint_cdf">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.infinity_nikki.</span></span><span class="sig-name descname"><span class="pre">joint_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">need5</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">need4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pity5</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pity4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.games.infinity_nikki.joint_cdf" title="永久链接至目标">#</a></dt>
+<dd><p>计算五星限定阁两种星级的累计达标概率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>need5</strong> – 还需获得的五星件数。每轮保新时可直接填缺件数。</p></li>
+<li><p><strong>need4</strong> – 还需获得的副四星件数。只查一个星级时另一项填零。</p></li>
+<li><p><strong>pulls</strong> – 最大新增抽数，非负整数，不含已有垫抽。</p></li>
+<li><p><strong>pity5</strong> – 距上件五星的连续未中抽数，0～19。</p></li>
+<li><p><strong>pity4</strong> – 距上件四星的连续未中抽数，含五星，9 及以上等价。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>形状为 (pulls + 1, 3) 的数组。第 k 行依次为 k 抽内
+五星达标、副四星达标、两者同时达标的概率。零目标立即达成。</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – 计数不是非负整数或五星垫抽越界。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../../introduction_to_gacha/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">抽卡导论</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../azur_promilia/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">蓝色星原：旅谣</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">无限暖暖</a><ul>
+<li><a class="reference internal" href="#id2">使用示例</a></li>
+<li><a class="reference internal" href="#id3">部件与套装</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.complete_outfit"><code class="docutils literal notranslate"><span class="pre">complete_outfit()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">两套与进化</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.outfit_5star"><code class="docutils literal notranslate"><span class="pre">outfit_5star()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.outfit_4star"><code class="docutils literal notranslate"><span class="pre">outfit_4star()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">五星阁中的副四星</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.next_pull"><code class="docutils literal notranslate"><span class="pre">next_pull()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.stationary_rates"><code class="docutils literal notranslate"><span class="pre">stationary_rates()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.infinity_nikki.joint_cdf"><code class="docutils literal notranslate"><span class="pre">joint_cdf()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/translations.js"></script>
+    </body>
+</html>

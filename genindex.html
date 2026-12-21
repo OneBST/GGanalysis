@@ -164,13 +164,22 @@
 <li class="toctree-l2"><a class="reference internal" href="start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -187,14 +196,21 @@
 <li class="toctree-l3"><a class="reference internal" href="games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="games/reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="games/alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="games/girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games/infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -206,6 +222,11 @@
 <li class="toctree-l2"><a class="reference internal" href="introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -242,52 +263,196 @@
           
 <section class="genindex-section">
   <h1 id="index">索引</h1>
-  <div class="genindex-jumpbox"><a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#Q"><strong>Q</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a></div>
+  <div class="genindex-jumpbox"><a href="#_"><strong>_</strong></a> | <a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#J"><strong>J</strong></a> | <a href="#K"><strong>K</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#Q"><strong>Q</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#模"><strong>模</strong></a></div>
 </section>
+<section id="_" class="genindex-section">
+  <h2>_</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.BernoulliGachaModel.__call__">__call__() （GGanalysis.basic_models.BernoulliGachaModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.CommonGachaModel.__call__">__call__() （GGanalysis.basic_models.CommonGachaModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.CouponCollectorModel.__call__">__call__() （GGanalysis.basic_models.CouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityBernoulliModel.__call__">__call__() （GGanalysis.basic_models.DualPityBernoulliModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityCouponCollectorModel.__call__">__call__() （GGanalysis.basic_models.DualPityCouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityModel.__call__">__call__() （GGanalysis.basic_models.DualPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.GeneralCouponCollectorModel.__call__">__call__() （GGanalysis.basic_models.GeneralCouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityBernoulliModel.__call__">__call__() （GGanalysis.basic_models.PityBernoulliModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityCouponCollectorModel.__call__">__call__() （GGanalysis.basic_models.PityCouponCollectorModel 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityModel.__call__">__call__() （GGanalysis.basic_models.PityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.GachaLayer.__call__">__call__() （GGanalysis.gacha_layers.GachaLayer 方法）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.StandardGenshin5starModel.__call__">__call__() （GGanalysis.games.genshin_impact.StandardGenshin5starModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel.__call__">__call__() （GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel.__call__">__call__() （GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel.__call__">__call__() （GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel.__call__">__call__() （GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel 方法）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.FixedPityModel.__call__">__call__() （GGanalysis.games.tower_of_fantasy.FixedPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel.__call__">__call__() （GGanalysis.joint_pity.JointPityModel 方法）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="A" class="genindex-section">
+  <h2>A</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.a_grade_stationary_rates">a_grade_stationary_rates（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.absorption">absorption() （GGanalysis.markov.absorption.ChainAnalysis 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.AbsorptionResult">AbsorptionResult（GGanalysis.markov.absorption 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.accurate_conv">accurate_conv()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.accurate_pow">accurate_pow() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.ChargePlan.action">action() （GGanalysis.games.blue_archive.ChargePlan 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.add">add() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.add">add() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit">add_hit() （GGanalysis.markov.hit_process.HitTransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit_many">add_hit_many() （GGanalysis.markov.hit_process.HitTransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.add_many">add_many() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.add_many">add_many() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss">add_miss() （GGanalysis.markov.hit_process.HitTransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss_many">add_miss_many() （GGanalysis.markov.hit_process.HitTransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.add_rule">add_rule() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.add_rule">add_rule() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.add_state">add_state() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.add_state">add_state() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.add_state_many">add_state_many() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.add_state_many">add_state_many() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.apply">apply() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.apply_fixed_rewards">apply_fixed_rewards()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.apply_power">apply_power() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.apply_random_rewards">apply_random_rewards()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="B" class="genindex-section">
+  <h2>B</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.bangboo_5star">bangboo_5star() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.BernoulliGachaModel">BernoulliGachaModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.BernoulliLayer">BernoulliLayer（GGanalysis.gacha_layers 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.build">build() （GGanalysis.markov.builder.ProbabilityMatrixBuilder 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.build">build() （GGanalysis.markov.builder.TransitionBuilder 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder.build">build() （GGanalysis.markov.hit_process.HitTransitionBuilder 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_kernel.build_cycle_kernel">build_cycle_kernel()（在 GGanalysis.games.neverness_to_everness.gacha_kernel 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_kernel.build_nte_analysis">build_nte_analysis()（在 GGanalysis.games.neverness_to_everness.gacha_kernel 模块中）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
 <section id="C" class="genindex-section">
   <h2>C</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_bernoulli_obtain">calc_bernoulli_obtain()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
         <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.calc_cdf">calc_cdf() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
 </li>
         <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.calc_dist_attribution">calc_dist_attribution() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
 </li>
         <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.calc_entropy_attribution">calc_entropy_attribution() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_expectation">calc_expectation() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_expectation">calc_expectation()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.calc_stationary_distribution">calc_stationary_distribution() （GGanalysis.markov_method 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_item_num_dist">calc_item_num_dist()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_variance">calc_variance() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.calc_variance">calc_variance()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.cdf2dist">cdf2dist() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.CapturingRadianceModel">CapturingRadianceModel（GGanalysis.games.genshin_impact 中的类）</a>
 </li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_stander_5star_character_in_up">classic_stander_5star_character_in_up() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.cdf2dist">cdf2dist()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_stander_5star_weapon_in_up">classic_stander_5star_weapon_in_up() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.cdf">cdf（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis">ChainAnalysis（GGanalysis.markov.absorption 中的类）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.charge_dual_collection">charge_dual_collection()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.charge_mixed_cost">charge_mixed_cost()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.charge_state_dist">charge_state_dist()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.charge_ten_pull_cost">charge_ten_pull_cost()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.ChargePlan">ChargePlan（GGanalysis.games.blue_archive 中的类）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_standard_5star_character_in_up">classic_standard_5star_character_in_up() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_standard_5star_weapon_in_up">classic_standard_5star_weapon_in_up() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
         <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_up_5star_character">classic_up_5star_character() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
         <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.classic_up_5star_specific_weapon">classic_up_5star_specific_weapon() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.collection_dp">collection_dp() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.closed_classes">closed_classes（GGanalysis.markov.absorption.ChainAnalysis 属性）</a>
 </li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.common_4star">common_4star() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.coeff">coeff（GGanalysis.state_distribution.StateDist 属性）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.coeff">coeff（GGanalysis.state_distribution.StateKernel 属性）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.collection_action">collection_action()（在 GGanalysis.games.arknights_endfield 模块中）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.collection_dp">collection_dp() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.CollectionResult">CollectionResult（GGanalysis.games.arknights_endfield 中的类）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.common_4star">common_4star() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star">common_4star() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.common_4star_weapon">common_4star_weapon() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
-</li>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.common_4star_weapon">common_4star_weapon() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.common_4star_weapon">common_4star_weapon() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
-        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.common_5star">common_5star() （GGanalysis.games.arknights.gacha_model 方法）</a>
-</li>
         <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.common_5star">common_5star() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
         <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.common_5star">common_5star() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
@@ -300,9 +465,45 @@
 </li>
         <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.common_5star_weapon">common_5star_weapon() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
 </li>
+        <li><a href="games/alchemy_stars/index.html#GGanalysis.games.alchemy_stars.gacha_model.common_6star">common_6star() （GGanalysis.games.alchemy_stars.gacha_model 方法）</a>
+</li>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.common_6star">common_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.cut_dist">cut_dist() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="games/girls_frontline2_exilium/index.html#GGanalysis.games.girls_frontline2_exilium.gacha_model.common_elite">common_elite() （GGanalysis.games.girls_frontline2_exilium.gacha_model 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.CommonGachaModel">CommonGachaModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.complete_outfit">complete_outfit()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.compose">compose() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.condition_cost">condition_cost() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.condition_state">condition_state() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.transition.MarkovTransition.copy">copy() （GGanalysis.markov.transition.MarkovTransition 方法）</a>
+</li>
+        <li><a href="games/wuthering_waves/index.html#GGanalysis.games.wuthering_waves.CoralPlan">CoralPlan（GGanalysis.games.wuthering_waves 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel.cosmetics">cosmetics（GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel 属性）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.cost_dist">cost_dist() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.cost_size">cost_size（GGanalysis.state_distribution.StateDist 属性）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.cost_size">cost_size（GGanalysis.state_distribution.StateKernel 属性）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.CouponCollectorLayer">CouponCollectorLayer（GGanalysis.gacha_layers 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.CouponCollectorModel">CouponCollectorModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.TransitionRewards.cumulative_moments">cumulative_moments() （GGanalysis.markov.rewards.TransitionRewards 方法）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.current_pull_limit">current_pull_limit()（在 GGanalysis.games.arknights_endfield 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.cut_dist">cut_dist()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.cycle_kernel">cycle_kernel() （GGanalysis.markov.hit_process.HitProcess 方法）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -312,19 +513,33 @@
   <h2>D</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.decode_state_number">decode_state_number() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.decode_state_number">decode_state_number() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.dist2cdf">dist2cdf() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.delta">delta() （GGanalysis.markov.state_space.StateSpace 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.dist2p">dist2p() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.delta">delta()（GGanalysis.distribution_1d.FiniteDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.delta">delta()（GGanalysis.state_distribution.StateDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.deterministic">deterministic()（GGanalysis.state_distribution.StateKernel 类方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.dist2cdf">dist2cdf()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.dual_up_specific_5star">dual_up_specific_5star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.dist2p">dist2p()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star">dual_up_specific_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
 </li>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old">dual_up_specific_6star_old() （GGanalysis.games.arknights.gacha_model 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityBernoulliModel">DualPityBernoulliModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityCouponCollectorModel">DualPityCouponCollectorModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityModel">DualPityModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.DynamicProgrammingLayer">DynamicProgrammingLayer（GGanalysis.gacha_layers 中的类）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -334,7 +549,33 @@
   <h2>E</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.encode_state_number">encode_state_number() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.embed">embed（GGanalysis.markov.hit_process.HitProcess 属性）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.encode_state_number">encode_state_number() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.EndfieldPlan">EndfieldPlan（GGanalysis.games.arknights_endfield 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.entropy_rate">entropy_rate（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.evaluate_collection_strategy">evaluate_collection_strategy()（在 GGanalysis.games.arknights_endfield 模块中）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.event_count_state_dist">event_count_state_dist() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.event_count_state_dist">event_count_state_dist()（在 GGanalysis.markov.rewards 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.event_rewards">event_rewards（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.StateRewards.expectation">expectation() （GGanalysis.markov.rewards.StateRewards 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel.expectations">expectations() （GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.expected_reward_until">expected_reward_until() （GGanalysis.markov.absorption.ChainAnalysis 方法）</a>
+</li>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.plot_tools.export_figure">export_figure()（在 GGanalysis.plot_tools 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.exp">exp（GGanalysis.distribution_1d.FiniteDist 属性）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -344,7 +585,45 @@
   <h2>F</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel.featured">featured() （GGanalysis.joint_pity.JointPityModel 方法）</a>
+</li>
         <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist">FiniteDist（GGanalysis.distribution_1d 中的类）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.first_hit">first_hit() （GGanalysis.markov.hit_process.HitProcess 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.first_hitting_time">first_hitting_time()（在 GGanalysis.markov.absorption 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.first_state_dist">first_state_dist() （GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.first_state_dist">first_state_dist() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
+</li>
+        <li><a href="games/azur_promilia/index.html#GGanalysis.games.azur_promilia.analysis_tools.five_star_count_distribution">five_star_count_distribution()（在 GGanalysis.games.azur_promilia.analysis_tools 模块中）</a>
+</li>
+        <li><a href="games/azur_promilia/index.html#GGanalysis.games.azur_promilia.analysis_tools.five_star_count_report">five_star_count_report()（在 GGanalysis.games.azur_promilia.analysis_tools 模块中）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.FixedPityModel">FixedPityModel（GGanalysis.games.tower_of_fantasy 中的类）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/azur_promilia/index.html#GGanalysis.games.azur_promilia.analysis_tools.four_star_before_five_star_probability">four_star_before_five_star_probability()（在 GGanalysis.games.azur_promilia.analysis_tools 模块中）</a>
+</li>
+        <li><a href="games/azur_promilia/index.html#GGanalysis.games.azur_promilia.analysis_tools.four_star_statistics">four_star_statistics()（在 GGanalysis.games.azur_promilia.analysis_tools 模块中）</a>
+</li>
+        <li><a href="games/azur_promilia/index.html#GGanalysis.games.azur_promilia.analysis_tools.four_star_waiting_distribution">four_star_waiting_distribution()（在 GGanalysis.games.azur_promilia.analysis_tools 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.from_cdf">from_cdf()（GGanalysis.distribution_1d.FiniteDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.TransitionRewards.from_events">from_events()（GGanalysis.markov.rewards.TransitionRewards 类方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.from_finite_dist">from_finite_dist()（GGanalysis.state_distribution.StateKernel 类方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.from_layers">from_layers()（GGanalysis.markov.hit_process.HitProcess 类方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.from_pity_p">from_pity_p()（GGanalysis.distribution_1d.FiniteDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.from_product">from_product()（GGanalysis.state_distribution.StateDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.from_shape">from_shape()（GGanalysis.markov.state_space.StateSpace 类方法）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -354,29 +633,163 @@
   <h2>G</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection">GeneralCouponCollection（GGanalysis.coupon_collection 中的类）</a>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.GachaLayer">GachaLayer（GGanalysis.gacha_layers 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.get_collection_p">get_collection_p() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.GachaModel">GachaModel（GGanalysis.basic_models 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.get_equal_coupon_collection_exp">get_equal_coupon_collection_exp() （GGanalysis.coupon_collection 方法）</a>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection">GeneralCouponCollection（GGanalysis.markov.coupon_collection 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.get_expectation">get_expectation() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.GeneralCouponCollectorModel">GeneralCouponCollectorModel（GGanalysis.basic_models 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_next_state">get_next_state() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.get_collection_p">get_collection_p() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.get_common_refund">get_common_refund()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.SimpleDualCollection.get_dist">get_dist() （GGanalysis.games.blue_archive.SimpleDualCollection 方法）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.get_equal_coupon_collection_exp">get_equal_coupon_collection_exp()（在 GGanalysis.markov.coupon_collection 模块中）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.get_expectation">get_expectation() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.get_satisfying_state">get_satisfying_state() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li>
+    GGanalysis.distribution_1d
+
+        <ul>
+          <li><a href="reference_manual/basic_tools.html#module-GGanalysis.distribution_1d">模块</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li>
+    GGanalysis.gacha_plot
+
+        <ul>
+          <li><a href="start_using/quick_visualization.html#module-GGanalysis.gacha_plot">模块</a>
+</li>
+        </ul></li>
+        <li>
+    GGanalysis.games.azur_promilia.analysis_tools
+
+        <ul>
+          <li><a href="games/azur_promilia/index.html#module-GGanalysis.games.azur_promilia.analysis_tools">模块</a>
+</li>
+        </ul></li>
+        <li>
+    GGanalysis.markov.absorption
+
+        <ul>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.absorption">模块</a>
+</li>
+        </ul></li>
+        <li>
+    GGanalysis.markov.rewards
+
+        <ul>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.rewards">模块</a>
+</li>
+        </ul></li>
+        <li>
+    GGanalysis.markov.stationary
+
+        <ul>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.stationary">模块</a>
+</li>
+        </ul></li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.group_mass">group_mass()（在 GGanalysis.markov.rewards 模块中）</a>
+</li>
+        <li><a href="games/petit_planet/index.html#GGanalysis.games.petit_planet.guaranteed_pulls">guaranteed_pulls()（在 GGanalysis.games.petit_planet 模块中）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="H" class="genindex-section">
+  <h2>H</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.hit_analysis">hit_analysis（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.hit_matrix">hit_matrix() （GGanalysis.markov.priority_pity.PriorityPityChain 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis">HitProcessAnalysis（GGanalysis.markov.hit_process 中的类）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_number">get_number() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess">HitProcess（GGanalysis.markov.hit_process 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.get_satisfying_state">get_satisfying_state() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitTransitionBuilder">HitTransitionBuilder（GGanalysis.markov.hit_process 中的类）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_state">get_state() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.hit">hit（GGanalysis.markov.hit_process.HitProcess 属性）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_stationary_p">get_stationary_p() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="I" class="genindex-section">
+  <h2>I</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.id_to_state">id_to_state() （GGanalysis.markov.state_space.StateSpace 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_transfer_matrix">get_transfer_matrix() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.identity">identity()（GGanalysis.state_distribution.StateKernel 类方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem.get_type_distribution">get_type_distribution() （GGanalysis.markov_method.PriorityPitySystem 方法）</a>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.ids_to_states">ids_to_states() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.independent_item_num_dist">independent_item_num_dist()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.input_state_size">input_state_size（GGanalysis.state_distribution.StateKernel 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.interarrival_dist">interarrival_dist() （GGanalysis.markov.priority_pity.PriorityPityChain 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.is_square">is_square（GGanalysis.state_distribution.StateKernel 属性）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.FixedPityModel.item_num_dist">item_num_dist() （GGanalysis.games.tower_of_fantasy.FixedPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.item_num_dist">item_num_dist() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.item_num_dist">item_num_dist() （GGanalysis.markov.priority_pity.PriorityPityChain 方法）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.iter_collection_p">iter_collection_p() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.iter_state_dists">iter_state_dists() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="J" class="genindex-section">
+  <h2>J</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel.joint">joint() （GGanalysis.joint_pity.JointPityModel 方法）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.joint_4star">joint_4star()（在 GGanalysis.games.genshin_impact 模块中）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.joint_cdf">joint_cdf()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel.joint_moments">joint_moments() （GGanalysis.joint_pity.JointPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel">JointPityModel（GGanalysis.joint_pity 中的类）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="K" class="genindex-section">
+  <h2>K</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.kernel">kernel（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.kernel">kernel（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -386,13 +799,29 @@
   <h2>L</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.layer_matrices">layer_matrices（GGanalysis.markov.hit_process.HitProcess 属性）</a>
+</li>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.limited_both_up_6star">limited_both_up_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+</li>
+        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards">limited_both_up_6star_with_rewards()（在 GGanalysis.games.arknights.gacha_model 模块中）</a>
+</li>
+        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.limited_up_6star">limited_up_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+</li>
+        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards">limited_up_6star_with_rewards()（在 GGanalysis.games.arknights.gacha_model 模块中）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.limited_up_6star">limited_up_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.linear_p_increase">linear_p_increase()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.linear_p_increase">linear_p_increase() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="games/petit_planet/index.html#GGanalysis.games.petit_planet.long_run">long_run()（在 GGanalysis.games.petit_planet 模块中）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.long_run_hit_rate">long_run_hit_rate（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.long_run_rewards">long_run_rewards() （GGanalysis.markov.absorption.ChainAnalysis 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.long_run_state">long_run_state() （GGanalysis.markov.absorption.ChainAnalysis 方法）</a>
+</li>
+        <li><a href="games/petit_planet/index.html#GGanalysis.games.petit_planet.LongRunResult">LongRunResult（GGanalysis.games.petit_planet 中的类）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -402,21 +831,89 @@
   <h2>M</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.map_cost">map_cost() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.marginal_cost">marginal_cost() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.marginal_state">marginal_state() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.marginal_transition">marginal_transition() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.MarkovLayer">MarkovLayer（GGanalysis.gacha_layers 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.transition.MarkovTransition">MarkovTransition（GGanalysis.markov.transition 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.mask">mask() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.matrix_set">matrix_set()（在 GGanalysis.games.tower_of_fantasy 模块中）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.matrix_with_exchange">matrix_with_exchange()（在 GGanalysis.games.tower_of_fantasy 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder.matrix">matrix（GGanalysis.markov.builder.ProbabilityMatrixBuilder 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder.matrix">matrix（GGanalysis.markov.builder.TransitionBuilder 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.max_state">max_state() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.max_steps">max_steps（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.ChargePlan.mean_paid">mean_paid（GGanalysis.games.blue_archive.ChargePlan 属性）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.WeaponPlan.mean_pulls">mean_pulls（GGanalysis.games.genshin_impact.WeaponPlan 属性）</a>
+</li>
+        <li><a href="games/wuthering_waves/index.html#GGanalysis.games.wuthering_waves.CoralPlan.mean_refund">mean_refund（GGanalysis.games.wuthering_waves.CoralPlan 属性）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.metadata">metadata（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.miss">miss（GGanalysis.markov.hit_process.HitProcess 属性）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.mixture">mixture()（GGanalysis.distribution_1d.FiniteDist 类方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.mixture">mixture()（GGanalysis.state_distribution.StateDist 类方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.mixture">mixture()（GGanalysis.state_distribution.StateKernel 类方法）</a>
+</li>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_0_1_1">model_0_1_1() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_0_2_1">model_0_2_1() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_0_2_2">model_0_2_2() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_0_2_3">model_0_2_3() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_0_3_2">model_0_3_2() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
         <li><a href="games/azur_lane/index.html#GGanalysis.games.azur_lane.gacha_model.model_1_1_3">model_1_1_3() （GGanalysis.games.azur_lane.gacha_model 方法）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.multi_item_rarity">multi_item_rarity() （GGanalysis.markov_method 方法）</a>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.BernoulliGachaModel.moments">moments() （GGanalysis.basic_models.BernoulliGachaModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.CouponCollectorModel.moments">moments() （GGanalysis.basic_models.CouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityBernoulliModel.moments">moments() （GGanalysis.basic_models.DualPityBernoulliModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityCouponCollectorModel.moments">moments() （GGanalysis.basic_models.DualPityCouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.DualPityModel.moments">moments() （GGanalysis.basic_models.DualPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityBernoulliModel.moments">moments() （GGanalysis.basic_models.PityBernoulliModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityCouponCollectorModel.moments">moments() （GGanalysis.basic_models.PityCouponCollectorModel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityModel.moments">moments() （GGanalysis.basic_models.PityModel 方法）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.CapturingRadianceModel.moments">moments() （GGanalysis.games.genshin_impact.gacha_model.CapturingRadianceModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel.moments">moments() （GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel.moments">moments() （GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel 方法）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.FixedPityModel.moments">moments() （GGanalysis.games.tower_of_fantasy.FixedPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/joint_pity.html#GGanalysis.joint_pity.JointPityModel.moments">moments() （GGanalysis.joint_pity.JointPityModel 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.moments">moments() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -426,7 +923,57 @@
   <h2>N</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.nacupeda_statistics">nacupeda_statistics（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.new_dual_up_both_6star">new_dual_up_both_6star()（在 GGanalysis.games.arknights.gacha_model 模块中）</a>
+</li>
+        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.new_dual_up_specific_6star">new_dual_up_specific_6star()（在 GGanalysis.games.arknights.gacha_model 模块中）</a>
+</li>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.next_pull">next_pull()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.normalize_state">normalize_state() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
         <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.normalized">normalized() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.normalized">normalized() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.blind_box_model.NTEBlindBoxModel">NTEBlindBoxModel（GGanalysis.games.neverness_to_everness.blind_box_model 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel">NTECosmeticModel（GGanalysis.games.neverness_to_everness.cosmetic_model 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel">NTEMonopolyModel（GGanalysis.games.neverness_to_everness.gacha_model 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis">NTEStationaryAnalysis（GGanalysis.games.neverness_to_everness.stationary_statistic 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEWeaponUPModel">NTEWeaponUPModel（GGanalysis.games.neverness_to_everness.gacha_model 中的类）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.nth_state_dist">nth_state_dist() （GGanalysis.markov.hit_process.HitProcessAnalysis 方法）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="O" class="genindex-section">
+  <h2>O</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.optimal_charge_strategy">optimal_charge_strategy()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/wuthering_waves/index.html#GGanalysis.games.wuthering_waves.optimal_coral_strategy">optimal_coral_strategy()（在 GGanalysis.games.wuthering_waves 模块中）</a>
+</li>
+        <li><a href="games/arknights_endfield/index.html#GGanalysis.games.arknights_endfield.optimal_endfield_strategy">optimal_endfield_strategy()（在 GGanalysis.games.arknights_endfield 模块中）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.optimal_weapon_strategy">optimal_weapon_strategy()（在 GGanalysis.games.genshin_impact 模块中）</a>
+</li>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.outfit_4star">outfit_4star()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.outfit_5star">outfit_5star()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.output_state_size">output_state_size（GGanalysis.state_distribution.StateKernel 属性）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -436,17 +983,73 @@
   <h2>P</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2dist">p2dist() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2dist">p2dist()（在 GGanalysis.distribution_1d 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2exp">p2exp() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2exp">p2exp()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2var">p2var()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.p_sum">p_sum（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.pad_zero">pad_zero()（在 GGanalysis.distribution_1d 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.parse_selector">parse_selector() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.phantasia_showstage">phantasia_showstage()（在 GGanalysis.games.honkai_star_rail.gacha_model 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.pity_dist">pity_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.pity_layer_matrices">pity_layer_matrices（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityBernoulliModel">PityBernoulliModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityCouponCollectorModel">PityCouponCollectorModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="reference_manual/gacha_layers.html#GGanalysis.gacha_layers.PityLayer">PityLayer（GGanalysis.gacha_layers 中的类）</a>
+</li>
+        <li><a href="reference_manual/basic_models.html#GGanalysis.basic_models.PityModel">PityModel（GGanalysis.basic_models 中的类）</a>
+</li>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.gacha_plot.plot_cdf">plot_cdf()（在 GGanalysis.gacha_plot 模块中）</a>
+</li>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.gacha_plot.plot_cost_distribution">plot_cost_distribution()（在 GGanalysis.gacha_plot 模块中）</a>
+</li>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.gacha_plot.plot_distribution">plot_distribution()（在 GGanalysis.gacha_plot 模块中）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.p2var">p2var() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.gacha_plot.plot_pmf">plot_pmf()（在 GGanalysis.gacha_plot 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.pad_zero">pad_zero() （GGanalysis.distribution_1d 方法）</a>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.gacha_plot.plot_quantiles">plot_quantiles()（在 GGanalysis.gacha_plot 模块中）</a>
 </li>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.PriorityPitySystem">PriorityPitySystem（GGanalysis.markov_method 中的类）</a>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.point_gift_dist">point_gift_dist() （GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.position_dist">position_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.position_entry_by_pity">position_entry_by_pity（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.position_entry_dist">position_entry_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.position_entry_probabilities">position_entry_probabilities（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.position_move_matrix">position_move_matrix（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.post_hit_position_dist">post_hit_position_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.post_hit_state">post_hit_state() （GGanalysis.markov.priority_pity.PriorityPityChain 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.post_hit_stationary">post_hit_stationary（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain">PriorityPityChain（GGanalysis.markov.priority_pity 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.ProbabilityMatrixBuilder">ProbabilityMatrixBuilder（GGanalysis.markov.builder 中的类）</a>
+</li>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.FixedPityModel.process">process（GGanalysis.games.tower_of_fantasy.FixedPityModel 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.process">process（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.pull_exchange_dp_1">pull_exchange_dp_1()（在 GGanalysis.games.blue_archive 模块中）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.pull_exchange_dp_10">pull_exchange_dp_10()（在 GGanalysis.games.blue_archive 模块中）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -462,19 +1065,103 @@
   </tr></table>
 </section>
 
+<section id="R" class="genindex-section">
+  <h2>R</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.randomness_rate">randomness_rate（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.absorption.ChainAnalysis.reachable_from">reachable_from() （GGanalysis.markov.absorption.ChainAnalysis 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel.revisit_expectation">revisit_expectation（GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel 属性）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
 <section id="S" class="genindex-section">
   <h2>S</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.coupon_collection.GeneralCouponCollection.sim_collection">sim_collection() （GGanalysis.coupon_collection.GeneralCouponCollection 方法）</a>
+        <li><a href="start_using/quick_visualization.html#GGanalysis.plot_tools.save_figure">save_figure()（在 GGanalysis.plot_tools 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.select_ids">select_ids() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.select_slice">select_slice() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.set_dist">set_dist() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+        <li><a href="reference_manual/coupon_collection.html#GGanalysis.markov.coupon_collection.GeneralCouponCollection.sim_collection">sim_collection() （GGanalysis.markov.coupon_collection.GeneralCouponCollection 方法）</a>
+</li>
+        <li><a href="games/blue_archive/index.html#GGanalysis.games.blue_archive.SimpleDualCollection">SimpleDualCollection（GGanalysis.games.blue_archive 中的类）</a>
+</li>
+        <li><a href="games/petit_planet/index.html#GGanalysis.games.petit_planet.single_season">single_season()（在 GGanalysis.games.petit_planet 模块中）</a>
 </li>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.single_up_6star">single_up_6star() （GGanalysis.games.arknights.gacha_model 方法）</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.single_up_6star_old">single_up_6star_old() （GGanalysis.games.arknights.gacha_model 方法）</a>
 </li>
-        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.single_up_specific_5star">single_up_specific_5star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.CapturingRadianceModel.small_pity_up_rate">small_pity_up_rate() （GGanalysis.games.genshin_impact.CapturingRadianceModel 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.StateRewards.space">space（GGanalysis.markov.rewards.StateRewards 属性）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.StandardGenshin5starModel">StandardGenshin5starModel（GGanalysis.games.genshin_impact 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.state_array">state_array（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.state_dist">state_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.state_size">state_size（GGanalysis.state_distribution.StateDist 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.state_to_id">state_to_id() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist">StateDist（GGanalysis.state_distribution 中的类）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.stateful_item_num_dist">stateful_item_num_dist()（在 GGanalysis.state_distribution 模块中）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel">StateKernel（GGanalysis.state_distribution 中的类）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.StateRewards">StateRewards（GGanalysis.markov.rewards 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace.states_to_ids">states_to_ids() （GGanalysis.markov.state_space.StateSpace 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.state_space.StateSpace">StateSpace（GGanalysis.markov.state_space 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.stationary_distribution">stationary_distribution（GGanalysis.markov.priority_pity.PriorityPityChain 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.stationary.stationary_eigs">stationary_eigs()（在 GGanalysis.markov.stationary 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.stationary_item_count_distribution">stationary_item_count_distribution()（在 GGanalysis.markov.priority_pity 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.stationary.stationary_power">stationary_power()（在 GGanalysis.markov.stationary 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel.stationary_probability">stationary_probability（GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel.stationary_probability">stationary_probability（GGanalysis.games.neverness_to_everness.gacha_model.NTEMonopolyModel 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.priority_pity.PriorityPityChain.stationary_rates">stationary_rates() （GGanalysis.markov.priority_pity.PriorityPityChain 方法）</a>
+</li>
+        <li><a href="games/infinity_nikki/index.html#GGanalysis.games.infinity_nikki.stationary_rates">stationary_rates()（在 GGanalysis.games.infinity_nikki 模块中）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.stationary.stationary_solve">stationary_solve()（在 GGanalysis.markov.stationary 模块中）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel.stationary_start_dist">stationary_start_dist() （GGanalysis.games.neverness_to_everness.cosmetic_model.NTECosmeticModel 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.stationary.StationaryInfo">StationaryInfo（GGanalysis.markov.stationary 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.steady_dist">steady_dist（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_dist">steady_dist（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_full_state">steady_full_state（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_state_dist">steady_state_dist（GGanalysis.markov.hit_process.HitProcessAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.transition.MarkovTransition.step">step() （GGanalysis.markov.transition.MarkovTransition 方法）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -484,11 +1171,27 @@
   <h2>T</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference_manual/basic_tools.html#GGanalysis.markov_method.table2matrix">table2matrix() （GGanalysis.markov_method 方法）</a>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.tail_mass">tail_mass（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.tile_entry_probabilities">tile_entry_probabilities（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.tile_type_probabilities">tile_type_probabilities（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.total_mass">total_mass() （GGanalysis.state_distribution.StateDist 方法）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.builder.TransitionBuilder">TransitionBuilder（GGanalysis.markov.builder 中的类）</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/arknights/index.html#GGanalysis.games.arknights.gacha_model.triple_up_specific_5star">triple_up_specific_5star() （GGanalysis.games.arknights.gacha_model 方法）</a>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.TransitionRewards">TransitionRewards（GGanalysis.markov.rewards 中的类）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis.transition">transition（GGanalysis.games.neverness_to_everness.stationary_statistic.NTEStationaryAnalysis 属性）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.transition">transition（GGanalysis.markov.hit_process.HitProcess 属性）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.trim_tail_zeros">trim_tail_zeros() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateDist.trim_tail_zeros">trim_tail_zeros() （GGanalysis.state_distribution.StateDist 方法）</a>
 </li>
     </ul></td>
   </tr></table>
@@ -498,32 +1201,6 @@
   <h2>U</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_4star_character">up_4star_character() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
-</li>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_character">up_4star_character() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_character">up_4star_character() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_4star_specific_character">up_4star_specific_character() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
-</li>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_character">up_4star_specific_character() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_character">up_4star_specific_character() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_4star_specific_weapon">up_4star_specific_weapon() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
-</li>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_weapon">up_4star_specific_weapon() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_specific_weapon">up_4star_specific_weapon() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_4star_weapon">up_4star_weapon() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
-</li>
-        <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_weapon">up_4star_weapon() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
-</li>
-        <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.up_4star_weapon">up_4star_weapon() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
-</li>
         <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_5star_character">up_5star_character() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
         <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_5star_character">up_5star_character() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
@@ -534,10 +1211,83 @@
 </li>
         <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.gacha_model.up_5star_weapon">up_5star_weapon() （GGanalysis.games.genshin_impact.gacha_model 方法）</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="games/honkai_star_rail/gacha_models.html#GGanalysis.games.honkai_star_rail.gacha_model.up_5star_weapon">up_5star_weapon() （GGanalysis.games.honkai_star_rail.gacha_model 方法）</a>
 </li>
         <li><a href="games/zenless_zone_zero/index.html#GGanalysis.games.zenless_zone_zero.gacha_model.up_5star_weapon">up_5star_weapon() （GGanalysis.games.zenless_zone_zero.gacha_model 方法）</a>
 </li>
+        <li><a href="games/alchemy_stars/index.html#GGanalysis.games.alchemy_stars.gacha_model.up_6star">up_6star() （GGanalysis.games.alchemy_stars.gacha_model 方法）</a>
+</li>
+        <li><a href="games/girls_frontline2_exilium/index.html#GGanalysis.games.girls_frontline2_exilium.gacha_model.up_elite">up_elite() （GGanalysis.games.girls_frontline2_exilium.gacha_model 方法）</a>
+</li>
+        <li><a href="games/girls_frontline2_exilium/index.html#GGanalysis.games.girls_frontline2_exilium.gacha_model.up_elite_weapon">up_elite_weapon() （GGanalysis.games.girls_frontline2_exilium.gacha_model 方法）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="V" class="genindex-section">
+  <h2>V</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.validate">validate() （GGanalysis.distribution_1d.FiniteDist 方法）</a>
+</li>
+        <li><a href="reference_manual/hit_process.html#GGanalysis.markov.hit_process.HitProcess.validate">validate() （GGanalysis.markov.hit_process.HitProcess 方法）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.transition.MarkovTransition.validate">validate() （GGanalysis.markov.transition.MarkovTransition 方法）</a>
+</li>
+        <li><a href="reference_manual/state_distribution.html#GGanalysis.state_distribution.StateKernel.validate">validate() （GGanalysis.state_distribution.StateKernel 方法）</a>
+</li>
+        <li><a href="reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist.var">var（GGanalysis.distribution_1d.FiniteDist 属性）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="W" class="genindex-section">
+  <h2>W</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/girls_frontline2_exilium/index.html#GGanalysis.games.girls_frontline2_exilium.gacha_model.weapon_elite">weapon_elite() （GGanalysis.games.girls_frontline2_exilium.gacha_model 方法）</a>
+</li>
+        <li><a href="games/neverness_to_everness/index.html#GGanalysis.games.neverness_to_everness.stationary_statistic.weapon_stationary_rates">weapon_stationary_rates()（在 GGanalysis.games.neverness_to_everness.stationary_statistic 模块中）</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="games/tower_of_fantasy/index.html#GGanalysis.games.tower_of_fantasy.weapon_with_exchange">weapon_with_exchange()（在 GGanalysis.games.tower_of_fantasy 模块中）</a>
+</li>
+        <li><a href="games/genshin_impact/gacha_models.html#GGanalysis.games.genshin_impact.WeaponPlan">WeaponPlan（GGanalysis.games.genshin_impact 中的类）</a>
+</li>
+        <li><a href="reference_manual/markov.html#GGanalysis.markov.rewards.StateRewards.weights">weights（GGanalysis.markov.rewards.StateRewards 属性）</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="模" class="genindex-section">
+  <h2>模</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li>
+    模块
+
+        <ul>
+          <li><a href="reference_manual/basic_tools.html#module-GGanalysis.distribution_1d">GGanalysis.distribution_1d</a>
+</li>
+          <li><a href="start_using/quick_visualization.html#module-GGanalysis.gacha_plot">GGanalysis.gacha_plot</a>
+</li>
+          <li><a href="games/azur_promilia/index.html#module-GGanalysis.games.azur_promilia.analysis_tools">GGanalysis.games.azur_promilia.analysis_tools</a>
+</li>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.absorption">GGanalysis.markov.absorption</a>
+</li>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.rewards">GGanalysis.markov.rewards</a>
+</li>
+          <li><a href="reference_manual/markov.html#module-GGanalysis.markov.stationary">GGanalysis.markov.stationary</a>
+</li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>

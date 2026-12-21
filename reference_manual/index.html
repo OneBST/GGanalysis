@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="基础工具" href="basic_tools.html" /><link rel="prev" title="快速可视化" href="../start_using/quick_visualization.html" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="一维分布与基础工具" href="basic_tools.html" /><link rel="prev" title="快速可视化" href="../start_using/quick_visualization.html" />
 
     <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>参考手册 - GGanalysis</title>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -254,10 +275,85 @@
 <h1>参考手册<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="basic_tools.html">基础工具</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id2">随机变量分布处理工具</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id3">马尔可夫链处理工具</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id4">集齐问题处理工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id2">线性升率与硬保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id3">构造与运算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id4">按实际花费换算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id5">只读视图与修改</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id6">截断、统计量与条件化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#draw-rewards">累抽赠送与兑换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id8">数量分布与集齐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#id9">数值计算与边界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="basic_models.html">基础抽卡模型</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#id2">选择现成模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#id3">参数与结果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#id4">组内等概率集齐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#model-pull-budget">只计算预算内的概率</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#id6">计算方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#id7">只求期望与方差</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="joint_pity.html">高低星联合保底</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html#id2">起点与精度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html#id3">构造模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gacha_layers.html">抽卡层</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html#id2">数据约定与组合顺序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html#id3">可用组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html#id4">随机和与等概率集齐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#id2">三个类型的区别</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#id3">状态分布</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#id4">状态核运算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#id5">预算裁剪与命中数量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#id6">概率质量与截断</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id1">先选择模型，再选择算法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id2">结构与依赖方向</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id3">从机制构造一个可检查的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id4">状态编号和物理状态不同</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id5">两个累计轴不能混淆</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id6">计算策略和结果解释</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html#id7">继续阅读</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="markov.html">马尔可夫状态工具</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id2">状态编码与转移方向</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id3">构建概率矩阵</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id4">首次命中与稳态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id5">状态结构、最终吸收与累计奖励</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id6">固定步数事件数量与奖励波动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id7">事件、奖励与分类汇总</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#id8">多稀有度保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hit_process.html">带命中标记的过程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#id2">完整状态与边界状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#id3">首次与连续命中</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#id4">从局部层矩阵自动构建</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#id5">有限步剩余概率</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#id6">稳态统计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html#id2">适用条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html#id3">状态与构造</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html#id4">结果和计算方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html#api">API</a></li>
 </ul>
 </li>
 </ul>
@@ -274,7 +370,7 @@
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">基础工具</div>
+                <div class="title">一维分布与基础工具</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

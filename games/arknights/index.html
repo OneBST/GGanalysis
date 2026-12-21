@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="绝区零抽卡模型" href="../zenless_zone_zero/index.html" /><link rel="prev" title="崩坏：星穹铁道遗器模型" href="../honkai_star_rail/relic_models.html" />
+<link rel="index" title="索引" href="../../genindex.html" /><link rel="search" title="搜索" href="../../search.html" /><link rel="next" title="明日方舟：终末地" href="../arknights_endfield/index.html" /><link rel="prev" title="崩坏3 第二部" href="../honkai_impact_3rd_v2/index.html" />
 
     <link rel="shortcut icon" href="../../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>明日方舟抽卡模型 - GGanalysis</title>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -252,184 +273,283 @@
         <article role="main">
           <section id="arknights-gacha-model">
 <span id="id1"></span><h1>明日方舟抽卡模型<a class="headerlink" href="#arknights-gacha-model" title="此标题的永久链接">#</a></h1>
-<p>GGanalysis 使用基本的抽卡模板模型结合 <a class="reference external" href="https://www.bilibili.com/read/cv20251111">明日方舟抽卡系统参数</a> 定义了一系列可以直接取用的抽卡模型。需要注意的是明日方舟的抽卡系统模型的确定程度并没有很高，使用时需要注意。</p>
-<p>此外，还针对性编写了如下模板模型：</p>
-<blockquote>
-<div><p>适用于计算 <a class="reference external" href="https://www.bilibili.com/read/cv22596510">定向选调</a> 时获得特定UP六星干员的模型
-<code class="xref py py-class docutils literal notranslate"><span class="pre">AKDirectionalModel</span></code></p>
-<p>适用于计算通过 <a class="reference external" href="https://www.bilibili.com/video/BV1ib411f7YF/">统计数据</a> 发现的类型硬保底的模型
-<code class="xref py py-class docutils literal notranslate"><span class="pre">AKHardPityModel</span></code></p>
-<p>适用于计算集齐多种六星的模型（不考虑300井、定向选调及类型硬保底机制）
-<code class="xref py py-class docutils literal notranslate"><span class="pre">AK_Limit_Model</span></code></p>
-</div></blockquote>
-<section id="id5">
-<h2>参数意义<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">item_num</span></code> 需求道具个数，由于 sphinx autodoc 的 <a class="reference external" href="https://github.com/sphinx-doc/sphinx/issues/9342">bug</a> 在下面没有显示</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist</span></code> 是否以列表返回获取 1-item_num 个道具的所有分布列，默认为False</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 道具保底状态，通俗的叫法为水位、垫抽，默认为0</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">type_pity</span></code> 定向选调的类型保底状态，默认为0，即该机制尚未开始触发；若为其它数，如20，那么就意味着定向选调机制已经垫了20抽，还有130抽就位于该保底机制的触发范围了（算上偏移量，实际为131抽）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calc_pull</span></code> 采用伯努利模型时最高计算的抽数，高于此不计算（仅五星采用伯努利模型）</p></li>
-</ul>
-</div></blockquote>
-</section>
-<section id="id6">
-<h2>六星模型<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
-<p><strong>获取任意六星干员</strong></p>
+<p><strong>统计模型</strong></p>
+<p>从 <code class="docutils literal notranslate"><span class="pre">GGanalysis.games.arknights</span></code> 导入模型。<code class="docutils literal notranslate"><span class="pre">item_num</span></code> 表示还需要的份数，
+<code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 是当前连续未出六星的抽数。返回分布的下标是从现在起的新增抽数。
+正份数时设 <code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 可同时取得第 0 至第 n 份的分布。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
+
+<span class="c1"># 从本期起点、零垫抽开始，300 抽内至少获得两份指定双 UP 六星</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_specific_6star</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">])</span>  <span class="c1"># 约 71.52%</span>
+<span class="c1"># 当期限定从零持有到满潜，计入赠送和兑换</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star_with_rewards</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">])</span>  <span class="c1"># 约 33.02%</span>
+</pre></div>
+</div>
+<section id="up">
+<h2>六星水位与单 UP<a class="headerlink" href="#up" title="此标题的永久链接">#</a></h2>
+<p>六星初始出率为 2%，连续 50 抽未出后每抽增加 2 个百分点，第 99 抽必出。
+标准寻访之间、中坚寻访之间各自继承六星水位，限定池按期独立。
+获得任意六星后水位归零。</p>
+<p><a class="reference external" href="https://www.bilibili.com/opus/776202621860970517">2023 年 4 月调整</a> 后，
+符合条件的限时标准单 UP 池连续 150 抽未出目标，下一名六星必为目标，每期一次。
+<code class="docutils literal notranslate"><span class="pre">type_pity</span></code> 填本期连续未中目标的抽数，待兑现时封顶 150。已使用选调时用
+<code class="docutils literal notranslate"><span class="pre">single_up_6star_old</span></code>。零垫抽时首份平均约 66.16 抽，最多 249 抽。</p>
+<p>正好第 150 抽出 UP 时仍保留选调机会，第 151 抽起出六星才会消耗选调。
+多份计算用两个状态记录机会是否还在，提前出 UP 后重新累计，触发后按普通单 UP 池计算。</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.common_6star">
 <span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.common_6star" title="永久链接至目标">#</a></dt>
 <dd><p>带保底抽卡类</p>
 </dd></dl>
 
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">common_6star</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;抽到六星的期望抽数为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>  <span class="c1"># 34.59455493520977</span>
-</pre></div>
-</div>
-<p><strong>无定向选调获取标准寻访-单UP六星干员</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.single_up_6star_old">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">single_up_6star_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.single_up_6star_old" title="永久链接至目标">#</a></dt>
-<dd><p>保底伯努利抽卡类</p>
-</dd></dl>
-
-<p><strong>有定向选调获取标准寻访-单UP六星干员</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.single_up_6star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">single_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.single_up_6star" title="永久链接至目标">#</a></dt>
-<dd><p>针对描述的寻访规则调整中提到的 <a class="reference external" href="https://www.bilibili.com/read/cv22596510">定向选调机制</a> （在这里称为类型保底）</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">type_pity_gap</span></code> 类型保底触发间隔抽数</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">item_types</span></code> 道具类别个数，可以简单理解为UP了几个干员</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">up_rate</span></code> 道具所占比例</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">type_pull_shift</span></code> 保底类型偏移量，默认为0（无偏移）</p></li>
-</ul>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">single_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.single_up_6star" title="永久链接至目标">#</a></dt>
+<dd><p>单次定向选调。提前抽到 UP 后重新累计，触发选调后本期不再有选调。</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.single_up_6star_old">
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">single_up_6star_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.single_up_6star_old" title="永久链接至目标">#</a></dt>
+<dd><p>保底伯努利抽卡类</p>
+</dd></dl>
+
+</section>
+<section id="id3">
+<h2>常驻标准和中坚双 UP<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><a class="reference external" href="https://ak.hypergryph.com/news/3064.html">2025 年 3 月选调规则</a> 按本期累计抽数计。
+满 150 抽后的首名六星为两名 UP 之一，满 300 抽后的首名六星为另一名 UP。
+普通六星按两名 UP 各占 25% 计算，第一档选调各占 50%。自然出货不重置累计数。
+首份指定目标平均约 119.67 抽，最多 399 抽。旧名称
+<code class="docutils literal notranslate"><span class="pre">new_first_dual_up_specific_6star</span></code> 也调用现行模型。</p>
+<p><code class="docutils literal notranslate"><span class="pre">type_pity</span></code> 填本期累计抽数，不封顶。若连续抽本池，累计抽数减去六星水位即上一次六星的抽数。
+若它大于 150 且不超过 300，第一档已兑现、第二档尚未兑现。
+<strong>此时省略 first_pick 表示此前未获得过目标，故首档给了另一人。</strong>
+若之前已经抽过目标，请填首档实际结果，或给出首档获得 A 的条件概率。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">single_up_6star</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">type_pity</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;4.6寻访机制更新后，无水位时抽到单up六星的期望抽数为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
+
+<span class="c1"># 已抽 301 次，最近一名六星在第 300 抽。首档给 B，下一名六星必为 A。</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_specific_6star</span><span class="p">(</span><span class="n">type_pity</span><span class="o">=</span><span class="mi">301</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">first_pick</span><span class="o">=</span><span class="s1">&#39;B&#39;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">exp</span> <span class="o">-</span> <span class="n">AK</span><span class="o">.</span><span class="n">common_6star</span><span class="p">(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>
+<span class="c1"># 若首档给 A 的条件概率为 30%，则下一名六星有 70% 概率是 A。</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_specific_6star</span><span class="p">(</span><span class="n">type_pity</span><span class="o">=</span><span class="mi">301</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">first_pick</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">mixed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.02</span><span class="o">*</span><span class="mf">.7</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+<span class="c1"># 本池的首档还没兑现，在其他标准池出了六星，显式给出已兑档数。</span>
+<span class="n">pending</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_specific_6star</span><span class="p">(</span><span class="n">type_pity</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">selections_used</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.02</span><span class="o">*</span><span class="mf">.5</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
 </pre></div>
 </div>
-<div class="output stream stdout docutils container">
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>4.6寻访机制更新后，无水位时抽到单up六星的期望抽数为：66.16056206529494
+<p>中途抽过其他共享水位的池时，传入本期已兑现档数 <code class="docutils literal notranslate"><span class="pre">selections_used</span></code>。
+模型按未兑现、首档给目标、首档给另一人、两档已兑四种状态递推，过线后的每个六星至多兑现一档。
+每份分布记录首次达到该份数的概率，<code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 为截止后仍未达标的概率。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.new_dual_up_specific_6star">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights.gacha_model.</span></span><span class="sig-name descname"><span class="pre">new_dual_up_specific_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_pick</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'A'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'B'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'A'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'B'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'A'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selections_used</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-13</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.new_dual_up_specific_6star" title="永久链接至目标">#</a></dt>
+<dd><p>计算常驻标准或中坚双 UP 池中，再获得指定六星若干份的抽数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item_num</strong> – 额外需要的份数。multi_dist=True 且份数为正时返回从零份到目标份数的列表。</p></li>
+<li><p><strong>multi_dist</strong> – 额外需要的份数。multi_dist=True 且份数为正时返回从零份到目标份数的列表。</p></li>
+<li><p><strong>item_pity</strong> – 当前六星水位和本期已抽总数。水位可从同类上期继承，累计抽数不跨期。</p></li>
+<li><p><strong>type_pity</strong> – 当前六星水位和本期已抽总数。水位可从同类上期继承，累计抽数不跨期。</p></li>
+<li><p><strong>first_pick</strong> – 首档已兑现、第二档尚未兑现时，填首档给出的 ‘A’ 或 ‘B’，也可填首档给
+A 的条件概率。省略时按此前从未获得目标，推断首档给了另一人。</p></li>
+<li><p><strong>target</strong> – 两名 UP 中需要的一名，默认 ‘A’。</p></li>
+<li><p><strong>selections_used</strong> – 本期已经兑现的档数（0、1、2），过线但未出六星的档位不算。
+默认按本期连续抽取推断。中途抽过其他共享水位的池时请显式传入。</p></li>
+<li><p><strong>max_pulls</strong> – 最多计算的新增抽数。省略时覆盖两档选调，再递推至未完成概率不超过 tail_tol。</p></li>
+<li><p><strong>tail_tol</strong> – 最多计算的新增抽数。省略时覆盖两档选调，再递推至未完成概率不超过 tail_tol。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>首次达到各份数的花费分布，tail_mass 记录仍未达到的概率。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a> or list[<a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>同时追两名 UP 时，分别填写两人还缺的份数。两人共享六星水位和选调，
+首档结果决定第二档给谁。此入口在首档已兑时默认两种结果等可能。
+零进度各抽一份平均约 173.17 抽，最迟 399 抽。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
+
+<span class="n">pair</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_both_6star</span><span class="p">(</span><span class="n">item_num_a</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">item_num_b</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pair</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">])</span>  <span class="c1"># 约 65.28%</span>
+<span class="c1"># 已得首档 A，距离第二档选调还有 20 抽，接下来只缺一份 B。</span>
+<span class="n">remaining</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">new_dual_up_both_6star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">type_pity</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">first_pick</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">remaining</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">119</span>
 </pre></div>
 </div>
-</div>
-<p><strong>无类型硬保底轮换池获取特定六星干员</strong></p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.new_dual_up_both_6star">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights.gacha_model.</span></span><span class="sig-name descname"><span class="pre">new_dual_up_both_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_num_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_pick</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'A'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'B'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selections_used</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-13</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.new_dual_up_both_6star" title="永久链接至目标">#</a></dt>
+<dd><p>返回常驻标准或中坚双 UP 同时达到两人份数目标的新增抽数分布。</p>
+<p>item_num_a、item_num_b 为 A、B 各自还缺的份数，0 表示该人已经达标。
+首档已兑且第二档未兑时，first_pick 填实际结果或首档给 A 的概率，默认等可能。
+六星水位、累计抽数、已兑现档数和截断设置同 new_dual_up_specific_6star。</p>
+</dd></dl>
+
+<p>以下保留两种历史模型。<code class="docutils literal notranslate"><span class="pre">dual_up_specific_6star_old</span></code> 无选调，
+<code class="docutils literal notranslate"><span class="pre">dual_up_specific_6star</span></code> 按 <a class="reference external" href="https://www.bilibili.com/video/BV1ib411f7YF/">旧统计假说</a>
+从第 202、402 抽起等待六星，只适合复现旧计算。</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">dual_up_specific_6star_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">dual_up_specific_6star_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old" title="永久链接至目标">#</a></dt>
 <dd><p>保底伯努利抽卡类</p>
 </dd></dl>
 
-<p><strong>有类型硬保底时轮换池获取特定六星干员</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.dual_up_specific_6star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">dual_up_specific_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star" title="永久链接至目标">#</a></dt>
-<dd><p>针对通过统计发现的类型保底</p>
-<p>该机制目前仅发现存在于标准寻访-双UP轮换池（不包含中坚寻访-双UP轮换池），尚未知该机制的累计次数是否会跨卡池继承, <a class="reference external" href="https://www.bilibili.com/video/BV1ib411f7YF/">详细信息参看一个资深的烧饼-视频</a></p>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">dual_up_specific_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star" title="永久链接至目标">#</a></dt>
+<dd><p>旧标准双 UP 的类型保底。首个目标到手后，后续按普通池计算。</p>
 </dd></dl>
 
+</section>
+<section id="id6">
+<h2>常规限定双 UP<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<p>春节、庆典、夏季系列两名当期 UP 各占六星的 35%。按 <a class="reference external" href="https://ak.hypergryph.com/news/4916.html">官方公告</a>，
+本期满 300 抽赠送一份当期限定，仅一次。每抽另得一张契约，当前模型按每满 300 张
+即可再换一份当期 UP 计算。赠送和兑换均不重置六星水位。同一抽可自然抽中、
+领取赠送并兑换，最多同时增加三份。已有契约和待领奖励可在第零抽结算。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">dual_up_specific_6star</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;准备100抽，从轮换池捞出玛恩纳的概率只有：</span><span class="si">{}</span><span class="s1">%&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">dist</span><span class="p">[:</span><span class="mi">100</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span><span class="p">))</span>
+
+<span class="c1"># 只看前 300 抽，按份数查询自然抽取概率。</span>
+<span class="n">natural</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">multi_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">calc_pull</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<span class="c1"># 满潜需六份。300 抽时计一赠一换，自然抽中至少四份即可。</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star_with_rewards</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">multi_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">]</span> <span class="o">-</span> <span class="n">natural</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+<span class="k">assert</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">1500</span><span class="p">]</span>
+<span class="c1"># 只计兑换，复现旧版本的 300 抽满潜概率</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star_with_rewards</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">gift</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">300</span><span class="p">])</span>  <span class="c1"># 约 14.88%</span>
+<span class="c1"># 待第 300 抽赠送，已消耗 75 契约，现有 224 张</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star_with_rewards</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">pulls</span><span class="o">=</span><span class="mi">299</span><span class="p">,</span> <span class="n">contracts</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="c1"># 已满 300 抽，赠送未领取且契约未花，零抽即可获得两份</span>
+<span class="n">saved</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star_with_rewards</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">pulls</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">contracts</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">gift_claimed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">saved</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="c1"># 已有另一名，只缺限定，下一抽就能领取赠送</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_both_up_6star_with_rewards</span><span class="p">(</span><span class="n">pulls</span><span class="o">=</span><span class="mi">299</span><span class="p">,</span> <span class="n">owned_other</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
 </pre></div>
 </div>
-<div class="output stream stdout docutils container">
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>准备100抽，从轮换池捞出玛恩纳的概率只有：49.60442859476116%
-</pre></div>
-</div>
-</div>
-<p><strong>双UP限定池获取特定六星干员</strong></p>
+<p><strong>指定干员补潜</strong>　先按当前六星水位计算逐份自然出货分布，再用
+<code class="docutils literal notranslate"><span class="pre">apply_fixed_rewards</span></code> 计入赠送与兑换，见 <a class="reference internal" href="../../reference_manual/basic_tools.html#draw-rewards"><span class="std std-ref">累抽赠送与兑换</span></a>。
+从零进度获得六份当期限定的奖励位置为 <code class="docutils literal notranslate"><span class="pre">[300,</span> <span class="pre">300,</span> <span class="pre">600,</span> <span class="pre">900,</span> <span class="pre">1200,</span> <span class="pre">1500]</span></code>。
+指定另一名当期 UP 时设 <code class="docutils literal notranslate"><span class="pre">target=&quot;other&quot;</span></code>，只计契约兑换。</p>
+<p><code class="docutils literal notranslate"><span class="pre">max_pulls</span></code> 是新增抽数预算。指定预算后，各正份数分布都保留到该抽，
+<code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 为预算内尚未达标的概率。关闭兑换且省略预算时，先估算所需表长，
+检查实际尾概率并覆盖待领赠送。结果保留到最后一个目标的未达成概率首次不超过 <code class="docutils literal notranslate"><span class="pre">tail_tol</span></code> 的抽次。</p>
+<p><strong>集齐两个角色</strong>　只计算自然抽取时，首名六星 UP 占六星的 70%，已有一名后，另一名占 35%。
+计入赠送和兑换时，逐抽递推六星水位和两名干员的持有状态。赠送只补当期限定，
+已持有限定时不增加种类。契约保留到足够补齐缺口时兑换。
+从零进度开始，平均约 142.07 抽，最多 300 抽。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights.gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_up_6star_with_rewards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contracts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'limited'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'other'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'limited'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gift_claimed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-13</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards" title="永久链接至目标">#</a></dt>
+<dd><p>计算常规限定池再获得当期指定 UP 六星的抽数，默认计一次赠送和每 300 契约兑换。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item_num</strong> – 额外需要的份数、是否逐份返回、当前六星水位。</p></li>
+<li><p><strong>multi_dist</strong> – 额外需要的份数、是否逐份返回、当前六星水位。</p></li>
+<li><p><strong>item_pity</strong> – 额外需要的份数、是否逐份返回、当前六星水位。</p></li>
+<li><p><strong>pulls</strong> – 本期已抽次数与尚未花掉的契约数。默认每满 300 契约已兑换，余额为 pulls % 300。</p></li>
+<li><p><strong>contracts</strong> – 本期已抽次数与尚未花掉的契约数。默认每满 300 契约已兑换，余额为 pulls % 300。</p></li>
+<li><p><strong>target</strong> – ‘limited’ 为当期限定，’other’ 为另一名当期 UP，只有前者享受赠送。</p></li>
+<li><p><strong>gift</strong> – 是否计入一次性赠送、是否把可用契约全部兑换目标、是否已领赠送。
+默认已满 300 抽就视作已领。若已达标但未领，传 False 即可在零抽领取。</p></li>
+<li><p><strong>exchange</strong> – 是否计入一次性赠送、是否把可用契约全部兑换目标、是否已领赠送。
+默认已满 300 抽就视作已领。若已达标但未领，传 False 即可在零抽领取。</p></li>
+<li><p><strong>gift_claimed</strong> – 是否计入一次性赠送、是否把可用契约全部兑换目标、是否已领赠送。
+默认已满 300 抽就视作已领。若已达标但未领，传 False 即可在零抽领取。</p></li>
+<li><p><strong>max_pulls</strong> – 指定 max_pulls 时，正份数的分布保留到该抽，提前达标后补零。
+省略时算到保证达标，关闭兑换时覆盖待领赠送并按 tail_tol 截断。</p></li>
+<li><p><strong>tail_tol</strong> – 指定 max_pulls 时，正份数的分布保留到该抽，提前达标后补零。
+省略时算到保证达标，关闭兑换时覆盖待领赠送并按 tail_tol 截断。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>各目标首次达成的新增抽数分布，可含零抽。未达标质量保存在 tail_mass。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a> or list[<a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.arknights.gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_both_up_6star_with_rewards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned_limited</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned_other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contracts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gift_claimed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_pulls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-13</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards" title="永久链接至目标">#</a></dt>
+<dd><p>返回当期两名 UP 各得一份所需的新增抽数分布。</p>
+<p>owned_limited、owned_other 分别表示已有当期限定、另一名当期 UP。
+其余参数同 limited_up_6star_with_rewards。保留契约到足够补齐所有缺口时再兑换，
+赠送的限定与已经获得的限定重复时不增加种类。tail_mass 为仍未集齐的概率。</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">limited_both_up_6star</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">PityCouponCollectorModel</span></code>，组内总概率为 70%。
+<code class="docutils literal notranslate"><span class="pre">initial_types=1</span></code> 表示已经获得其中一名，<code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 返回从零种到两种的分布。
+以下入口只计自然抽取，适合对比。绘图时若已经在模型内计入兑换，直接使用返回分布，
+无需再设置 <code class="docutils literal notranslate"><span class="pre">direct_exchange</span></code>。</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.limited_up_6star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_up_6star" title="永久链接至目标">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_up_6star" title="永久链接至目标">#</a></dt>
 <dd><p>保底伯努利抽卡类</p>
-<p>需要注意的是，此模型返回的结果是不考虑井的分布。如需考虑井需要自行进行一定后处理。</p>
 </dd></dl>
 
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_up_6star</span><span class="p">(</span><span class="n">item_num</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;一井满潜限定的概率：</span><span class="si">{}</span><span class="s1">%&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">dist_4</span><span class="p">[:</span><span class="mi">300</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span><span class="p">))</span>
-</pre></div>
-</div>
-<div class="output stream stdout docutils container">
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>一井满潜限定的概率：14.881994954229667%
-</pre></div>
-</div>
-</div>
-<p><strong>双UP限定池集齐两种UP六星干员</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.limited_both_up_6star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_both_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_both_up_6star" title="永久链接至目标">#</a></dt>
-<dd><p>方舟限定池同时获取限定6星及陪跑6星模型</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">total_item_types</span></code> 道具的总类别数</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">collect_item</span></code> 收集道具的目标类别数</p></li>
-</ul>
+<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">limited_both_up_6star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.limited_both_up_6star" title="永久链接至目标">#</a></dt>
+<dd><p>每次底层命中以 group_p 的概率获得目标组内物品，item_types 种物品等概率。</p>
 </dd></dl>
 
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">dist</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">limited_both_up_6star</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;全六党吃井概率：</span><span class="si">{}</span><span class="s1">%&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">dist</span><span class="p">[:</span><span class="mi">300</span><span class="o">+</span><span class="mi">1</span><span class="p">]))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">))</span>
-</pre></div>
-</div>
-<div class="output stream stdout docutils container">
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>全六党吃井概率：7.130522684168872%
-</pre></div>
-</div>
-</div>
 </section>
-<section id="id9">
-<h2>五星模型<a class="headerlink" href="#id9" title="此标题的永久链接">#</a></h2>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p>明日方舟五星干员实际上有概率递增的星级保底机制，但其保底进度会被六星重置。这里对五星模型采用了近似，认为其是一个概率为考虑了概率递增的伯努利模型。另外，此处提供的五星模型也没有考虑类型保底。</p>
-<p>此外明日方舟五星模型没有采用 <code class="xref py py-class docutils literal notranslate"><span class="pre">BernoulliLayer</span></code> 构建模型，而是直接采用了 <code class="xref py py-class docutils literal notranslate"><span class="pre">BernoulliGachaModel</span></code> ，当设置 <code class="docutils literal notranslate"><span class="pre">calc_pull</span></code> 太低时，返回的分布概率和可能距离 1 有相当大差距，需要适当设高。</p>
+<section id="id8">
+<h2>五星模型<a class="headerlink" href="#id8" title="此标题的永久链接">#</a></h2>
+<p><a class="reference external" href="https://www.bilibili.com/opus/735904330930978841">玩家数据分析</a> 中的五星概率递增会受六星重置影响。
+六星优先且重置五星进度。常规五星默认按长期目标间隔卷积，<code class="docutils literal notranslate"><span class="pre">calc_pull</span></code> 可限制输出抽数。
+<code class="docutils literal notranslate"><span class="pre">common_5star.joint(3,</span> <span class="pre">high_pity=50,</span> <span class="pre">item_pity=12)</span></code> 从六星水位 50、五星水位 12
+起算三名五星，见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。
+首十次特惠、联动五星选调及指定人选保障另计。</p>
+<div class="table-wrapper docutils container" id="id11">
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-text">五星干员</span><a class="headerlink" href="#id11" title="此表格的永久链接">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>目标</p></th>
+<th class="head"><p>占全部五星的比例</p></th>
+<th class="head"><p>入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>任意五星</p></td>
+<td><p>100%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common_5star</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>单 UP</p></td>
+<td><p>50%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">single_up_specific_5star</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>双 UP 指定一人</p></td>
+<td><p>25%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dual_up_specific_5star</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>三 UP 指定一人</p></td>
+<td><p>20%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">triple_up_specific_5star</span></code></p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p><strong>获取任意五星干员</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.common_5star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.common_5star" title="永久链接至目标">#</a></dt>
-<dd><p>伯努利抽卡类</p>
-</dd></dl>
-
-<p><strong>获取单UP五星干员</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.single_up_specific_5star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">single_up_specific_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.single_up_specific_5star" title="永久链接至目标">#</a></dt>
-<dd><p>伯努利抽卡类</p>
-</dd></dl>
-
-<p><strong>获取双UP中特定五星干员</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.dual_up_specific_5star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">dual_up_specific_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_5star" title="永久链接至目标">#</a></dt>
-<dd><p>伯努利抽卡类</p>
-</dd></dl>
-
-<p><strong>获取三UP中特定五星干员</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.arknights.gacha_model.triple_up_specific_5star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">triple_up_specific_5star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">calc_pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.arknights.gacha_model.triple_up_specific_5star" title="永久链接至目标">#</a></dt>
-<dd><p>伯努利抽卡类</p>
-</dd></dl>
-
 </section>
 <section id="id10">
 <h2>自定义抽卡模型例子<a class="headerlink" href="#id10" title="此标题的永久链接">#</a></h2>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p><code class="docutils literal notranslate"><span class="pre">AKDirectionalModel</span></code> 可以为某个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型的，无保底类型的分布载入定向选调机制。</p>
-<p><code class="docutils literal notranslate"><span class="pre">AKHardPityModel</span></code> 可以为某个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 类型的，无保底类型的分布载入类型硬保底机制。</p>
-<p><code class="docutils literal notranslate"><span class="pre">AK_Limit_Model</span></code> 未加入新增的定向选调机制，其使用的 <cite>CouponCollectorLayer</cite> 不考虑集齐多套的需求。这个模型接下来可能重写，如果想要在其他地方引用的话可以先临时复制代码出来本地使用，或是将 <cite>AK_Limit_Model</cite> 加入__all__公开列表进行调用。</p>
-</div>
-<p><strong>联合行动池集齐三种UP六星干员</strong></p>
+<p>单次定向使用 <code class="docutils literal notranslate"><span class="pre">AKDirectionalModel</span></code>，旧类型保底使用 <code class="docutils literal notranslate"><span class="pre">AKHardPityModel</span></code>，
+等概率集齐使用公共模型 <code class="docutils literal notranslate"><span class="pre">PityCouponCollectorModel</span></code>。以下示例均只计算自然抽取。</p>
+<p><strong>假设六星仅有三人且等概率，求集齐三人的抽数</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">triple_up_specific_6star</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">AK_Limit_Model</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">total_item_types</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">collect_item</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">PityCouponCollectorModel</span>
+<span class="n">triple_up_specific_6star</span> <span class="o">=</span> <span class="n">PityCouponCollectorModel</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="n">dist</span> <span class="o">=</span> <span class="n">triple_up_specific_6star</span><span class="p">(</span><span class="n">item_pity</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="c1"># （默认）期望集齐一轮，此前垫了5抽</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望抽数为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span> <span class="c1"># 期望抽数为：188.63258247595024</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;方差为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">var</span><span class="p">))</span> <span class="c1"># 方差为：10416.175324956945</span>
@@ -455,6 +575,7 @@
 <p>其中 <code class="docutils literal notranslate"><span class="pre">secondary</span> <span class="pre">up</span> <span class="pre">number</span></code> 为权值提升的非UP六星干员数量， <code class="docutils literal notranslate"><span class="pre">others</span> <span class="pre">number</span></code> 为除了主要UP干员和权值提升的非UP六星干员，其他准许获取的六星干员的数量。</p>
 </div></blockquote>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis</span> <span class="k">as</span> <span class="nn">gg</span>
+<span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
 <span class="n">others</span> <span class="o">=</span> <span class="mi">71</span> <span class="c1"># 假设除了主要UP干员和权值提升的非UP六星干员外，其他准许获取的六星干员的数量为71</span>
 <span class="n">triple_second_up_specific_6star</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">PityBernoulliModel</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">,</span> <span class="mf">0.3</span> <span class="o">/</span> <span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">others</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span> <span class="c1"># 在当前卡池内，权值提升的非UP六星干员数量一般为3</span>
 <span class="n">success_count</span> <span class="o">=</span> <span class="mi">3</span> <span class="c1"># 期望抽到某个权值提升的非UP六星干员三次</span>
@@ -471,7 +592,8 @@
 </div>
 <p><strong>标准寻访-单UP池中集齐两种UP五星干员</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
-<span class="n">both_up_5star</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">AK_Limit_Model</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_5STAR</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">total_item_types</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">collect_item</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">PityCouponCollectorModel</span>
+<span class="n">both_up_5star</span> <span class="o">=</span> <span class="n">PityCouponCollectorModel</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_5STAR</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">group_p</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">dist</span> <span class="o">=</span> <span class="n">both_up_5star</span><span class="p">()</span>  <span class="c1"># 期望在轮换单UP池中抽到两个UP的五星干员，此前没有垫抽</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望抽数为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>  <span class="c1"># 期望抽数为：63.03402819816313</span>
 </pre></div>
@@ -480,11 +602,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 添加定向选调前已知存在类型硬保底的卡池为标准寻访中的单UP和双UP池，其它卡池暂无证据表明存在此机制，此处仅为演示如何定义此类模型，不能当做机制参考</span>
 <span class="kn">import</span> <span class="nn">GGanalysis</span> <span class="k">as</span> <span class="nn">gg</span>
 <span class="kn">import</span> <span class="nn">GGanalysis.games.arknights</span> <span class="k">as</span> <span class="nn">AK</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.games.arknights.gacha_model</span> <span class="kn">import</span> <span class="n">AKHardPityModel</span>
 <span class="c1"># 假设定向寻访池存在类型硬保底机制</span>
 
 <span class="c1"># 六星100%概率，UP三个，故抽到目标UP六星的概率为1/3</span>
 <span class="n">triple_up_specific_6star_without_hard_pity</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">PityBernoulliModel</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="c1"># 没有硬保底</span>
-<span class="n">triple_up_specific_6star_has_hard_pity</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">AKHardPityModel</span><span class="p">(</span><span class="n">triple_up_specific_6star_without_hard_pity</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">AK</span><span class="o">.</span><span class="n">p2dist</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">),</span> <span class="n">type_pity_gap</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">item_types</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">up_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">type_pull_shift</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># 载入硬保底</span>
+<span class="n">triple_up_specific_6star_has_hard_pity</span> <span class="o">=</span> <span class="n">AKHardPityModel</span><span class="p">(</span><span class="n">triple_up_specific_6star_without_hard_pity</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">gg</span><span class="o">.</span><span class="n">p2dist</span><span class="p">(</span><span class="n">AK</span><span class="o">.</span><span class="n">PITY_6STAR</span><span class="p">),</span> <span class="n">type_pity_gap</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">item_types</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">up_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">type_pull_shift</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># 载入硬保底</span>
 <span class="n">dist</span> <span class="o">=</span> <span class="n">triple_up_specific_6star_has_hard_pity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># 在定向寻访池期望抽到目标六星干员两次，此前没有垫抽</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望抽数为：</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span> <span class="c1"># 期望抽数为：207.0218117279958</span>
 </pre></div>
@@ -497,23 +620,23 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../zenless_zone_zero/index.html">
+          <a class="next-page" href="../arknights_endfield/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">绝区零抽卡模型</div>
+                <div class="title">明日方舟：终末地</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../honkai_star_rail/relic_models.html">
+          <a class="prev-page" href="../honkai_impact_3rd_v2/index.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">崩坏：星穹铁道遗器模型</div>
+                <div class="title">崩坏3 第二部</div>
                 
               </div>
             </a>
@@ -555,24 +678,27 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">明日方舟抽卡模型</a><ul>
-<li><a class="reference internal" href="#id5">参数意义</a></li>
-<li><a class="reference internal" href="#id6">六星模型</a><ul>
+<li><a class="reference internal" href="#up">六星水位与单 UP</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.common_6star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_6star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.single_up_6star_old"><code class="docutils literal notranslate"><span class="pre">gacha_model.single_up_6star_old()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.single_up_6star"><code class="docutils literal notranslate"><span class="pre">gacha_model.single_up_6star()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.single_up_6star_old"><code class="docutils literal notranslate"><span class="pre">gacha_model.single_up_6star_old()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">常驻标准和中坚双 UP</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.new_dual_up_specific_6star"><code class="docutils literal notranslate"><span class="pre">new_dual_up_specific_6star()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.new_dual_up_both_6star"><code class="docutils literal notranslate"><span class="pre">new_dual_up_both_6star()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star_old"><code class="docutils literal notranslate"><span class="pre">gacha_model.dual_up_specific_6star_old()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_6star"><code class="docutils literal notranslate"><span class="pre">gacha_model.dual_up_specific_6star()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">常规限定双 UP</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.limited_up_6star_with_rewards"><code class="docutils literal notranslate"><span class="pre">limited_up_6star_with_rewards()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.limited_both_up_6star_with_rewards"><code class="docutils literal notranslate"><span class="pre">limited_both_up_6star_with_rewards()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.limited_up_6star"><code class="docutils literal notranslate"><span class="pre">gacha_model.limited_up_6star()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.limited_both_up_6star"><code class="docutils literal notranslate"><span class="pre">gacha_model.limited_both_up_6star()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id9">五星模型</a><ul>
-<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.common_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_5star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.single_up_specific_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.single_up_specific_5star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.dual_up_specific_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.dual_up_specific_5star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.arknights.gacha_model.triple_up_specific_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.triple_up_specific_5star()</span></code></a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#id8">五星模型</a></li>
 <li><a class="reference internal" href="#id10">自定义抽卡模型例子</a></li>
 </ul>
 </li>

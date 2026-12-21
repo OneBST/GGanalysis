@@ -1,0 +1,778 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="Markov 总览与工具选择" href="markov_overview.html" /><link rel="prev" title="抽卡层" href="gacha_layers.html" />
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>状态分布与状态核 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../games/index.html">支持的游戏</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/reference_manual/state_distribution.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="id1">
+<h1>状态分布与状态核<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p>定义位置：<code class="docutils literal notranslate"><span class="pre">GGanalysis/state_distribution.py</span></code>。
+当一次目标的花费与结束状态相关，而且结束状态影响下一阶段时，使用这些类型。
+完整例子见 <a class="reference internal" href="../start_using/stateful_models.html"><span class="doc">保留跨次状态的模型</span></a>。</p>
+<section id="id2">
+<h2>三个类型的区别<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<div class="table-wrapper colwidths-given docutils container" id="id12">
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-text">概率系数约定</span><a class="headerlink" href="#id12" title="此表格的永久链接">#</a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 33.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>索引</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dist[t]</span></code></p></td>
+<td><p>花费恰为 t 的概率</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StateDist</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coeff[t,</span> <span class="pre">s]</span></code></p></td>
+<td><p>已给定初始条件，花费为 t 且结束状态为 s 的联合概率</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StateKernel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coeff[t,</span> <span class="pre">end,</span> <span class="pre">start]</span></code></p></td>
+<td><p>从 start 出发，花费 t 后结束于 end 的联合条件概率</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>本文默认第一累计轴表示花费；事件计数工具将同一轴用于数量，具体对照见
+<a class="reference internal" href="markov_overview.html"><span class="doc">Markov 总览与工具选择</span></a> 的“两个累计轴不能混淆”。转换为稀疏矩阵不会转换轴的含义。
+状态编号的含义由调用者维护。两端状态数相等不代表
+状态含义一致，组合前必须确认编码相同。<code class="docutils literal notranslate"><span class="pre">coeff</span></code> 返回只读视图，修改系数应复制后重建对象。</p>
+</section>
+<section id="id3">
+<h2>状态分布<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">StateDist.delta</span></code> 创建确定初态；<code class="docutils literal notranslate"><span class="pre">from_product</span></code> 仅适用于花费与状态独立的情况。
+<code class="docutils literal notranslate"><span class="pre">mixture</span></code> 按权重叠加联合分布；调用者负责保证概率权重合法。</p>
+<p><code class="docutils literal notranslate"><span class="pre">marginal_cost()</span></code> 对状态求和，<code class="docutils literal notranslate"><span class="pre">marginal_state()</span></code> 对花费求和。
+后者将状态编号作为 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 的索引，编号本身通常没有可解释的数值期望。
+<code class="docutils literal notranslate"><span class="pre">condition_state</span></code> 和 <code class="docutils literal notranslate"><span class="pre">condition_cost</span></code> 会除以对应事件质量，返回条件概率；
+条件事件质量为零时抛出异常。</p>
+</section>
+<section id="id4">
+<h2>状态核运算<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">&#64;</span> <span class="pre">A</span></code> 或 <code class="docutils literal notranslate"><span class="pre">B.compose(A)</span></code>：先 A 后 B，花费相加，对中间状态求和。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">&#64;</span> <span class="pre">joint</span></code> 或 <code class="docutils literal notranslate"><span class="pre">K.apply(joint)</span></code>：向前推进已有联合分布。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">**</span> <span class="pre">n</span></code>：同一规则重复 n 次；必须为方形核，且前后状态语义一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K.apply_power(n,</span> <span class="pre">joint)</span></code>：直接将重复过程作用于初始分布。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K.cost_dist(start_state)</span></code>：给定起始状态的一次花费边缘分布。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K.marginal_transition()</span></code>：对花费求和，得到普通列向量转移矩阵。</p></li>
+</ul>
+<p>重复核不要求各轮花费 IID，但要求状态包含影响未来的全部信息。
+<code class="docutils literal notranslate"><span class="pre">StateDist</span></code> 没有两个分布间的卷积运算，因为它没有起始状态轴。
+核的 <code class="docutils literal notranslate"><span class="pre">*</span></code> 是数乘；组合应使用 <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">identity</span></code> 创建零花费恒等核，<code class="docutils literal notranslate"><span class="pre">from_finite_dist</span></code> 将普通花费嵌入为不改变状态的核。
+<code class="docutils literal notranslate"><span class="pre">deterministic(transition,</span> <span class="pre">cost)</span></code> 指定确定花费；状态转移矩阵本身仍可以随机。
+<code class="docutils literal notranslate"><span class="pre">compose</span></code>、<code class="docutils literal notranslate"><span class="pre">apply</span></code>、<code class="docutils literal notranslate"><span class="pre">apply_power</span></code> 支持 <code class="docutils literal notranslate"><span class="pre">method=&quot;auto&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code>。
+<code class="docutils literal notranslate"><span class="pre">apply</span></code> 的直接法沿较短花费轴循环，另一轴用批量矩阵乘法传播。
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> 根据花费长度和状态数选择直接法或 FFT，核与核组合会单独选择算法。</p>
+</section>
+<section id="id5">
+<h2>预算裁剪与命中数量<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">K.apply(joint,</span> <span class="pre">max_cost=pull)</span></code> 只保留花费不超过预算的系数，不归一化。
+直接法只计算预算内的系数，FFT 法完成线性卷积后再裁剪。
+输入均非负时，FFT 引入的微小负系数和不可能出现的花费前缀归零，
+带符号的核保留负系数。</p>
+<p><code class="docutils literal notranslate"><span class="pre">stateful_item_num_dist(first_dist,</span> <span class="pre">cycle_kernel,</span> <span class="pre">pull)</span></code> 计算固定预算内的命中数量。
+首件是 <code class="docutils literal notranslate"><span class="pre">StateDist</span></code>，周期是同一边界空间的 <code class="docutils literal notranslate"><span class="pre">StateKernel</span></code>，二者必须覆盖
+预算内全部系数，首件及周期花费均为正整数，每次命中计一件。
+后续周期允许依赖边界状态；不要求等待花费 IID。</p>
+<p>算法依次计算第 k 件的联合花费分布，裁剪预算外系数后汇总
+<code class="docutils literal notranslate"><span class="pre">P(数量</span> <span class="pre">&gt;=</span> <span class="pre">k)</span></code>，再相邻相减得到数量分布。<code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 返回投入
+0 至 pull 抽的全部数量分布。预算结束时的内部状态不能由命中边界状态直接代替。
+只有一个边界状态时，与 <code class="docutils literal notranslate"><span class="pre">independent_item_num_dist</span></code> 的标量等待周期计算一致；
+标量接口保留专用实现，不转换成矩阵核。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">GGanalysis</span> <span class="kn">import</span> <span class="n">StateDist</span><span class="p">,</span> <span class="n">StateKernel</span><span class="p">,</span> <span class="n">stateful_item_num_dist</span>
+
+<span class="c1"># 单状态几何命中周期截至 10 抽，足以计算 10 抽预算。</span>
+<span class="n">waiting</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">StateDist</span><span class="p">(</span><span class="n">waiting</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span>
+<span class="n">cycle</span> <span class="o">=</span> <span class="n">StateKernel</span><span class="p">(</span><span class="n">waiting</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">stateful_item_num_dist</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">cycle</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">dist</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">StateKernel</span></code> 始终使用稠密数组；稀疏一步事件矩阵的顺序传播见
+<a class="reference internal" href="markov.html"><span class="doc">马尔可夫状态工具</span></a>，不必将完整稀疏状态空间转成稠密核。</p>
+</section>
+<section id="id6">
+<h2>概率质量与截断<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">StateDist.total_mass()</span></code> 返回已表示的质量，<code class="docutils literal notranslate"><span class="pre">StateKernel.validate()</span></code>
+检查每个起点对应的总质量是否为 1 及是否存在明显负系数。
+若初始质量为 1，截断后未表示的质量为 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">joint.total_mass()</span></code>；
+周期核按起点分别计算 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">kernel.coeff.sum(axis=(0,</span> <span class="pre">1))</span></code>。
+这两个类型不单独保存尾质量。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.state_distribution.</span></span><span class="sig-name descname"><span class="pre">StateDist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_tail_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist" title="永久链接至目标">#</a></dt>
+<dd><p>非负整数花费与有限状态的联合分布。</p>
+<p><code class="docutils literal notranslate"><span class="pre">coeff[t,</span> <span class="pre">s]</span></code> 表示累计花费为 <code class="docutils literal notranslate"><span class="pre">t</span></code> 且当前状态为 <code class="docutils literal notranslate"><span class="pre">s</span></code> 的概率质量。
+本类允许概率和不为 1 的非负测度，以便通过普通加法和数乘构造加权混合。</p>
+<section id="id7">
+<h3>参数<a class="headerlink" href="#id7" title="此标题的永久链接">#</a></h3>
+<dl class="simple">
+<dt>coeff<span class="classifier">list、numpy.ndarray 或 StateDist</span></dt><dd><p>形状必须为 <code class="docutils literal notranslate"><span class="pre">(花费长度,</span> <span class="pre">状态数)</span></code>。</p>
+</dd>
+<dt>trim_tail_zeros<span class="classifier">bool</span></dt><dd><p>是否删除末尾所有状态系数都严格为 0 的花费层，默认删除。</p>
+</dd>
+</dl>
+</section>
+<section id="id8">
+<h3>注意<a class="headerlink" href="#id8" title="此标题的永久链接">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">StateDist</span></code> 表示已经应用初始条件后的联合分布，不是状态转移过程。
+因此两个 <code class="docutils literal notranslate"><span class="pre">StateDist</span></code> 之间只定义加权叠加，不定义卷积。
+需要重复执行一个过程时，应使用 <code class="docutils literal notranslate"><span class="pre">StateKernel</span></code> 进行组合或乘方。</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.coeff">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coeff</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.coeff" title="永久链接至目标">#</a></dt>
+<dd><p>联合分布系数的不可写视图，形状为 <code class="docutils literal notranslate"><span class="pre">(花费,</span> <span class="pre">状态)</span></code>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.condition_cost">
+<span class="sig-name descname"><span class="pre">condition_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.condition_cost" title="永久链接至目标">#</a></dt>
+<dd><p>返回给定累计花费时，当前状态的条件概率向量。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.condition_state">
+<span class="sig-name descname"><span class="pre">condition_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.condition_state" title="永久链接至目标">#</a></dt>
+<dd><p>返回给定当前状态时，花费的条件分布。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.cost_size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cost_size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.cost_size" title="永久链接至目标">#</a></dt>
+<dd><p>花费轴长度。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.delta">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.delta" title="永久链接至目标">#</a></dt>
+<dd><p>构造全部概率集中在指定花费和状态上的 delta 联合分布。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.from_product">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cost_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_prob</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.from_product" title="永久链接至目标">#</a></dt>
+<dd><p>由相互独立的花费分布和状态分布构造联合分布。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.marginal_cost">
+<span class="sig-name descname"><span class="pre">marginal_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_mass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.marginal_cost" title="永久链接至目标">#</a></dt>
+<dd><p>对状态求和，可用 <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code> 显式传入已知未存储质量。</p>
+<p>不从系数推断尾质量，也不据此补全期望或方差。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.marginal_state">
+<span class="sig-name descname"><span class="pre">marginal_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.marginal_state" title="永久链接至目标">#</a></dt>
+<dd><p>对所有花费求和，将状态编号视为非负整数并返回 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.mixture">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dists</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.mixture" title="永久链接至目标">#</a></dt>
+<dd><p>按给定权重线性混合多个状态联合分布。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.normalized">
+<span class="sig-name descname"><span class="pre">normalized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.normalized" title="永久链接至目标">#</a></dt>
+<dd><p>返回总概率质量归一化为 1 的新对象。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.state_size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.state_size" title="永久链接至目标">#</a></dt>
+<dd><p>有限状态数量。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.total_mass">
+<span class="sig-name descname"><span class="pre">total_mass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.total_mass" title="永久链接至目标">#</a></dt>
+<dd><p>返回所有花费和状态上的总概率质量。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateDist.trim_tail_zeros">
+<span class="sig-name descname"><span class="pre">trim_tail_zeros</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateDist.trim_tail_zeros" title="永久链接至目标">#</a></dt>
+<dd><p>返回删除末尾全 0 花费层后的新对象。</p>
+</dd></dl>
+
+</section>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.state_distribution.</span></span><span class="sig-name descname"><span class="pre">StateKernel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_tail_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel" title="永久链接至目标">#</a></dt>
+<dd><p>同时记录花费和有限状态转移的概率核。</p>
+<p><code class="docutils literal notranslate"><span class="pre">coeff[t,</span> <span class="pre">p,</span> <span class="pre">k]</span></code> 表示从开始状态 <code class="docutils literal notranslate"><span class="pre">k</span></code> 出发，花费 <code class="docutils literal notranslate"><span class="pre">t</span></code> 后到达结束状态
+<code class="docutils literal notranslate"><span class="pre">p</span></code> 的联合条件概率。对任意固定的开始状态 <code class="docutils literal notranslate"><span class="pre">k</span></code>，合法概率核应满足：</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sum_{t,p} K_t[p,k] = 1.\]</div>
+</div>
+<p>核允许为长方形，即输入状态空间和输出状态空间可以不同。只要前一个核的输出
+状态数与后一个核的输入状态数相同，就可以进行组合。</p>
+<section id="id9">
+<h3>运算约定<a class="headerlink" href="#id9" title="此标题的永久链接">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kernel_b</span> <span class="pre">&#64;</span> <span class="pre">kernel_a</span></code>：先执行 <code class="docutils literal notranslate"><span class="pre">kernel_a</span></code>，再执行 <code class="docutils literal notranslate"><span class="pre">kernel_b</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">&#64;</span> <span class="pre">state_dist</span></code>：将状态转移核作用于已有联合分布。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">**</span> <span class="pre">n</span></code>：同一个方形核连续执行 <code class="docutils literal notranslate"><span class="pre">n</span></code> 次。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code>、<code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">*</span> <span class="pre">a</span></code>：构造核的线性组合或随机混合。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>参数<a class="headerlink" href="#id10" title="此标题的永久链接">#</a></h3>
+<dl class="simple">
+<dt>coeff<span class="classifier">list、numpy.ndarray 或 StateKernel</span></dt><dd><p>形状必须为 <code class="docutils literal notranslate"><span class="pre">(花费长度,</span> <span class="pre">输出状态数,</span> <span class="pre">输入状态数)</span></code>。</p>
+</dd>
+<dt>trim_tail_zeros<span class="classifier">bool</span></dt><dd><p>是否删除末尾所有矩阵元素都严格为 0 的花费层，默认删除。</p>
+</dd>
+</dl>
+</section>
+<section id="id11">
+<h3>注意<a class="headerlink" href="#id11" title="此标题的永久链接">#</a></h3>
+<p>第一轴表示可加的非负整数累计量，本文默认是花费。事件计数入口使用
+同一轴表示单步获得数量，输入层必须已经具有该语义，不会从等待时间核
+自动转换。可输入同形状的稠密矩阵列表，内部统一成三维稠密数组；
+稀疏事件矩阵列表应直接交给事件计数入口，不必先构造 StateKernel。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.apply" title="永久链接至目标">#</a></dt>
+<dd><p>传播联合分布；max_cost=None 保留全部系数，否则只保留 0..max_cost。</p>
+<p>max_cost 是非负预算，删除预算外质量而不归一化。direct 只计算预算内
+系数；fft 使用足够的线性卷积长度再裁剪，避免循环卷积混回预算内。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.apply_power">
+<span class="sig-name descname"><span class="pre">apply_power</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.apply_power" title="永久链接至目标">#</a></dt>
+<dd><p>使用二进制快速幂思想，将本核连续作用 <code class="docutils literal notranslate"><span class="pre">n</span></code> 次。</p>
+<p>与 <code class="docutils literal notranslate"><span class="pre">(kernel</span> <span class="pre">**</span> <span class="pre">n)</span> <span class="pre">&#64;</span> <span class="pre">dist</span></code> 数学等价，但只需要最终联合分布时，此方法可以
+避免构造最后的完整核，通常更节省内存。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.coeff">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coeff</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.coeff" title="永久链接至目标">#</a></dt>
+<dd><p>状态转移核系数的不可写视图，轴顺序为花费、结束状态、开始状态。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">previous</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.compose" title="永久链接至目标">#</a></dt>
+<dd><p>组合两个核，返回先执行 <code class="docutils literal notranslate"><span class="pre">previous</span></code>、再执行 <code class="docutils literal notranslate"><span class="pre">self</span></code> 的结果。</p>
+<p>系数满足：</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[C_t[p,k] = \sum_{\tau,j} self_\tau[p,j]
+previous_{t-\tau}[j,k].\]</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">method</span></code> 可以为 <code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.cost_dist">
+<span class="sig-name descname"><span class="pre">cost_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.cost_dist" title="永久链接至目标">#</a></dt>
+<dd><p>给定开始状态，对结束状态求和，返回该阶段的花费分布。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.cost_size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cost_size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.cost_size" title="永久链接至目标">#</a></dt>
+<dd><p>花费轴长度。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.deterministic">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">deterministic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.deterministic" title="永久链接至目标">#</a></dt>
+<dd><p>构造仅在指定花费层具有给定转移矩阵的确定花费核。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.from_finite_dist">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_finite_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.from_finite_dist" title="永久链接至目标">#</a></dt>
+<dd><p>将普通花费分布嵌入为不改变状态的核 <code class="docutils literal notranslate"><span class="pre">K_t</span> <span class="pre">=</span> <span class="pre">dist[t]</span> <span class="pre">I</span></code>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.identity">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">identity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.identity" title="永久链接至目标">#</a></dt>
+<dd><p>构造花费为 0、状态保持不变的单位核。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.input_state_size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">input_state_size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.input_state_size" title="永久链接至目标">#</a></dt>
+<dd><p>输入（开始）状态数量。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.is_square">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_square</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.is_square" title="永久链接至目标">#</a></dt>
+<dd><p>输入状态数和输出状态数是否相同。只有方形核可以重复执行。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.marginal_transition">
+<span class="sig-name descname"><span class="pre">marginal_transition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.marginal_transition" title="永久链接至目标">#</a></dt>
+<dd><p>对花费求和，返回普通状态转移矩阵 <code class="docutils literal notranslate"><span class="pre">[结束状态,</span> <span class="pre">开始状态]</span></code>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.mixture">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.mixture" title="永久链接至目标">#</a></dt>
+<dd><p>按给定权重线性混合多个形状相同的状态转移核。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.output_state_size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">output_state_size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.output_state_size" title="永久链接至目标">#</a></dt>
+<dd><p>输出（结束）状态数量。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.StateKernel.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.state_distribution.StateKernel.validate" title="永久链接至目标">#</a></dt>
+<dd><p>检查负概率及每个开始状态对应的总概率质量是否为 1。</p>
+</dd></dl>
+
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.state_distribution.stateful_item_num_dist">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.state_distribution.</span></span><span class="sig-name descname"><span class="pre">stateful_item_num_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_kernel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.state_distribution.stateful_item_num_dist" title="永久链接至目标">#</a></dt>
+<dd><p>由首件联合分布和状态周期核计算预算内数量，保留跨次状态依赖。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>first_dist</strong> (<a class="reference internal" href="#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><em>StateDist</em></a>) – 首件的抽数与命中后状态联合分布，必须覆盖截至 pull 的系数。</p></li>
+<li><p><strong>cycle_kernel</strong> (<a class="reference internal" href="#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><em>StateKernel</em></a>) – 下次命中的正整数抽数与结束状态核，输入输出为同一边界空间。
+每次命中计一件；不支持零花费命中周期。</p></li>
+<li><p><strong>pull</strong> (<em>int</em>) – 非负抽数预算。预算外系数精确裁剪，不归一化。</p></li>
+<li><p><strong>multi_dist</strong> (<em>bool</em>) – 为真时返回投入 0 至 pull 抽的数量分布列表。</p></li>
+<li><p><strong>method</strong> (<em>{'auto'</em><em>, </em><em>'direct'</em><em>, </em><em>'fft'}</em>) – 周期应用的卷积方法；始终按件数顺序应用。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>数量概率分布。尾部周期未覆盖到 pull 时无法恢复遗漏概率。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a> or list[<a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="markov_overview.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Markov 总览与工具选择</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="gacha_layers.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">抽卡层</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">状态分布与状态核</a><ul>
+<li><a class="reference internal" href="#id2">三个类型的区别</a></li>
+<li><a class="reference internal" href="#id3">状态分布</a></li>
+<li><a class="reference internal" href="#id4">状态核运算</a></li>
+<li><a class="reference internal" href="#id5">预算裁剪与命中数量</a></li>
+<li><a class="reference internal" href="#id6">概率质量与截断</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist"><code class="docutils literal notranslate"><span class="pre">StateDist</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.coeff"><code class="docutils literal notranslate"><span class="pre">StateDist.coeff</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.condition_cost"><code class="docutils literal notranslate"><span class="pre">StateDist.condition_cost()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.condition_state"><code class="docutils literal notranslate"><span class="pre">StateDist.condition_state()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.cost_size"><code class="docutils literal notranslate"><span class="pre">StateDist.cost_size</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.delta"><code class="docutils literal notranslate"><span class="pre">StateDist.delta()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.from_product"><code class="docutils literal notranslate"><span class="pre">StateDist.from_product()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.marginal_cost"><code class="docutils literal notranslate"><span class="pre">StateDist.marginal_cost()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.marginal_state"><code class="docutils literal notranslate"><span class="pre">StateDist.marginal_state()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.mixture"><code class="docutils literal notranslate"><span class="pre">StateDist.mixture()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.normalized"><code class="docutils literal notranslate"><span class="pre">StateDist.normalized()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.state_size"><code class="docutils literal notranslate"><span class="pre">StateDist.state_size</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.total_mass"><code class="docutils literal notranslate"><span class="pre">StateDist.total_mass()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateDist.trim_tail_zeros"><code class="docutils literal notranslate"><span class="pre">StateDist.trim_tail_zeros()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel"><code class="docutils literal notranslate"><span class="pre">StateKernel</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.apply"><code class="docutils literal notranslate"><span class="pre">StateKernel.apply()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.apply_power"><code class="docutils literal notranslate"><span class="pre">StateKernel.apply_power()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.coeff"><code class="docutils literal notranslate"><span class="pre">StateKernel.coeff</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.compose"><code class="docutils literal notranslate"><span class="pre">StateKernel.compose()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.cost_dist"><code class="docutils literal notranslate"><span class="pre">StateKernel.cost_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.cost_size"><code class="docutils literal notranslate"><span class="pre">StateKernel.cost_size</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.deterministic"><code class="docutils literal notranslate"><span class="pre">StateKernel.deterministic()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.from_finite_dist"><code class="docutils literal notranslate"><span class="pre">StateKernel.from_finite_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.identity"><code class="docutils literal notranslate"><span class="pre">StateKernel.identity()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.input_state_size"><code class="docutils literal notranslate"><span class="pre">StateKernel.input_state_size</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.is_square"><code class="docutils literal notranslate"><span class="pre">StateKernel.is_square</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.marginal_transition"><code class="docutils literal notranslate"><span class="pre">StateKernel.marginal_transition()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.mixture"><code class="docutils literal notranslate"><span class="pre">StateKernel.mixture()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.output_state_size"><code class="docutils literal notranslate"><span class="pre">StateKernel.output_state_size</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.StateKernel.validate"><code class="docutils literal notranslate"><span class="pre">StateKernel.validate()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.state_distribution.stateful_item_num_dist"><code class="docutils literal notranslate"><span class="pre">stateful_item_num_dist()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/scripts/furo.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/translations.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

@@ -1,0 +1,805 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="固定概率的集齐问题" href="coupon_collection.html" /><link rel="prev" title="马尔可夫状态工具" href="markov.html" />
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
+        <title>带命中标记的过程 - GGanalysis</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?digest=fad236701ea90a88636c2a8c73b44ae642ed2a53" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">GGanalysis</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/light_logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/dark_logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">上手文档</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_using/index.html">快速使用</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/environment_installation.html">配置环境并安装工具包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">参考手册</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupon_collection.html">固定概率的集齐问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">具体游戏支持</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../games/index.html">支持的游戏</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/genshin_impact/index.html">原神</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/gacha_models.html">原神抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/genshin_impact/artifact_models.html">原神圣遗物模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../games/honkai_star_rail/index.html">崩坏：星穹铁道</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/gacha_models.html">崩坏：星穹铁道抽卡模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../games/honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../games/honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/arknights_endfield/index.html">明日方舟：终末地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_lane/index.html">碧蓝航线抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/wuthering_waves/index.html">鸣潮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/tower_of_fantasy/index.html">幻塔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/reverse_1999/index.html">重返未来：1999</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../games/infinity_nikki/index.html">无限暖暖</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">抽卡导论</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../introduction_to_gacha/index.html">抽卡导论</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/foundations.html">基本概念约定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/statistical_modeling_methods.html">简单保底抽卡模型的统计建模方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/OneBST/GGanalysis/edit/develop/docs/source/reference_manual/hit_process.rst" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="id1">
+<h1>带命中标记的过程<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p>定义位置：<code class="docutils literal notranslate"><span class="pre">GGanalysis/markov/hit_process.py</span></code>，从 <code class="docutils literal notranslate"><span class="pre">GGanalysis.markov</span></code> 导入。
+工具选择及其与普通状态链的关系见 <a class="reference internal" href="markov_overview.html"><span class="doc">Markov 总览与工具选择</span></a>。
+适用于每步至多获得一个目标、规则不随时间改变的有限状态过程。
+它将逐步转移转换成 <a class="reference internal" href="state_distribution.html"><span class="doc">状态分布与状态核</span></a>，避免每个游戏重复实现命中递推。</p>
+<section id="id2">
+<h2>完整状态与边界状态<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>完整状态记录每次抽取前需要的全部信息；边界状态记录刚获得目标后，影响下一轮的全部信息。
+例如完整状态为“保底进度、特殊计数器”，命中时保底归零，边界就只需特殊计数器。</p>
+<p><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder(full_space,</span> <span class="pre">boundary_space,</span> <span class="pre">embed)</span></code> 分别收集：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">add_miss(from_id,</span> <span class="pre">to_id,</span> <span class="pre">probability)</span></code>：未命中，终点属于完整空间。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">add_hit(from_id,</span> <span class="pre">boundary_id,</span> <span class="pre">probability)</span></code>：命中，终点属于边界空间。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">embed</span></code>：将边界状态映射到下一轮完整起点。可传每个边界对应的完整编号，
+或形状为 <code class="docutils literal notranslate"><span class="pre">(完整状态数,</span> <span class="pre">边界状态数)</span></code> 的概率矩阵。</p></li>
+</ul>
+<p>设未命中矩阵为 M、命中矩阵为 H、嵌入矩阵为 E，则每抽普通转移为
+<code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">=</span> <span class="pre">M</span> <span class="pre">+</span> <span class="pre">E</span> <span class="pre">&#64;</span> <span class="pre">H</span></code>，周期核第 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code> 层为 <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">&#64;</span> <span class="pre">M**(t-1)</span> <span class="pre">&#64;</span> <span class="pre">E</span></code>。
+<code class="docutils literal notranslate"><span class="pre">build(check=True)</span></code> 检查命中和未命中的总概率，以及嵌入矩阵的列和。</p>
+</section>
+<section id="id3">
+<h2>首次与连续命中<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">first_hit</span></code> 返回首件花费与边界状态的联合分布，<code class="docutils literal notranslate"><span class="pre">cycle_kernel</span></code> 返回周期核。
+多次查询可用 <code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis(process,</span> <span class="pre">max_steps)</span></code> 复用周期核和稳态结果。
+初态按次传入，<code class="docutils literal notranslate"><span class="pre">max_steps</span></code> 限制单个周期的步数。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">first_state_dist</span></code> 求首件，<code class="docutils literal notranslate"><span class="pre">nth_state_dist</span></code> 求第 n 件累计花费与结束状态。
+后者默认逐次传播，<code class="docutils literal notranslate"><span class="pre">strategy='power'</span></code> 使用周期核快速幂。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iter_state_dists</span></code> 依次产生第 1 至 n 件的结果。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">moments</span></code> 只求累计花费的期望和方差。按结束状态保留首件的矩，
+再将每个周期的花费作为奖励传播，要求首件和所需周期核完整。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">item_num_dist</span></code> 求预算内的命中次数，周期核须覆盖预算内系数。
+还需预算结束时的完整状态时，用 <code class="docutils literal notranslate"><span class="pre">event_count_state_dist</span></code> 逐步统计。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.markov</span> <span class="kn">import</span> <span class="n">StateSpace</span><span class="p">,</span> <span class="n">HitTransitionBuilder</span><span class="p">,</span> <span class="n">HitProcessAnalysis</span>
+
+<span class="c1"># 首抽一半成功；失败后下一抽必成。每次成功后保底归零。</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">boundary</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">builder</span> <span class="o">=</span> <span class="n">HitTransitionBuilder</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="n">boundary</span><span class="p">,</span> <span class="n">embed</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_hit</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_miss</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_hit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="n">process</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">analysis</span> <span class="o">=</span> <span class="n">HitProcessAnalysis</span><span class="p">(</span><span class="n">process</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">initial</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">delta</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">kernel</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">first_state_dist</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span><span class="o">.</span><span class="n">marginal_cost</span><span class="p">()</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">nth_state_dist</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">initial</span><span class="p">)</span><span class="o">.</span><span class="n">marginal_cost</span><span class="p">()</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">first_state_dist</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">delta</span><span class="p">([</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">marginal_cost</span><span class="p">()</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">long_run_hit_rate</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>从局部层矩阵自动构建<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
+<p>连续未命中次数相同的状态构成一层。未命中时前进一层，命中后重置到第 0 层。
+例如有 A、B 两种模式且最迟第三抽命中，完整状态依次为 (0,A)、(0,B)、
+(1,A)、(1,B)、(2,A)、(2,B)。</p>
+<p><code class="docutils literal notranslate"><span class="pre">HitProcess.from_layers</span></code> 接受每层的命中和未命中矩阵，自动组装稀疏转移并启用
+分层计算。最后一层的未命中矩阵须为零。指定 <code class="docutils literal notranslate"><span class="pre">initial_layer</span></code> 时，
+<code class="docutils literal notranslate"><span class="pre">initial</span></code> 只需给出该层的状态分布。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">GGanalysis.markov</span> <span class="kn">import</span> <span class="n">StateSpace</span><span class="p">,</span> <span class="n">HitProcess</span>
+
+<span class="n">full</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">boundary</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">identity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">layered</span> <span class="o">=</span> <span class="n">HitProcess</span><span class="o">.</span><span class="n">from_layers</span><span class="p">(</span>
+    <span class="n">full</span><span class="p">,</span> <span class="n">boundary</span><span class="p">,</span>
+    <span class="n">hit_layers</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="n">identity</span><span class="p">],</span>
+    <span class="n">miss_layers</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))],</span>
+    <span class="n">embed</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">layered</span><span class="o">.</span><span class="n">cycle_kernel</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">coeff</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>例如异环只需构造一次位置移动矩阵，再按落点命中率逐行拆分为命中和未命中矩阵。
+普通阶段、变格阶段分别复用各自的层矩阵，硬保底层使用原地命中的单位矩阵；
+完整状态组装和周期核递推均交给公共工具。见 <a class="reference internal" href="../games/neverness_to_everness/index.html"><span class="doc">异环</span></a>。</p>
+</section>
+<section id="id5">
+<h2>有限步剩余概率<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
+<p>设置 <code class="docutils literal notranslate"><span class="pre">return_remaining=True</span></code> 时，<code class="docutils literal notranslate"><span class="pre">first_hit</span></code> 额外返回截止时的未命中概率，
+<code class="docutils literal notranslate"><span class="pre">cycle_kernel</span></code> 按起点分别返回未命中概率。以上面的两抽保底为例，
+只计算第一抽时，命中和剩余概率各为 0.5。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">joint</span><span class="p">,</span> <span class="n">remaining</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">first_hit</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">return_remaining</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">marginal_cost</span><span class="p">(</span><span class="n">tail_mass</span><span class="o">=</span><span class="n">remaining</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">dist</span><span class="o">.</span><span class="n">p_sum</span> <span class="o">==</span> <span class="n">dist</span><span class="o">.</span><span class="n">tail_mass</span> <span class="o">==</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>剩余概率可能包含永不命中的路径。单独的尾质量无法确定尾部期望和结束状态。</p>
+</section>
+<section id="id6">
+<h2>稳态统计<a class="headerlink" href="#id6" title="此标题的永久链接">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">post_hit_stationary</span></code> 是命中时观察到的边界状态分布；
+<code class="docutils literal notranslate"><span class="pre">steady_full_state</span></code> 是随机观察一抽之前的完整状态分布，长周期会占用更多观察时间，
+所以这两个量不可互换。<code class="docutils literal notranslate"><span class="pre">steady_dist</span></code> 是稳态命中周期的花费分布，
+<code class="docutils literal notranslate"><span class="pre">long_run_hit_rate</span></code> 为其期望的倒数。</p>
+<p>有限保底应覆盖所有起点的完整周期。无限尾部需要检查尾部对期望的影响；
+边界链有多个闭合类时，稳态可能不唯一。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.markov.hit_process.</span></span><span class="sig-name descname"><span class="pre">HitTransitionBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">full_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">embed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder" title="永久链接至目标">#</a></dt>
+<dd><p>分别收集未命中边和命中边；命中边的终点属于边界空间。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>full_space</strong> (<a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><em>StateSpace</em></a>) – 逐步递推需要的完整状态，状态数为 S。</p></li>
+<li><p><strong>boundary_space</strong> (<a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><em>StateSpace</em></a>) – 命中后影响下一轮的状态，状态数为 B；不要求是完整空间的编号子集。</p></li>
+<li><p><strong>embed</strong> (<em>array_like</em><em> or </em><em>sparse matrix</em>) – S×B 概率矩阵，或长度为 B 的完整状态编号数组。后者表示每个边界
+状态确定地重置到一个完整状态；矩阵可表达随机重置。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">备注</p>
+<p>初始化仅设置空间和重置，不自动生成命中/未命中边。添加边后调用
+build(check=True)，检查每个起点的命中+未命中质量及 embed 列和为 1。
+不规则状态可自行映射为一维 StateSpace，随机性通过边概率表达。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit">
+<span class="sig-name descname"><span class="pre">add_hit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit_many">
+<span class="sig-name descname"><span class="pre">add_hit_many</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit_many" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss">
+<span class="sig-name descname"><span class="pre">add_miss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss_many">
+<span class="sig-name descname"><span class="pre">add_miss_many</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss_many" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitTransitionBuilder.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layered</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess" title="GGanalysis.markov.hit_process.HitProcess"><span class="pre">HitProcess</span></a></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.build" title="永久链接至目标">#</a></dt>
+<dd><p>生成独立过程；<code class="docutils literal notranslate"><span class="pre">check=True</span></code> 检查守恒及分层约束，不修复。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.markov.hit_process.</span></span><span class="sig-name descname"><span class="pre">HitProcess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">full_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">miss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layered</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess" title="永久链接至目标">#</a></dt>
+<dd><p>一次抽取至多命中一个目标，规则不随抽取时间改变的过程。</p>
+<p>这里的“层”是一组具有相同连续未命中次数的状态。例如边界状态为 A、B，
+最迟第三抽命中，则完整状态可按以下顺序编码：第 0 层 (0,A)、(0,B)，
+第 1 层 (1,A)、(1,B)，第 2 层 (2,A)、(2,B)。第一项为连续未命中次数，
+A、B 表示命中后仍需保留的机制状态，不是获得数量。</p>
+<p><code class="docutils literal notranslate"><span class="pre">layered=True</span></code> 要求未命中只从第 l 层进入第 l+1 层，命中后由 E
+重置回第 0 层，最后一层必定命中。局部矩阵允许 A、B 之间随机转移。
+计算周期核时，只需维护当前未命中次数下的 B 个状态，不必每步传播
+全部 L*B 个完整状态；L 为层数，B 为边界状态数。
+一般的跳层、回退或循环转移应使用非分层过程。</p>
+<p>例如抽卡游戏中，可将保底进度和特殊计数器作为完整状态，获得 UP 视为
+命中；命中后保底归零，但特殊计数器继续影响下一件，因此保留为边界状态。
+若未命中次数逐次递增且存在硬保底，可用分层模式；棋盘抽奖中则可将位置、
+模式作为完整状态，到达奖励格视为命中，允许一般移动和回退时使用非分层模式。
+配合 HitProcessAnalysis，可计算首件及连续多件的花费分布、固定预算内
+获得数量，以及满足稳态条件时的长期命中率，同时保留跨次继承的状态。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>full_space</strong> (<a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><em>StateSpace</em></a>) – 完整空间及命中后边界空间，状态数分别为 S、B。</p></li>
+<li><p><strong>boundary_space</strong> (<a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><em>StateSpace</em></a>) – 完整空间及命中后边界空间，状态数分别为 S、B。</p></li>
+<li><p><strong>miss</strong> (<em>matrix</em>) – 已组装的完整矩阵，形状依次为 (S,S)、(B,S)、(S,B)，列为起点。
+构造时复制为 CSR，不自动推导转移；局部矩阵入口为 from_layers。</p></li>
+<li><p><strong>hit</strong> (<em>matrix</em>) – 已组装的完整矩阵，形状依次为 (S,S)、(B,S)、(S,B)，列为起点。
+构造时复制为 CSR，不自动推导转移；局部矩阵入口为 from_layers。</p></li>
+<li><p><strong>embed</strong> (<em>matrix</em>) – 已组装的完整矩阵，形状依次为 (S,S)、(B,S)、(S,B)，列为起点。
+构造时复制为 CSR，不自动推导转移；局部矩阵入口为 from_layers。</p></li>
+<li><p><strong>layered</strong> (<em>bool</em>) – 默认 False；只有满足上述未命中次数分层约束时才设为 True。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">备注</p>
+<p>构造器检查基本形状及系数，完整概率守恒另调用 validate()。
+from_layers 则在组装后自动执行完整验证。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.cycle_kernel">
+<span class="sig-name descname"><span class="pre">cycle_kernel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_remaining</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">GGanalysis.state_distribution.StateKernel</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.cycle_kernel" title="永久链接至目标">#</a></dt>
+<dd><p>返回周期核；可选返回每个输入边界状态的剩余未命中质量。</p>
+<p><code class="docutils literal notranslate"><span class="pre">max_steps</span></code> 为非负计算上限；<code class="docutils literal notranslate"><span class="pre">return_remaining</span></code> 不补全尾部状态
+或尾部矩，也不自动将剩余质量传播到后续核组合。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.embed">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">embed</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.embed" title="永久链接至目标">#</a></dt>
+<dd><p>边界重置矩阵副本。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.first_hit">
+<span class="sig-name descname"><span class="pre">first_hit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_remaining</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">GGanalysis.state_distribution.StateDist</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.first_hit" title="永久链接至目标">#</a></dt>
+<dd><p>首次命中的联合分布，第 0 层为零。</p>
+<p><code class="docutils literal notranslate"><span class="pre">initial</span></code> 为完整空间概率向量；指定 <code class="docutils literal notranslate"><span class="pre">initial_layer</span></code> 时为该层向量。
+<code class="docutils literal notranslate"><span class="pre">max_steps</span></code> 是非负计算上限。<code class="docutils literal notranslate"><span class="pre">return_remaining=True</span></code> 同时返回
+递推末端仍未命中的质量（可能包含永不命中），不归一化截断结果。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.from_layers">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">full_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="markov.html#GGanalysis.markov.state_space.StateSpace" title="GGanalysis.markov.state_space.StateSpace"><span class="pre">StateSpace</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hit_layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">spmatrix</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">miss_layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">spmatrix</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">spmatrix</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess" title="GGanalysis.markov.hit_process.HitProcess"><span class="pre">HitProcess</span></a></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.from_layers" title="永久链接至目标">#</a></dt>
+<dd><p>按连续未命中次数提供局部转移矩阵，自动拼成完整命中过程。</p>
+<p>设有 L 个未命中次数取值，每个取值下有 B 个边界状态。完整编号必须
+为 <code class="docutils literal notranslate"><span class="pre">l*B+b</span></code>，其中 l 为连续未命中次数，b 为局部边界状态编号。
+两个矩阵序列都包含 L 个形状为 (B,B) 的矩阵，采用 [终点,起点]：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hit_layers[l][j,i]</span></code>：从 (l,i) 出发，本抽命中并留下边界状态 j。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">miss_layers[l][j,i]</span></code>：从 (l,i) 出发，本抽未命中并进入 (l+1,j)。</p></li>
+</ul>
+<p>二者每列之和相加必须为 1；最后一层的 miss 必须全零，即最迟
+第 L 抽命中。embed 将命中后的边界状态重置到第 0 层，可传
+(L*B,B) 概率矩阵，或长度为 B 的确定重置完整状态编号列表。
+构建结果复制输入，返回已验证的 layered=True 过程，不修复概率。</p>
+<p>例如两个机制状态 A、B，第一抽命中概率 0.2，第二抽为 0.5，
+第三抽必定命中；命中和未命中均保持机制状态，命中后保底归零:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">full</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">boundary</span> <span class="o">=</span> <span class="n">StateSpace</span><span class="o">.</span><span class="n">from_shape</span><span class="p">([</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">identity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">process</span> <span class="o">=</span> <span class="n">HitProcess</span><span class="o">.</span><span class="n">from_layers</span><span class="p">(</span>
+    <span class="n">full</span><span class="p">,</span> <span class="n">boundary</span><span class="p">,</span>
+    <span class="n">hit_layers</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="n">identity</span><span class="p">],</span>
+    <span class="n">miss_layers</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">identity</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))],</span>
+    <span class="n">embed</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>完整编号 0、1 对应 (0,A)、(0,B)，2、3 对应 (1,A)、(1,B)，
+4、5 对应 (2,A)、(2,B)。例如从编号 2 出发，有 0.5 概率未命中
+并进入编号 4，有 0.5 概率命中留下边界 A，再经 embed 回到编号 0。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.hit">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">hit</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.hit" title="永久链接至目标">#</a></dt>
+<dd><p>命中矩阵副本。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.layer_matrices">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">layer_matrices</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.layer_matrices" title="永久链接至目标">#</a></dt>
+<dd><p>每层命中和未命中矩阵的独立副本。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.miss">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">miss</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.miss" title="永久链接至目标">#</a></dt>
+<dd><p>未命中矩阵副本；修改副本不改变过程。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.transition">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">transition</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="markov.html#GGanalysis.markov.transition.MarkovTransition" title="GGanalysis.markov.transition.MarkovTransition"><span class="pre">MarkovTransition</span></a></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.transition" title="永久链接至目标">#</a></dt>
+<dd><p>完整逐抽转移的独立副本，不暴露过程内部缓存。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcess.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcess.validate" title="永久链接至目标">#</a></dt>
+<dd><p>检查联合列质量、重置列质量，以及启用的分层结构，不修改数据。</p>
+<p><code class="docutils literal notranslate"><span class="pre">atol</span></code> 仅用于概率守恒；分层结构要求禁止位置严格为零。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.markov.hit_process.</span></span><span class="sig-name descname"><span class="pre">HitProcessAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess" title="GGanalysis.markov.hit_process.HitProcess"><span class="pre">HitProcess</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis" title="永久链接至目标">#</a></dt>
+<dd><p>固定过程与单周期计算上限，共享周期核及稳态结果。</p>
+<p>构造时不绑定初态。不同初态通过 <code class="docutils literal notranslate"><span class="pre">first_state_dist</span></code>、<code class="docutils literal notranslate"><span class="pre">nth_state_dist</span></code>
+或 <code class="docutils literal notranslate"><span class="pre">iter_state_dists</span></code> 传入，共享同一周期缓存，初态结果不自动缓存。
+<code class="docutils literal notranslate"><span class="pre">max_steps</span></code> 是每个周期的上限，不是多次命中的累计上限。
+稳态要求已覆盖完整周期；无限尾部还须独立检查尾部矩的截断误差。</p>
+<p>例如同一抽卡机制下，可分别传入“零垫抽”和“已垫若干抽”的初态，比较
+首件或连续多件 UP 的花费分布，也可查询固定预算内获得几件的概率。
+若命中后仍继承计数器或棋盘位置，周期核会保留这些状态，无需把各次
+花费假设为 IID；多次查询复用同一周期核。周期完整且稳态适用时，还可
+计算命中后的状态分布、随机观察一步时的状态分布及长期命中率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>process</strong> (<a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess" title="GGanalysis.markov.hit_process.HitProcess"><em>HitProcess</em></a>) – 规则固定的命中过程；命中后由其 embed 连接下一轮。</p></li>
+<li><p><strong>max_steps</strong> (<em>int</em>) – 每次命中周期的非负计算上限，不是多件累计预算。有限保底应覆盖
+所有边界起点的完整周期；截断不会自动归一化或补全尾部。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">备注</p>
+<p>first_state_dist、nth_state_dist 的 initial 默认是完整空间概率向量；
+只有分层过程显式指定 initial_layer 时才使用该层的边界长度向量。
+查询结果返回独立对象；更新规则或上限应构造新分析对象。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.event_count_state_dist">
+<span class="sig-name descname"><span class="pre">event_count_state_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.event_count_state_dist" title="永久链接至目标">#</a></dt>
+<dd><p>逐步计算命中次数及结束完整状态，初态必须在完整状态空间。</p>
+<p>命中后 embed 重置，过程继续；step 保留稀疏矩阵，power 将完整状态
+转成稠密核，大状态空间不宜使用。此查询不受周期 max_steps 截断影响。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.first_state_dist">
+<span class="sig-name descname"><span class="pre">first_state_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_remaining</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">GGanalysis.state_distribution.StateDist</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.first_state_dist" title="永久链接至目标">#</a></dt>
+<dd><p>计算指定初态的首件联合分布，可选返回仍未命中的质量。</p>
+<p><code class="docutils literal notranslate"><span class="pre">initial</span></code> 默认是完整空间向量；分层过程指定 <code class="docutils literal notranslate"><span class="pre">initial_layer</span></code> 时
+是该层的边界长度向量。输入必须归一化，不修改或保存输入。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.item_num_dist">
+<span class="sig-name descname"><span class="pre">item_num_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pull</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">GGanalysis.distribution_1d.FiniteDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.item_num_dist" title="永久链接至目标">#</a></dt>
+<dd><p>由首件和周期核计算预算内命中数量。</p>
+<p>初态语义同 first_state_dist；multi_dist=True 遍历投入 0 至 pull 步，
+不同于多件花费查询遍历件数。每次命中计一件，周期须覆盖预算内系数。
+返回 FiniteDist 或列表；不提供预算结束时的完整内部状态。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.iter_state_dists">
+<span class="sig-name descname"><span class="pre">iter_state_dists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.iter_state_dists" title="永久链接至目标">#</a></dt>
+<dd><p>依次产生第 1 至 count 件的累计联合分布，不含零目标项。</p>
+<p><code class="docutils literal notranslate"><span class="pre">count</span></code> 为正整数，其余参数同首件计算；<code class="docutils literal notranslate"><span class="pre">method</span></code> 控制花费卷积。
+返回迭代器以避免存储全部中间分布。已交付结果与后续递推隔离。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.kernel">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">kernel</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateKernel" title="GGanalysis.state_distribution.StateKernel"><span class="pre">StateKernel</span></a></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.kernel" title="永久链接至目标">#</a></dt>
+<dd><p>共享周期核的独立副本。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.long_run_hit_rate">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">long_run_hit_rate</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.long_run_hit_rate" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.max_steps">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">max_steps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.max_steps" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.moments">
+<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.moments" title="永久链接至目标">#</a></dt>
+<dd><p>计算第 count 次命中的累计花费 (期望, 方差)。</p>
+<p>count 为非负整数，初态和 initial_layer 同 first_state_dist。
+首件保留花费与边界状态的相关性，后续仅传播矩。要求 max_steps
+覆盖完整首件和用到的周期核；截断时抛出 ValueError。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.nth_state_dist">
+<span class="sig-name descname"><span class="pre">nth_state_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'auto'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'direct'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'step'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.nth_state_dist" title="永久链接至目标">#</a></dt>
+<dd><p>返回指定初态下第 count 件的累计抽数与边界状态联合分布。</p>
+<p>参数同 <code class="docutils literal notranslate"><span class="pre">iter_state_dists</span></code>。strategy=’step’（默认）顺序应用核；
+‘power’ 使用 StateKernel.apply_power，可能构造较大的稠密中间核。
+不按目标件数自动选择策略。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.post_hit_stationary">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">post_hit_stationary</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.post_hit_stationary" title="永久链接至目标">#</a></dt>
+<dd><p>命中后边界状态的平稳分布。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.process">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">process</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess" title="GGanalysis.markov.hit_process.HitProcess"><span class="pre">HitProcess</span></a></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.process" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.steady_dist">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">steady_dist</span></span><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_dist" title="永久链接至目标">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.steady_full_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">steady_full_state</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_full_state" title="永久链接至目标">#</a></dt>
+<dd><p>随机观察一抽之前，完整状态所处位置的平稳概率。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.markov.hit_process.HitProcessAnalysis.steady_state_dist">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">steady_state_dist</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="state_distribution.html#GGanalysis.state_distribution.StateDist" title="GGanalysis.state_distribution.StateDist"><span class="pre">StateDist</span></a></em><a class="headerlink" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_state_dist" title="永久链接至目标">#</a></dt>
+<dd><p>平稳条件下，一个周期的 (抽数, 命中后状态) 联合分布。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="coupon_collection.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">固定概率的集齐问题</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="markov.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">马尔可夫状态工具</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, OneBST
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/OneBST/GGanalysis" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">带命中标记的过程</a><ul>
+<li><a class="reference internal" href="#id2">完整状态与边界状态</a></li>
+<li><a class="reference internal" href="#id3">首次与连续命中</a></li>
+<li><a class="reference internal" href="#id4">从局部层矩阵自动构建</a></li>
+<li><a class="reference internal" href="#id5">有限步剩余概率</a></li>
+<li><a class="reference internal" href="#id6">稳态统计</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder.add_hit()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_hit_many"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder.add_hit_many()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder.add_miss()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.add_miss_many"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder.add_miss_many()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitTransitionBuilder.build"><code class="docutils literal notranslate"><span class="pre">HitTransitionBuilder.build()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess"><code class="docutils literal notranslate"><span class="pre">HitProcess</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.cycle_kernel"><code class="docutils literal notranslate"><span class="pre">HitProcess.cycle_kernel()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.embed"><code class="docutils literal notranslate"><span class="pre">HitProcess.embed</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.first_hit"><code class="docutils literal notranslate"><span class="pre">HitProcess.first_hit()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.from_layers"><code class="docutils literal notranslate"><span class="pre">HitProcess.from_layers()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.hit"><code class="docutils literal notranslate"><span class="pre">HitProcess.hit</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.layer_matrices"><code class="docutils literal notranslate"><span class="pre">HitProcess.layer_matrices</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.miss"><code class="docutils literal notranslate"><span class="pre">HitProcess.miss</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.transition"><code class="docutils literal notranslate"><span class="pre">HitProcess.transition</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcess.validate"><code class="docutils literal notranslate"><span class="pre">HitProcess.validate()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.event_count_state_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.event_count_state_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.first_state_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.first_state_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.item_num_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.item_num_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.iter_state_dists"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.iter_state_dists()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.kernel"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.kernel</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.long_run_hit_rate"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.long_run_hit_rate</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.max_steps"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.max_steps</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.moments"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.moments()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.nth_state_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.nth_state_dist()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.post_hit_stationary"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.post_hit_stationary</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.process"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.process</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.steady_dist</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_full_state"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.steady_full_state</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.markov.hit_process.HitProcessAnalysis.steady_state_dist"><code class="docutils literal notranslate"><span class="pre">HitProcessAnalysis.steady_state_dist</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/scripts/furo.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/translations.js"></script>
+    </body>
+</html>

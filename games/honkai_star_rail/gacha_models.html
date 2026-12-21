@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -252,23 +273,45 @@
         <article role="main">
           <section id="id1">
 <h1>崩坏：星穹铁道抽卡模型<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
-<p>GGanalysis 使用基本的抽卡模板模型结合 <a class="reference external" href="https://www.bilibili.com/video/BV1nt421w7FE/">基于1500万抽数据统计的崩坏：星穹铁道抽卡系统</a> 定义了一系列可以直接取用的抽卡模型。</p>
-<div class="admonition attention">
-<p class="admonition-title">注意</p>
-<p>崩坏：星穹铁道的四星保底不会被五星重置，但与五星耦合时仍会在综合概率上产生细微的影响。此处的模型没有考虑四星和五星的耦合。</p>
-<p>崩坏：星穹铁道的限定角色卡池与限定光锥卡池 <strong>实际UP概率显著高于官方公示值</strong> ，模型按照统计推理得到值建立。</p>
-<p>崩坏：星穹铁道常驻跃迁中具有“平稳机制”，即角色和光锥两种类型的保底，GGanalysis 包没有提供这类模型，有需要可以借用 <a class="reference external" href="https://github.com/OneBST/GGanalysislib">GGanalysislib 包</a> 为原神定义的模型进行计算。角色活动跃迁及光锥活动跃迁中的四星道具也有此类机制，由于其在“UP机制”后生效，对于四星UP道具抽取可忽略。</p>
-</div>
-<section id="id3">
-<h2>参数意义<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p><strong>统计模型</strong></p>
+<p>五星优先，四星保底遇五星顺延。角色池和光锥池分别累计保底，同类池跨期继承。
+四星默认卷积长期目标间隔。指定当前进度时用 <code class="docutils literal notranslate"><span class="pre">.joint()</span></code>，见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。</p>
+<p>小保底先以 50%（角色）或 75%（光锥）直接给 UP。其余情况在含 UP 的
+八个五星候选中等概率抽取，最终获得 UP 的概率分别为 <strong>56.25%</strong> 和
+<strong>78.125%</strong>。两种方式命中 UP 都会重置大小保底，未命中则下一个五星必为 UP。</p>
+<section id="id2">
+<h2>参数意义<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">item_num</span></code> 需求物品个数，由于 sphinx autodoc 的 <a class="reference external" href="https://github.com/sphinx-doc/sphinx/issues/9342">bug</a> 在下面没有显示</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist</span></code> 是否以列表返回获取 1-item_num 个物品的所有分布列</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">item_num</span></code> 为目标件数，默认 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 返回从零件到目标件数的分布列表</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">item_pity</span></code> 道具保底状态，通俗的叫法为水位、垫抽</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">up_pity</span></code> UP道具保底状态，设为 1 即为玩家所说的大保底</p></li>
 </ul>
 </div></blockquote>
+</section>
+<section id="id3">
+<h2>卷积精度与计算规模<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p>模型通过首次条件分布与后续 IID 花费的卷积幂计算多个目标。默认快速幂
+内部的卷积由 SciPy 自动选择直接算法或 FFT，因此默认算法也不保证极小
+尾概率始终具有较小的相对误差。直接在频域计算幂可减少变换次数，但
+逆变换中的浮点相消会在极小概率处产生正负底噪；将负值裁为零不能恢复
+真实尾概率，也不能用强制归一化消除该误差。</p>
+<p>针对本仓库模型的确定性对照覆盖了 1、2、7 个 UP 五星角色，1、5 个 UP
+五星光锥，70 垫抽且大保底时获取 7 个角色，7 角色加 5 光锥，以及 100
+角色压力场景。以非负项直接卷积为参考，单次 FFT 幂候选在这些场景下的
+累计概率最大绝对误差低于 <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>，50%、90%、95%、99%、99.9% 和
+99.999% 分位点均一致。统计量比较使用概率系数重新计算，未使用模型已知
+的理论期望或方差替代数值检验。此验证针对当前代码参数，不是对游戏规则
+的新验证，也不构成任意参数下的误差上界。</p>
+<p>极小尾概率需要区别处理。例如从零垫抽、无大保底开始，七个 UP 五星角色
+的总花费至少为 1187 抽的概率，70 位十进制计算约为 <code class="docutils literal notranslate"><span class="pre">5.38549686e-31</span></code>；
+测试中的单次 FFT 幂候选得到约 <code class="docutils literal notranslate"><span class="pre">6.84e-18</span></code>，而当前默认计算在该规模
+使用直接卷积并保留了此尾概率。右尾应由概率系数反向累加，避免用
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">cdf</span></code> 产生另一层相消误差。</p>
+<p>缓存只有复用同一个 <code class="docutils literal notranslate"><span class="pre">FiniteDist</span></code> 对象时才能跨次命中；重复调用模型
+会重建中间分布，不能把底层幂缓存命中的耗时作为整个模型的重复调用耗时。
+<code class="docutils literal notranslate"><span class="pre">multi_dist=True</span></code> 使用逐次卷积，单独替换整数幂实现不会加速这条路径。</p>
 </section>
 <section id="id4">
 <h2>基本模型<a class="headerlink" href="#id4" title="此标题的永久链接">#</a></h2>
@@ -279,13 +322,48 @@
 <dd><p>带保底抽卡类</p>
 </dd></dl>
 
-<p><strong>角色活动跃迁及常驻跃迁获得四星道具的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.common_4star">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_4star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_4star" title="永久链接至目标">#</a></dt>
-<dd><p>带保底抽卡类</p>
-</dd></dl>
-
+<div class="table-wrapper colwidths-given docutils container" id="id8">
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">四星目标</span><a class="headerlink" href="#id8" title="此表格的永久链接">#</a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>卡池</p></th>
+<th class="head"><p>目标</p></th>
+<th class="head"><p>入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>角色池与常驻池</p></td>
+<td><p>任意四星</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common_4star</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>角色池</p></td>
+<td><p>任意 UP 四星角色</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_character</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>角色池</p></td>
+<td><p>指定 UP 四星角色</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_specific_character</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>光锥池</p></td>
+<td><p>任意四星</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common_4star_weapon</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>光锥池</p></td>
+<td><p>任意 UP 四星光锥</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_weapon</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>光锥池</p></td>
+<td><p>指定 UP 四星光锥</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">up_4star_specific_weapon</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="id5">
 <h2>角色活动跃迁模型<a class="headerlink" href="#id5" title="此标题的永久链接">#</a></h2>
@@ -294,20 +372,6 @@
 <dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.up_5star_character">
 <span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_5star_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_5star_character" title="永久链接至目标">#</a></dt>
 <dd><p>双重保底抽卡类</p>
-</dd></dl>
-
-<p><strong>角色活动跃迁获得任意UP四星角色的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.up_4star_character">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_character" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底抽卡类</p>
-</dd></dl>
-
-<p><strong>角色活动跃迁获得特定UP四星角色的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_character">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_specific_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_character" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底伯努利类</p>
 </dd></dl>
 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">GGanalysis.games.honkai_star_rail</span> <span class="k">as</span> <span class="nn">SR</span>
@@ -334,27 +398,106 @@
 <dd><p>双重保底抽卡类</p>
 </dd></dl>
 
-<p><strong>光锥活动跃迁获得四星光锥的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.common_4star_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">common_4star_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_4star_weapon" title="永久链接至目标">#</a></dt>
-<dd><p>带保底抽卡类</p>
+</section>
+<section id="id7">
+<h2>皮肤池<a class="headerlink" href="#id7" title="此标题的永久链接">#</a></h2>
+<p>4.7 版本「幻乐秀场」于 2026 年 11 月 11 日版本更新后至
+12 月 23 日 03:59（北京时间）开放。首抽免费，之后每张邀请函消耗 100 星琼。</p>
+<div class="table-wrapper docutils container" id="id9">
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-text">时装逐抽条件概率与消耗</span><a class="headerlink" href="#id9" title="此表格的永久链接">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>抽取次数</p></th>
+<th class="head"><p>尚未获得时装时的命中概率</p></th>
+<th class="head"><p>本次邀请函消耗</p></th>
+<th class="head"><p>累计星琼消耗</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0.05%</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>0.25%</p></td>
+<td><p>3</p></td>
+<td><p>300</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>1%</p></td>
+<td><p>5</p></td>
+<td><p>800</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>1.5%</p></td>
+<td><p>8</p></td>
+<td><p>1600</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>2%</p></td>
+<td><p>12</p></td>
+<td><p>2800</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>5%</p></td>
+<td><p>15</p></td>
+<td><p>4300</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>25%</p></td>
+<td><p>20</p></td>
+<td><p>6300</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>100%</p></td>
+<td><p>24</p></td>
+<td><p>8700</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每次抽取移除一份奖品，抽到皮肤时一并领取剩余奖品。平均消耗
+<strong>7,623.36 星琼</strong>。6,300 星琼内获得的概率为 32.11%，
+第八抽保底获得的概率为 67.89%，最多消耗 8,700 星琼。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.phantasia_showstage">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.honkai_star_rail.gacha_model.</span></span><span class="sig-name descname"><span class="pre">phantasia_showstage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'pull'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'invitation'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'stellar_jade'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'pull'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.phantasia_showstage" title="永久链接至目标">#</a></dt>
+<dd><p>返回幻乐秀场首次获得「群星乐透」时装的累计花费分布。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<em>{'pull'</em><em>, </em><em>'invitation'</em><em>, </em><em>'stellar_jade'}</em><em>, </em><em>optional</em>) – 花费单位：抽数（默认，包含免费首抽）、时装邀请函或星琼。
+星琼按所有消耗的邀请函均以 100 星琼兑换计算。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">dist[t]</span></code> 为恰好花费 t 单位获得时装的概率，<code class="docutils literal notranslate"><span class="pre">exp</span></code> 为期望。
+邀请函和星琼分布在索引 0 保留免费首抽命中的概率。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist">FiniteDist</a></p>
+</dd>
+</dl>
+<p class="rubric">备注</p>
+<p>初始状态为尚未参与的完整奖池，抽中时装即停止。采用公示的逐抽条件
+概率进行有限递推，无截断或模拟。不支持重复获取时装、跨期继承或
+非时装奖品首次获取分析，也不抵扣「万象和鸣」奖励的价值。</p>
 </dd></dl>
 
-<p><strong>光锥活动跃迁获得UP四星光锥的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.up_4star_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_weapon" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底抽卡类</p>
-</dd></dl>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.honkai_star_rail</span> <span class="kn">import</span> <span class="n">phantasia_showstage</span>
 
-<p><strong>光锥活动跃迁获得特定UP四星光锥的模型</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_weapon">
-<span class="sig-prename descclassname"><span class="pre">gacha_model.</span></span><span class="sig-name descname"><span class="pre">up_4star_specific_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../reference_manual/basic_tools.html#GGanalysis.distribution_1d.FiniteDist" title="GGanalysis.distribution_1d.FiniteDist"><span class="pre">FiniteDist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span></span></span><a class="headerlink" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_weapon" title="永久链接至目标">#</a></dt>
-<dd><p>双重保底伯努利类</p>
-</dd></dl>
-
+<span class="n">pull_dist</span> <span class="o">=</span> <span class="n">phantasia_showstage</span><span class="p">()</span>  <span class="c1"># 包含免费首抽</span>
+<span class="n">jade_dist</span> <span class="o">=</span> <span class="n">phantasia_showstage</span><span class="p">(</span><span class="s1">&#39;stellar_jade&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望抽数&#39;</span><span class="p">,</span> <span class="n">pull_dist</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;期望星琼&#39;</span><span class="p">,</span> <span class="n">jade_dist</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;6300 星琼内获得的概率&#39;</span><span class="p">,</span> <span class="n">jade_dist</span><span class="o">.</span><span class="n">cdf</span><span class="p">[</span><span class="mi">6300</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>从仓库根目录运行以下命令，在 <code class="docutils literal notranslate"><span class="pre">figure/</span></code> 中生成 PNG 和 SVG。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m GGanalysis.games.honkai_star_rail.figure_plot</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_phantasia_showstage()</span></code> 返回花费双图。上图显示各档首次获得时装的概率，
+下图显示累计概率。首抽免费，平均花费同时按每张 160 星琼折算成星轨专票。</p>
 </section>
 </section>
 
@@ -421,24 +564,23 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">崩坏：星穹铁道抽卡模型</a><ul>
-<li><a class="reference internal" href="#id3">参数意义</a></li>
+<li><a class="reference internal" href="#id2">参数意义</a></li>
+<li><a class="reference internal" href="#id3">卷积精度与计算规模</a></li>
 <li><a class="reference internal" href="#id4">基本模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_5star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_5star()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_4star"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_4star()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#id5">角色活动跃迁模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_5star_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_5star_character()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_character()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_character"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_specific_character()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#id6">光锥活动跃迁模型</a><ul>
 <li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_5star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_5star_weapon()</span></code></a></li>
 <li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_5star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_5star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.common_4star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.common_4star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_weapon()</span></code></a></li>
-<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.up_4star_specific_weapon"><code class="docutils literal notranslate"><span class="pre">gacha_model.up_4star_specific_weapon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">皮肤池</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.honkai_star_rail.gacha_model.phantasia_showstage"><code class="docutils literal notranslate"><span class="pre">phantasia_showstage()</span></code></a></li>
 </ul>
 </li>
 </ul>

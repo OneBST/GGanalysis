@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="原神" href="genshin_impact/index.html" /><link rel="prev" title="基础工具" href="../reference_manual/basic_tools.html" />
+<link rel="index" title="索引" href="../genindex.html" /><link rel="search" title="搜索" href="../search.html" /><link rel="next" title="原神" href="genshin_impact/index.html" /><link rel="prev" title="固定概率的集齐问题" href="../reference_manual/coupon_collection.html" />
 
     <link rel="shortcut icon" href="../_static/favicon.svg"/><!-- Generated with Sphinx 6.1.3 and Furo 2023.03.27 -->
         <title>支持的游戏 - GGanalysis</title>
@@ -136,7 +136,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <div class="visually-hidden">Toggle table of contents sidebar</div>
         <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
       </label>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="wuthering_waves/index.html">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -244,7 +265,7 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <div class="visually-hidden">Toggle table of contents sidebar</div>
             <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
           </label>
@@ -252,6 +273,11 @@
         <article role="main">
           <section id="id1">
 <h1>支持的游戏<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
+<p>抽卡模型按游戏分类。统计模型使用抽卡记录确定部分参数，理论模型按规则和给定参数计算。</p>
+<ul class="simple">
+<li><p><strong>统计模型</strong>　原神、崩坏：星穹铁道、绝区零、鸣潮、无限暖暖、明日方舟、明日方舟：终末地。</p></li>
+<li><p><strong>理论模型</strong>　白夜极光、碧蓝航线、蓝色星原：旅谣、蔚蓝档案、少女前线2：追放、崩坏3 第二部、异环、星布谷地、重返未来：1999、幻塔。</p></li>
+</ul>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">目录</span></p>
 <ul>
@@ -265,33 +291,122 @@
 <li class="toctree-l2"><a class="reference internal" href="honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="honkai_impact_3rd_v2/index.html">崩坏3 第二部</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="honkai_impact_3rd_v2/index.html#id2">角色补给</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="arknights/index.html">明日方舟抽卡模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id5">参数意义</a></li>
-<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id6">六星模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id9">五星模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#up">六星水位与单 UP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id3">常驻标准和中坚双 UP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id6">常规限定双 UP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id8">五星模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="arknights/index.html#id10">自定义抽卡模型例子</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="arknights_endfield/index.html">明日方舟：终末地</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="arknights_endfield/index.html#id2">五星干员与武器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights_endfield/index.html#up">六星 UP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arknights_endfield/index.html#id3">特许寻访的跨期策略</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="zenless_zone_zero/index.html">绝区零抽卡模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id4">参数意义</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id5">基本模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id6">角色池模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id7">武器池模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id2">参数意义</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id3">基本模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id4">角色池模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id5">武器池模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id6">自选复刻</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenless_zone_zero/index.html#id7">邦布频段</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="azur_lane/index.html">碧蓝航线抽卡模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#id2">参数意义</a></li>
-<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#id3">预定义模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#azur-lane-hard-pity-example">处理天井示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#id2">按单舰概率计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#azur-lane-hard-pity-example">累计 200 次领取一艘彩船</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_lane/index.html#id4">六组等权预设</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="wuthering_waves/index.html">鸣潮</a></li>
-<li class="toctree-l1"><a class="reference internal" href="blue_archive/index.html">蔚蓝档案</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l1"><a class="reference internal" href="alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l1"><a class="reference internal" href="girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wuthering_waves/index.html">鸣潮</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="wuthering_waves/index.html#id2">五星与四星</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wuthering_waves/index.html#id3">角色活动池的余波珊瑚兑换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wuthering_waves/index.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="blue_archive/index.html">蔚蓝档案</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html#id2">日服与国际服，招募积分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html#id3">单抽、返券和跨期决策</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html#id4">国服，招募点数兑换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html#id5">验证与绘图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue_archive/index.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tower_of_fantasy/index.html">幻塔</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html#id2">自然抽取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html#sr">SR 武器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html#id3">兑换与套装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html#id4">与 2023 年专栏对照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tower_of_fantasy/index.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reverse_1999/index.html">重返未来：1999</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reverse_1999/index.html#id2">五星及以下</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reverse_1999/index.html#id3">六星与常驻图鉴</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="alchemy_stars/index.html">白夜极光</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="alchemy_stars/index.html#id2">常驻标准召集与限时召集</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="girls_frontline2_exilium/index.html">少女前线2：追放</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="girls_frontline2_exilium/index.html#id2">常规采购和定向采购</a></li>
+<li class="toctree-l2"><a class="reference internal" href="girls_frontline2_exilium/index.html#id3">军备提升</a></li>
+<li class="toctree-l2"><a class="reference internal" href="girls_frontline2_exilium/index.html#id4">标准物品</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="neverness_to_everness/index.html">异环</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id2">角色棋盘模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id5">构建与复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id6">作为新模型模板</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id7">长期统计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id8">角色棋盘的集点赠礼</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#id11">装扮首次获得与长期重访</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#up-s">弧盘研募：UP S 与综合概率</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neverness_to_everness/index.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="petit_planet/index.html">星布谷地</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="petit_planet/index.html#id2">收集口径</a></li>
+<li class="toctree-l2"><a class="reference internal" href="petit_planet/index.html#id3">分布与策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="petit_planet/index.html#id4">验证基准</a></li>
+<li class="toctree-l2"><a class="reference internal" href="petit_planet/index.html#id5">接口</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="azur_promilia/index.html">蓝色星原：旅谣</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#id2">规则与模型口径</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#id5">长期十连多金</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#id6">四星综合概率与长期期望</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#id7">首次、重访与五星前获得概率</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#id8">多份四星</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azur_promilia/index.html#module-GGanalysis.games.azur_promilia.analysis_tools">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="infinity_nikki/index.html">无限暖暖</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="infinity_nikki/index.html#id2">使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="infinity_nikki/index.html#id3">部件与套装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="infinity_nikki/index.html#id4">两套与进化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="infinity_nikki/index.html#id5">五星阁中的副四星</a></li>
+</ul>
+</li>
 </ul>
 </div>
+<section id="id2">
+<h2>生成概率图<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>原神、明日方舟、少女前线2、鸣潮、白夜极光、重返未来：1999、蔚蓝档案、幻塔、崩坏：星穹铁道和异环
+均可从游戏目录的 <code class="docutils literal notranslate"><span class="pre">figure_plot</span></code> 模块调用 <code class="docutils literal notranslate"><span class="pre">draw_figures</span></code>。导入模块不生成文件。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.wuthering_waves.figure_plot</span> <span class="kn">import</span> <span class="n">draw_figures</span>
+
+<span class="n">draw_figures</span><span class="p">(</span><span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;figure&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 
         </article>
@@ -308,14 +423,14 @@
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../reference_manual/basic_tools.html">
+          <a class="prev-page" href="../reference_manual/coupon_collection.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">基础工具</div>
+                <div class="title">固定概率的集齐问题</div>
                 
               </div>
             </a>
@@ -344,8 +459,27 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">支持的游戏</a><ul>
+<li><a class="reference internal" href="#id2">生成概率图</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>

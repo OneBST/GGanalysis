@@ -136,7 +136,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <div class="visually-hidden">Toggle table of contents sidebar</div>
         <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
       </label>
@@ -166,13 +166,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/basic_concepts.html">基本概念</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/use_predefined_model.html">使用预定义的抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/custom_gacha_model.html">自定义抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_using/stateful_models.html">保留跨次状态的模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/check_gacha_plan.html">检查抽卡计划可行性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/stationary_distribution.html">平稳分布时概率的计算工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../start_using/quick_visualization.html">快速可视化</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference_manual/index.html">参考手册</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_tools.html">一维分布与基础工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/basic_models.html">基础抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/joint_pity.html">高低星联合保底</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/gacha_layers.html">抽卡层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/state_distribution.html">状态分布与状态核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov_overview.html">Markov 总览与工具选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/markov.html">马尔可夫状态工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/hit_process.html">带命中标记的过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference_manual/coupon_collection.html">固定概率的集齐问题</a></li>
 </ul>
 </li>
 </ul>
@@ -189,14 +198,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../honkai_star_rail/relic_models.html">崩坏：星穹铁道遗器模型</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../honkai_impact_3rd_v2/index.html">崩坏3 第二部</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../arknights/index.html">明日方舟抽卡模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arknights_endfield/index.html">明日方舟：终末地</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zenless_zone_zero/index.html">绝区零抽卡模型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../azur_lane/index.html">碧蓝航线抽卡模型</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">鸣潮</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../blue_archive/index.html">蔚蓝档案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tower_of_fantasy/index.html">幻塔</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reverse_1999/index.html">重返未来：1999</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">少女前线2：追放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alchemy_stars/index.html">白夜极光</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../girls_frontline2_exilium/index.html">少女前线2：追放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../neverness_to_everness/index.html">异环</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../petit_planet/index.html">星布谷地</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../azur_promilia/index.html">蓝色星原：旅谣</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../infinity_nikki/index.html">无限暖暖</a></li>
 </ul>
 </li>
 </ul>
@@ -208,6 +224,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../introduction_to_gacha/feedback_item_problem.html">道具返还问题</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参与开发</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_and_plot_plan.html">公共计算与绘图整理方案</a></li>
 </ul>
 
 </div>
@@ -244,7 +265,7 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <div class="visually-hidden">Toggle table of contents sidebar</div>
             <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
           </label>
@@ -252,7 +273,102 @@
         <article role="main">
           <section id="id1">
 <h1>鸣潮<a class="headerlink" href="#id1" title="此标题的永久链接">#</a></h1>
-<p>文档施工中… 模型定义文件 <a class="reference external" href="https://github.com/OneBST/GGanalysis/blob/main/GGanalysis/games/wuthering_waves/gacha_model.py">在这个位置</a></p>
+<p><strong>统计模型</strong></p>
+<section id="id2">
+<h2>五星与四星<a class="headerlink" href="#id2" title="此标题的永久链接">#</a></h2>
+<p>角色池与武器池使用同一组星级表，出五星重置四星进度。
+<code class="docutils literal notranslate"><span class="pre">common_4star</span></code> 计算任意四星。活动池三件 UP 等权，歪后下一件四星必为 UP。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.wuthering_waves</span> <span class="kn">import</span> <span class="n">up_4star_specific_character</span> <span class="k">as</span> <span class="n">character</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">character</span><span class="p">()</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>         <span class="c1"># 长期相邻两份平均间隔 36.87 抽</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">character</span><span class="o">.</span><span class="n">joint</span><span class="p">()</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>   <span class="c1"># 零进度首份平均 35.87 抽</span>
+</pre></div>
+</div>
+<p>指定 UP 武器用 <code class="docutils literal notranslate"><span class="pre">up_4star_specific_weapon</span></code>。多份分布和当前进度见 <a class="reference internal" href="../../reference_manual/joint_pity.html#joint-pity-model"><span class="std std-ref">高低星联合保底</span></a>。</p>
+</section>
+<section id="id3">
+<h2>角色活动池的余波珊瑚兑换<a class="headerlink" href="#id3" title="此标题的永久链接">#</a></h2>
+<p>同类角色活动池继承保底。已拥有角色的回音频段每份 360 枚，每名五星永久限购两份，
+见 <a class="reference external" href="https://wutheringwaves.kurogames.com/zh-tw/main/news/detail/5528">角色活动唤取说明</a>。
+按 <a class="reference external" href="https://wiki.bittopup.com/zh-CN/wuthering/news/4954">角色唤取概率公示</a>
+计算唤取返还。默认四星返 3 枚，五星 UP 返 15 枚，歪五星共返 45 枚。</p>
+<p>目标是以最少的平均净消耗补齐本期，并考虑以后追同类新角色的需求。
+计算时每抽折合 8 枚，加上兑换价格，扣除每次出货的实际返还。
+假设有足够的星声或抽卡道具支付抽取，珊瑚余额留给兑换，未用余额保值。
+五星、四星进度和大保底均带入下期。兑换不重置进度，可等到能换齐剩余份数再决定。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">GGanalysis.games.wuthering_waves</span> <span class="kn">import</span> <span class="n">optimal_coral_strategy</span>
+
+<span class="c1"># 本期已拥有、还缺一份，五星大保底已垫 78 抽</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">optimal_coral_strategy</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">78</span><span class="p">,</span> <span class="n">up_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">action</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">exchange_now</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">net_cost</span><span class="p">)</span>  <span class="c1"># exchange，1 份，353 枚</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">carry_value</span><span class="p">)</span>  <span class="c1"># 相同余额下，继承保底让下期少消耗约 589.02 枚珊瑚</span>
+<span class="n">last</span> <span class="o">=</span> <span class="n">optimal_coral_strategy</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="n">item_pity</span><span class="o">=</span><span class="mi">78</span><span class="p">,</span> <span class="n">up_pity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">next_item_num</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">last</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;pull&quot;</span>
+<span class="c1"># 本期未拥有，还要三份。下期计划另追一名新角色共两份</span>
+<span class="n">multi</span> <span class="o">=</span> <span class="n">optimal_coral_strategy</span><span class="p">(</span><span class="mi">650</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">owned</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">next_item_num</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">multi</span><span class="o">.</span><span class="n">current_pulls</span><span class="p">,</span> <span class="n">multi</span><span class="o">.</span><span class="n">current_exchanges</span><span class="p">,</span> <span class="n">multi</span><span class="o">.</span><span class="n">next_pulls</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>本期只差一份、确定追下一名新 UP 的首份时，普通返还下攒够 360 枚且有额度就换。
+只补本期时，初始保底、四星返还和余额会改变决策。
+每次按实抽结果更新手头余额与剩余目标，换期后使用下期角色的剩余兑换次数。</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="此标题的永久链接">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="GGanalysis.games.wuthering_waves.optimal_coral_strategy">
+<span class="sig-prename descclassname"><span class="pre">GGanalysis.games.wuthering_waves.</span></span><span class="sig-name descname"><span class="pre">optimal_coral_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coral</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">four_star_pity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_item_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_probability</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxed_four_star_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxed_standard_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#GGanalysis.games.wuthering_waves.CoralPlan" title="GGanalysis.games.wuthering_waves.strategy.CoralPlan"><span class="pre">CoralPlan</span></a></span></span><a class="headerlink" href="#GGanalysis.games.wuthering_waves.optimal_coral_strategy" title="永久链接至目标">#</a></dt>
+<dd><p>最小化本期补齐及以后追一名新 UP 的期望净消耗。一次决策后按实际结果重算。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coral</strong> (<em>int</em>) – 当前余波珊瑚余额。假设另有充足的抽卡资源，每抽按 8 枚珊瑚计价。
+珊瑚优先留给兑换，实际返还逐抽入账。期末剩余珊瑚按原值保留。</p></li>
+<li><p><strong>item_num</strong> (<em>int</em>) – 本期还需的份数。默认已拥有，补一份。</p></li>
+<li><p><strong>item_pity</strong> (<em>int</em>) – 五星垫抽 0～78、五星大保底标记 0 或 1、四星垫抽 0～9。三项同类跨期继承。</p></li>
+<li><p><strong>up_pity</strong> (<em>int</em>) – 五星垫抽 0～78、五星大保底标记 0 或 1、四星垫抽 0～9。三项同类跨期继承。</p></li>
+<li><p><strong>four_star_pity</strong> (<em>int</em>) – 五星垫抽 0～78、五星大保底标记 0 或 1、四星垫抽 0～9。三项同类跨期继承。</p></li>
+<li><p><strong>owned</strong> (<em>bool</em>) – 本期角色是否已拥有。未拥有时须先自然获得首份，计入 item_num。</p></li>
+<li><p><strong>exchange_limit</strong> (<em>int</em>) – 本期角色还可兑换的次数，0～2。每份 360 枚，兑换不返还、不重置保底。</p></li>
+<li><p><strong>next_item_num</strong> (<em>int</em><em>, </em><em>float</em>) – 下一名同类新 UP 所需的总份数及会追抽的概率。默认一定追一份。
+任一参数设为零时只计本期。换期继承余额，下期角色另有两次兑换额度。</p></li>
+<li><p><strong>next_probability</strong> (<em>int</em><em>, </em><em>float</em>) – 下一名同类新 UP 所需的总份数及会追抽的概率。默认一定追一份。
+任一参数设为零时只计本期。换期继承余额，下期角色另有两次兑换额度。</p></li>
+<li><p><strong>maxed_four_star_rate</strong> (<em>float</em>) – 四星中满链重复角色的占比、歪五星中满链重复角色的占比。默认均为零。
+各次独立判定，四星返 3 或 8 枚，歪五星合计返 45 或 70 枚。自然获得目标每份返 15 枚。</p></li>
+<li><p><strong>maxed_standard_rate</strong> (<em>float</em>) – 四星中满链重复角色的占比、歪五星中满链重复角色的占比。默认均为零。
+各次独立判定，四星返 3 或 8 枚，歪五星合计返 45 或 70 枚。自然获得目标每份返 15 枚。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>最优操作、两种选择的期望净成本及抽取与兑换统计。两期目标均在满链范围内，
+不计其他商店物品、期间额外收入及联动池。下期各项为无条件期望。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#GGanalysis.games.wuthering_waves.CoralPlan" title="GGanalysis.games.wuthering_waves.CoralPlan">CoralPlan</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="GGanalysis.games.wuthering_waves.CoralPlan">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GGanalysis.games.wuthering_waves.</span></span><span class="sig-name descname"><span class="pre">CoralPlan</span></span><a class="headerlink" href="#GGanalysis.games.wuthering_waves.CoralPlan" title="永久链接至目标">#</a></dt>
+<dd><p>最优操作及成本，金额以余波珊瑚计。下期各项均已乘以追抽概率。</p>
+<p>action 为 pull（单抽后重算）、exchange（兑换剩余份数）或 done（已完成）。
+exchange_now 为现在兑换的份数。pull_cost、exchange_cost 分别为先抽一发再最优
+行动、直接换齐后进入下期的两期净成本。不具备对应选项时为 None。
+net_cost 为最优策略下两期合计的平均净消耗。current_pulls、current_exchanges、
+next_pulls、next_exchanges 是各期平均抽数与兑换数。carry_value 是按最优策略
+结束本期后，相比保留相同余额但清空全部保底，下期平均能节省的珊瑚。</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="GGanalysis.games.wuthering_waves.CoralPlan.mean_refund">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mean_refund</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#GGanalysis.games.wuthering_waves.CoralPlan.mean_refund" title="永久链接至目标">#</a></dt>
+<dd><p>两期从抽卡中获得的平均余波珊瑚。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 </section>
 
         </article>
@@ -305,8 +421,36 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">鸣潮</a><ul>
+<li><a class="reference internal" href="#id2">五星与四星</a></li>
+<li><a class="reference internal" href="#id3">角色活动池的余波珊瑚兑换</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.wuthering_waves.optimal_coral_strategy"><code class="docutils literal notranslate"><span class="pre">optimal_coral_strategy()</span></code></a></li>
+<li><a class="reference internal" href="#GGanalysis.games.wuthering_waves.CoralPlan"><code class="docutils literal notranslate"><span class="pre">CoralPlan</span></code></a><ul>
+<li><a class="reference internal" href="#GGanalysis.games.wuthering_waves.CoralPlan.mean_refund"><code class="docutils literal notranslate"><span class="pre">CoralPlan.mean_refund</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>
