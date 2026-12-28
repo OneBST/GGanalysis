@@ -2,7 +2,7 @@
 
 from numbers import Integral
 
-from GGanalysis.distribution_1d import calc_item_num_dist
+from GGanalysis.distribution_1d import independent_item_num_dist
 from GGanalysis.markov import stationary_item_count_distribution
 
 from .gacha_model import PITY_5STAR, PITY_W5STAR, common_5star, common_5star_weapon
@@ -28,12 +28,17 @@ def five_star_count_distribution(
         return stationary_item_count_distribution(pity_table, pulls)
     if isinstance(item_pity, bool) or not isinstance(item_pity, Integral) or not 0 <= item_pity < len(pity_table) - 1:
         raise ValueError("item_pity 超出五星保底范围")
-    waits = model(1, multi_dist=True, item_pity=int(item_pity))
-    return calc_item_num_dist(waits, pulls).dist
+    # 只有第一金继承垫抽，此后每一金都从零水位开始。
+    first = model(1, item_pity=int(item_pity))
+    return independent_item_num_dist(model(1), pulls, c_dist=first).dist
 
 
 def five_star_count_report(pulls: int = 10, *, item_pity: int | None = None, pool: str = "character") -> dict:
-    """返回五星数量分布和恰好 k 金的长期事件间隔。"""
+    """返回五星数量分布和 pulls / P(恰好 k 金) 的比值。
+
+    仅在稳态起点、连续分组且组间不重叠时，该比值表示长期平均事件间隔。
+    指定 item_pity 时，请直接使用 probability 判断这一组的概率。
+    """
     if type(pulls) is not int or pulls < 1:
         raise ValueError("pulls 必须为正整数")
     probabilities = five_star_count_distribution(pulls, item_pity=item_pity, pool=pool)
