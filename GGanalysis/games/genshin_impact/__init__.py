@@ -16,5 +16,7 @@ from .artifact_model import (
     DEFAULT_STAT_COLOR,
 )
 from .strategy import WeaponPlan, optimal_weapon_strategy
+from .multi_item_in_pulls import five_star_count_distribution, five_star_count_report
 
-__all__ = [*_gacha_all, *_artifact_all, "WeaponPlan", "optimal_weapon_strategy"]
+__all__ = [*_gacha_all, *_artifact_all, "WeaponPlan", "optimal_weapon_strategy",
+           "five_star_count_distribution", "five_star_count_report"]

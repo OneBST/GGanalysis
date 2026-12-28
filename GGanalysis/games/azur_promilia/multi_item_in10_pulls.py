@@ -1,5 +1,5 @@
 """与其它游戏相同，使用GGanalysis长期数量分布工具计算十连多金。"""
-from .analysis_tools import five_star_count_report
+from .multi_item_in_pulls import five_star_count_report
 
 __all__ = ['multi_item_report']
 

@@ -7,3 +7,6 @@ from .gacha_model import (
     up_4star_weapon, up_4star_specific_weapon, bangboo_5star, bangboo_4star,
     ExclusiveRescreeningModel,
 )
+from .multi_item_in_pulls import item_count_distribution
+
+__all__ = [*__all__, "item_count_distribution"]
